@@ -578,6 +578,36 @@ export async function findBookingsByStripeSession(sessionId: string): Promise<Ti
   return tickets
 }
 
+/**
+ * Liga de pago de Stripe cobrada sobre una reserva existente (p. ej. una
+ * reserva en efectivo que el cliente paga con tarjeta en persona): la marca
+ * pagada y guarda la referencia de Stripe. Idempotente: si ya estaba
+ * pagada, no toca nada y devuelve false.
+ */
+export async function markBookingPaidFromStripe(input: {
+  bookingId: string
+  stripeSessionId?: string | null
+  paymentIntentId?: string | null
+  amountTotal?: number | null
+}): Promise<boolean> {
+  const result = await turso.execute({
+    sql: `UPDATE bookings
+          SET payment_status = 'paid', status = 'paid', paid_at = ?,
+              payed_amount = COALESCE(?, total_amount),
+              stripe_session_id = COALESCE(stripe_session_id, ?),
+              stripe_payment_intent_id = COALESCE(?, stripe_payment_intent_id)
+          WHERE id = ? AND payment_status != 'paid'`,
+    args: [
+      new Date().toISOString(),
+      input.amountTotal ?? null,
+      input.stripeSessionId || null,
+      input.paymentIntentId || null,
+      input.bookingId,
+    ],
+  })
+  return result.rowsAffected > 0
+}
+
 // ---------------------------------------------------------------------------
 // Demografía anonimizada
 // ---------------------------------------------------------------------------
