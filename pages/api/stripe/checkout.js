@@ -1,4 +1,4 @@
-import { getStripeClient } from '@/lib/stripe'
+import { getStripeClient, resolveStripeSecretKey, isStripeTestKey } from '@/lib/stripe'
 import { JOURNEYS } from '@/data/journeysData'
 import { resolvePartnerForRequest, recordPartnerEvent } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
@@ -45,8 +45,8 @@ const isJourneyItem = (experienceId) => JOURNEYS.some((j) => j.experience === St
 // El mock genera una URL local /checkout/mock?session_id=... que al confirmarse
 // crea los bookings con tickets y QR, igual que el flujo real.
 const isMockMode = () => {
-  const key = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_PRIVATE
-  return !key || !key.startsWith('sk_test_')
+  // Fase de pruebas: manda la llave _TEST (sandbox); acepta sk_test_ y rk_test_.
+  return !isStripeTestKey(resolveStripeSecretKey())
 }
 
 const createMockSession = (
