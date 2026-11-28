@@ -13,7 +13,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET
+  // Fase de pruebas: manda el secreto del sandbox (_TEST); el de
+  // producción (sin sufijo) entra en el paso live.
+  const webhookSecret =
+    process.env.STRIPE_WEBHOOK_SECRET_TEST || process.env.STRIPE_WEBHOOK_SECRET
   if (!webhookSecret) {
     return res.status(200).json({ received: true, skipped: 'no webhook secret' })
   }
