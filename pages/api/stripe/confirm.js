@@ -37,7 +37,7 @@ function normalizePhone(value) {
  * Crea las reservas en Turso (fuente de verdad) y devuelve los tickets con QR.
  * Idempotente: si la sesión de Stripe ya generó reservas, las devuelve tal cual.
  */
-async function persistBookings({
+export async function persistBookings({
   items,
   userId,
   customerName,
@@ -133,7 +133,7 @@ const createMockBookings = (sessionId, user) => {
 // ───────────────────────────────────────────────────────────────────────────────
 
 /** Atribuye las conversiones a los referidos que trajeron al cliente. */
-async function registerReferralConversions(
+export async function registerReferralConversions(
   bookings,
   { userId, sessionId, paymentIntentId, currency }
 ) {
@@ -316,7 +316,18 @@ export default async function handler(req, res) {
       return res.status(402).json({ error: 'El pago no está confirmado todavía' })
     }
 
-    const parsedItems = Array.isArray(items) ? items : []
+    let parsedItems = Array.isArray(items) ? items : []
+    if (parsedItems.length === 0) {
+      // Fallback (2026-11-28): el cliente volvió de Stripe sin estado en
+      // memoria (redirect cross-domain / recarga) y el body llegó sin items.
+      // La metadata de la sesión de Stripe trae los items completos.
+      try {
+        const metaItems = JSON.parse(checkout.metadata?.items || '[]')
+        if (Array.isArray(metaItems) && metaItems.length) parsedItems = metaItems
+      } catch {
+        /* metadata sin items */
+      }
+    }
     if (parsedItems.length === 0) {
       return res.status(400).json({ error: 'No hay items en la sesión' })
     }
