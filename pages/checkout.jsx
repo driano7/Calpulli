@@ -118,10 +118,10 @@ export default function CheckoutPage() {
   const customerPhone = phoneNumber.trim()
     ? `+${COUNTRY_PHONE_CODES[phoneCountry] || '52'} ${phoneNumber.trim()}`
     : ''
-  // ── Modo de pago: tarjeta (Stripe) deshabilitado temporalmente ──
-  // El cobro con tarjeta por Stripe está bloqueado mientras se finaliza la
-  // integración. Quedan disponibles: efectivo y cripto.
-  const payMethod = 'cash'
+  // ── Modo de pago: selector efectivo / tarjeta (Stripe) / cripto ──
+  // Tarjeta habilitada en modo TEST de Stripe (sandbox, 2026-11-28) para
+  // validar el cableado; el form de tarjeta muestra el aviso DEMO.
+  const [payMethod, setPayMethod] = useState('cash')
   const [showCryptoModal, setShowCryptoModal] = useState(false)
 
   // ── Agregar más journeys desde el summary del checkout ────────────────
@@ -1702,24 +1702,21 @@ export default function CheckoutPage() {
                 {t('checkout.payment', 'Detalles de la tarjeta')}
               </h2>
 
-              {/* Selector de método (Stripe/tarjeta bloqueado temporalmente) */}
+              {/* Selector de método de pago */}
               <div className="mb-5 grid grid-cols-3 gap-2 sm:gap-3">
                 <button
                   type="button"
-                  aria-pressed="true"
-                  className="flex items-center justify-center gap-1 rounded-xl border border-emerald-500 bg-emerald-500/10 px-2 py-3 text-xs font-bold text-emerald-600 dark:text-emerald-400 sm:gap-2 sm:px-4 sm:text-sm"
+                  onClick={() => setPayMethod('cash')}
+                  aria-pressed={payMethod === 'cash'}
+                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'cash' ? 'border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
                 >
                   💵 {locale === 'es' ? 'Efectivo' : 'Cash'}
                 </button>
                 <button
                   type="button"
-                  disabled
-                  aria-label={locale === 'es' ? 'Tarjeta próximamente' : 'Card coming soon'}
-                  title={
-                    locale === 'es'
-                      ? 'Pago con tarjeta bloqueado temporalmente'
-                      : 'Card payment temporarily blocked'
-                  }
+                  onClick={() => setPayMethod('card')}
+                  aria-pressed={payMethod === 'card'}
+                  aria-label={locale === 'es' ? 'Tarjeta' : 'Card'}
                   className="flex items-center justify-center gap-1 rounded-xl border border-zinc-300 px-2 py-3 text-xs font-bold text-zinc-400 transition-colors disabled:opacity-50 dark:border-white/15 dark:text-zinc-500 sm:gap-2 sm:px-4 sm:text-sm"
                 >
                   <CreditCard className="h-4 w-4" />
