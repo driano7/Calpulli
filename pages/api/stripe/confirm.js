@@ -2,6 +2,7 @@ import { getStripeClient, resolveStripeSecretKey, isStripeTestKey } from '@/lib/
 import {
   createBookingInTurso,
   findBookingsByStripeSession,
+  findParticipantsByReference,
   countBookingsByExperienceAndIdentity,
 } from '@/lib/booking/turso'
 import { checkRateLimit, rateLimitHeaders } from '@/lib/booking/rateLimit'
@@ -152,6 +153,35 @@ export async function registerReferralConversions(
       console.error('[referrals] conversión no registrada:', error)
     }
   }
+}
+
+/**
+ * Las reservas leídas de la base (findBookingsByStripeSession) traen la forma
+ * de consulta: startDate/startTime, sin tickets ni date/time. El cliente
+ * (boleto padre y guardado local) espera la forma completa. Aquí se unifica
+ * la respuesta de /confirm venga del camino que venga.
+ */
+async function enrichBookingsForClient(bookings) {
+  const enriched = []
+  for (const b of bookings || []) {
+    let tickets = Array.isArray(b.tickets) ? b.tickets : []
+    if (!tickets.length && b.bookingReference) {
+      try {
+        tickets = await findParticipantsByReference(b.bookingReference)
+      } catch {
+        tickets = []
+      }
+    }
+    enriched.push({
+      ...b,
+      id: b.id ?? b.bookingId ?? null,
+      date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : ''),
+      time: b.time || b.startTime || '',
+      peopleCount: b.peopleCount ?? b.guests ?? 1,
+      tickets,
+    })
+  }
+  return enriched
 }
 
 // Convierte la sesión de Stripe en bookings persistidos (tickets con QR).
@@ -345,7 +375,11 @@ export default async function handler(req, res) {
     // Idempotencia: si ya se crearon reservas para esta sesión, no duplicamos.
     const alreadyBooked = await findBookingsByStripeSession(sessionId)
     if (alreadyBooked.length > 0) {
-      return res.status(200).json({ ok: true, bookings: alreadyBooked, idempotent: true })
+      return res.status(200).json({
+        ok: true,
+        bookings: await enrichBookingsForClient(alreadyBooked),
+        idempotent: true,
+      })
     }
 
     // Server-side partner resolve: body (manual code) + Stripe metadata + cookie.
@@ -421,7 +455,7 @@ export default async function handler(req, res) {
       currency: typeof currency === 'string' ? currency : 'USD',
     })
 
-    return res.status(200).json({ ok: true, bookings })
+    return res.status(200).json({ ok: true, bookings: await enrichBookingsForClient(bookings) })
   } catch (error) {
     console.error('stripe.confirm error:', error)
     // En modo test se devuelve el error real: sin dinero real en juego,
