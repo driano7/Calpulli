@@ -123,6 +123,8 @@ export default function CheckoutPage() {
   // Tarjeta habilitada en modo TEST de Stripe (sandbox, 2026-11-28) para
   // validar el cableado; el form de tarjeta muestra el aviso DEMO.
   const [payMethod, setPayMethod] = useState('cash')
+  const [cardFlip, setCardFlip] = useState(0)
+  const [cryptoFlip, setCryptoFlip] = useState(0)
   const [showCryptoModal, setShowCryptoModal] = useState(false)
 
   // ── Agregar más journeys desde el summary del checkout ────────────────
@@ -1743,20 +1745,36 @@ export default function CheckoutPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPayMethod('card')}
+                  onClick={() => { setPayMethod('card'); setCardFlip((k) => k + 1) }}
                   aria-pressed={payMethod === 'card'}
                   aria-label={locale === 'es' ? 'Tarjeta' : 'Card'}
                   className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold transition-colors disabled:opacity-50 sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'card' ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
                 >
-                  <CreditCard className="h-4 w-4" />
+                  <motion.span
+                    animate={{ rotateY: cardFlip * 360 }}
+                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                    className="flex [perspective:600px]"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                  </motion.span>
                   {locale === 'es' ? 'Tarjeta' : 'Card'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowCryptoModal(true)}
+                  onClick={() => {
+                    setCryptoFlip((k) => k + 1)
+                    window.setTimeout(() => setShowCryptoModal(true), 330)
+                  }}
                   className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold transition-all sm:gap-2 sm:px-4 sm:text-sm ${'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-gray-400'}`}
                 >
-                  <span aria-hidden="true">₿</span>
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ rotateX: cryptoFlip * 360 }}
+                    transition={{ duration: 0.45, ease: 'easeInOut' }}
+                    className="inline-flex [perspective:600px]"
+                  >
+                    ₿
+                  </motion.span>
                   {locale === 'es' ? 'Cripto' : 'Crypto'}
                 </button>
               </div>
