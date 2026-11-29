@@ -172,7 +172,7 @@ export async function createBookingInTurso(input: CreateBookingInput): Promise<C
     guests,
     status,
     paymentStatus,
-    paid ? iso : null,
+    paid ? new Date().toISOString() : null,
     total,
     paid ? total : 0,
     input.currency || 'USD',
@@ -438,6 +438,7 @@ async function fetchPartnerInfo(bookingId: string) {
 export interface TicketLookup {
   bookingId: string
   bookingReference: string
+  experienceId: string
   ticketCode: string
   experienceTitle: string
   location: string | null
@@ -469,7 +470,7 @@ export interface TicketLookup {
 }
 
 const TICKET_SELECT = `
-  SELECT b.id, b.booking_reference, b.start_date, b.end_date, b.start_time,
+  SELECT b.id, b.booking_reference, b.experience_id, b.start_date, b.end_date, b.start_time,
          b.guests, b.status, b.payment_status, b.total_amount, b.currency,
          b.paid_at, b.customer_name, b.customer_email, b.is_guest,
          b.special_requests, b.dietary_restrictions, b.accessibility_needs,
@@ -482,6 +483,7 @@ function mapTicket(row: any): TicketLookup {
   return {
     bookingId: row.id,
     bookingReference: row.booking_reference,
+    experienceId: row.experience_id,
     ticketCode: ticketCodeFor(row.booking_reference),
     experienceTitle: row.title,
     location: row.location_es || row.location_en || null,
