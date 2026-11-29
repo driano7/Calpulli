@@ -1732,6 +1732,17 @@ export default function CheckoutPage() {
                 </button>
               </div>
 
+              {payMethod === 'card' ? (
+                <p className="mb-5 flex items-start gap-2 rounded-xl border border-zinc-200 bg-white/60 px-4 py-3 text-xs leading-relaxed text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  <span>
+                    {locale === 'es'
+                      ? 'El pago lo procesa Stripe en su página segura: Calpulli nunca ve ni almacena el número de tu tarjeta. Si pagas con tu cuenta, Stripe guarda tu tarjeta para tu próximo pago, y puedes quitarla cuando quieras en «Mis tarjetas».'
+                      : 'Payment is processed by Stripe on its secure page: Calpulli never sees or stores your card number. If you pay while signed in, Stripe saves your card for your next payment, and you can remove it anytime under “My cards”.'}
+                  </span>
+                </p>
+              ) : null}
+
               {payMethod === 'cash' ? (
                 <>
                   <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-5 text-center dark:border-emerald-500/20 dark:bg-emerald-500/10">
