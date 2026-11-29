@@ -11,6 +11,8 @@ export default function SavedCardsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [removingId, setRemovingId] = useState('')
+  const [setupBusy, setSetupBusy] = useState(false)
+  const [setupNote, setSetupNote] = useState('')
 
   const load = async () => {
     try {
@@ -30,7 +32,34 @@ export default function SavedCardsPage() {
 
   useEffect(() => {
     void load()
+    try {
+      const setup = new URLSearchParams(window.location.search).get('setup')
+      if (setup === 'success') setSetupNote('Tu tarjeta quedó guardada por Stripe.')
+      if (setup === 'cancel') setSetupNote('El registro de la tarjeta se canceló.')
+    } catch {
+      /* sin nota */
+    }
   }, [])
+
+  const addCard = async () => {
+    setSetupBusy(true)
+    setError('')
+    try {
+      const token = localStorage.getItem('authToken')
+      const res = await fetch('/api/account/payment-methods/setup', {
+        method: 'POST',
+        headers: { Authorization: token ? `Bearer ${token}` : '' },
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.url) {
+        throw new Error(json?.error || 'No se pudo abrir el registro de tarjeta')
+      }
+      window.location.href = json.url
+    } catch (e) {
+      setError(e.message || 'No se pudo abrir el registro de tarjeta')
+      setSetupBusy(false)
+    }
+  }
 
   const remove = async (id) => {
     setRemovingId(id)
@@ -64,13 +93,32 @@ export default function SavedCardsPage() {
         guardadas. Calpulli nunca ve ni guarda el número completo.
       </p>
 
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={addCard}
+          disabled={setupBusy}
+          className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-white transition-opacity disabled:opacity-50"
+        >
+          {setupBusy ? 'Abriendo…' : 'Agregar tarjeta'}
+        </button>
+        <span className="text-xs text-zinc-500">
+          Te llevamos a la página segura de Stripe y regresas aquí.
+        </span>
+      </div>
+      {setupNote ? (
+        <p className="mt-4 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+          {setupNote}
+        </p>
+      ) : null}
+
       {loading ? <p className="mt-6 text-sm text-zinc-500">Cargando…</p> : null}
       {error ? <p className="mt-6 text-sm text-red-500">{error}</p> : null}
 
       {!loading && cards.length === 0 && !error ? (
         <p className="mt-6 rounded-xl bg-zinc-100 p-4 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-          Aún no tienes tarjetas guardadas. Se guardará la primera que uses pagando con tu
-          cuenta.
+          Aún no tienes tarjetas guardadas. Agrega una con el botón de arriba, o se
+          guardará la primera que uses pagando con tu cuenta.
         </p>
       ) : null}
 
