@@ -254,6 +254,8 @@ export interface SendOptions {
   appendHtml?: string
   /** Archivos adjuntos (p. ej. el boleto en PDF). */
   attachments?: MailAttachment[]
+  /** Referencia de reserva asociada (para ligar el webhook de entrega). */
+  bookingReference?: string | null
 }
 
 /**
@@ -297,6 +299,8 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         key,
         to: options.to,
         userId: options.userId ?? null,
+      bookingReference: options.bookingReference ?? null,
+        bookingReference: options.bookingReference ?? null,
         subject,
         status: 'skipped',
         error: 'duplicate within window',
@@ -311,6 +315,8 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         key,
         to: options.to,
         userId: options.userId ?? null,
+      bookingReference: options.bookingReference ?? null,
+        bookingReference: options.bookingReference ?? null,
         subject,
         status: 'skipped',
         error: reason,
@@ -343,6 +349,8 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         key,
         to: options.to,
         userId: options.userId ?? null,
+      bookingReference: options.bookingReference ?? null,
+        bookingReference: options.bookingReference ?? null,
         subject,
         status: 'sent',
         providerId: messageId ?? null,
@@ -372,6 +380,7 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       key,
       to: options.to,
       userId: options.userId ?? null,
+      bookingReference: options.bookingReference ?? null,
       subject,
       status: 'sent',
       providerId: info.messageId ?? null,
@@ -384,6 +393,7 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       key,
       to: options.to,
       userId: options.userId ?? null,
+      bookingReference: options.bookingReference ?? null,
       subject: renderedSubject,
       status: 'failed',
       error: message.slice(0, 500),
@@ -426,6 +436,25 @@ async function checkDuplicateSend(
   }
 }
 
+let emailLogSchemaReady = false
+async function ensureEmailLogSchema() {
+  if (emailLogSchemaReady) return
+  const alters = [
+    'ALTER TABLE email_log ADD COLUMN booking_reference TEXT',
+    'ALTER TABLE email_log ADD COLUMN delivery_status TEXT',
+    'ALTER TABLE email_log ADD COLUMN delivery_event TEXT',
+    'ALTER TABLE email_log ADD COLUMN delivery_at TEXT',
+  ]
+  for (const sql of alters) {
+    try {
+      await turso.execute(sql)
+    } catch {
+      /* la columna ya existe */
+    }
+  }
+  emailLogSchemaReady = true
+}
+
 async function logMail(entry: {
   id: string
   key: string
@@ -435,12 +464,14 @@ async function logMail(entry: {
   status: SendResult['status']
   error?: string | null
   providerId?: string | null
+  bookingReference?: string | null
 }) {
   try {
+    await ensureEmailLogSchema()
     await turso.execute({
       sql: `INSERT INTO email_log
-              (id, template_key, to_email, user_id, subject, status, error, provider_id, sent_at)
-            VALUES (?,?,?,?,?,?,?,?,?)`,
+              (id, template_key, to_email, user_id, subject, status, error, provider_id, sent_at, booking_reference)
+            VALUES (?,?,?,?,?,?,?,?,?,?)`,
       args: [
         entry.id,
         entry.key,
@@ -451,6 +482,7 @@ async function logMail(entry: {
         entry.error ?? null,
         entry.providerId ?? null,
         entry.status === 'sent' ? new Date().toISOString() : null,
+        entry.bookingReference ?? null,
       ],
     })
   } catch (error) {
@@ -465,7 +497,11 @@ export async function trySend(
   userId: string | null | undefined,
   vars: Record<string, string | number>,
   locale: string = 'es',
-  extras?: { appendHtml?: string; attachments?: MailAttachment[] }
+  extras?: {
+    appendHtml?: string
+    attachments?: MailAttachment[]
+    bookingReference?: string | null
+  }
 ): Promise<void> {
   if (!to) return
   try {
