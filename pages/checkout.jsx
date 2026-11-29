@@ -18,7 +18,9 @@ import {
   Plus,
   X,
   Calendar,
+  Banknote,
 } from 'lucide-react'
+import { SiVisa, SiAmericanexpress, SiApplepay, SiGooglepay } from 'react-icons/si'
 import { useCartStore } from '@/lib/store/useCartStore'
 import { useAuth } from '@/lib/hooks/useAuth'
 import { useLanguage } from '@/lib/hooks/useLanguage'
@@ -1726,7 +1728,7 @@ export default function CheckoutPage() {
             <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 dark:border-orange-500/20 sm:p-6">
               <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
                 <CreditCard className="h-5 w-5 text-orange-500" />
-                {t('checkout.payment', 'Detalles de la tarjeta')}
+                {t('checkout.payment', 'Detalles de pago')}
               </h2>
 
               {/* Selector de método de pago */}
@@ -1735,16 +1737,16 @@ export default function CheckoutPage() {
                   type="button"
                   onClick={() => setPayMethod('cash')}
                   aria-pressed={payMethod === 'cash'}
-                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'cash' ? 'border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
+                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'cash' ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
                 >
-                  💵 {locale === 'es' ? 'Efectivo' : 'Cash'}
+                  <Banknote className="h-4 w-4 shrink-0" /> {locale === 'es' ? 'Efectivo' : 'Cash'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setPayMethod('card')}
                   aria-pressed={payMethod === 'card'}
                   aria-label={locale === 'es' ? 'Tarjeta' : 'Card'}
-                  className="flex items-center justify-center gap-1 rounded-xl border border-zinc-300 px-2 py-3 text-xs font-bold text-zinc-400 transition-colors disabled:opacity-50 dark:border-white/15 dark:text-zinc-500 sm:gap-2 sm:px-4 sm:text-sm"
+                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold transition-colors disabled:opacity-50 sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'card' ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
                 >
                   <CreditCard className="h-4 w-4" />
                   {locale === 'es' ? 'Tarjeta' : 'Card'}
@@ -2024,24 +2026,23 @@ export default function CheckoutPage() {
                         : 'We redirect you to Stripe to complete your payment. We never ask for your card details here.'}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-black italic tracking-wider text-[#1A1F71] shadow-sm">
-                        VISA
+                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Visa">
+                        <SiVisa className="h-5 w-auto text-[#1A1F71]" />
                       </span>
-                      <span className="flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-bold text-zinc-700 shadow-sm">
-                        <svg className="h-3.5 w-6" viewBox="0 0 24 16" aria-hidden="true">
-                          <circle cx="9" cy="8" r="6" fill="#EB001B" />
-                          <circle cx="15" cy="8" r="6" fill="#F79E1B" fillOpacity="0.85" />
+                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Mastercard">
+                        <svg className="h-5 w-auto" viewBox="0 0 36 22" role="img" aria-label="Mastercard">
+                          <circle cx="13" cy="11" r="8" fill="#EB001B" />
+                          <circle cx="23" cy="11" r="8" fill="#F79E1B" fillOpacity="0.85" />
                         </svg>
-                        Mastercard
                       </span>
-                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-black tracking-wider text-[#2E77BC] shadow-sm">
-                        AMEX
+                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="American Express">
+                        <SiAmericanexpress className="h-5 w-auto text-[#2E77BC]" />
                       </span>
-                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow-sm">
-                        Apple Pay
+                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Apple Pay">
+                        <SiApplepay className="h-5 w-auto text-zinc-900" />
                       </span>
-                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 shadow-sm">
-                        <span className="font-bold text-[#4285F4]">G</span> Pay
+                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Google Pay">
+                        <SiGooglepay className="h-5 w-auto text-zinc-700" />
                       </span>
                     </div>
                   </div>
