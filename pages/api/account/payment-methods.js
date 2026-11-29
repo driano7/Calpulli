@@ -55,7 +55,7 @@ export default async function handler(req, res) {
       // La tarjeta debe ser del customer del usuario: nunca se desvincula
       // una tarjeta ajena aunque alguien mande su id.
       const pm = await stripe.paymentMethods.retrieve(paymentMethodId)
-      if ((pm as any).customer !== customerId) {
+      if (pm.customer !== customerId) {
         return res.status(404).json({ error: 'Tarjeta no encontrada' })
       }
       await stripe.paymentMethods.detach(paymentMethodId)
