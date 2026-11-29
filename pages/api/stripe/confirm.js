@@ -428,7 +428,7 @@ export default async function handler(req, res) {
     // ocultar el detalle solo estorba el diagnóstico.
     const testMode = isStripeTestKey(resolveStripeSecretKey())
     return res.status(500).json({
-      error: testMode && err instanceof Error ? err.message : 'No pudimos confirmar tu pago',
+      error: testMode && error instanceof Error ? error.message : 'No pudimos confirmar tu pago',
     })
   }
 }
