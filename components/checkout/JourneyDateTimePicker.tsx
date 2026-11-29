@@ -15,6 +15,7 @@ import { DayPicker } from 'react-day-picker'
 import { es, enUS } from 'date-fns/locale'
 import { cn, formatDateShort } from '@/lib/utils'
 import { useLanguage } from '@/lib/hooks/useLanguage'
+import { BRAND } from '@/lib/brand'
 
 const TERRACOTA = '#C1440E'
 const CEMPASUCHIL = '#F2A03D'
@@ -219,6 +220,37 @@ export function JourneyDateTimePicker({
                   outside: 'opacity-25 text-zinc-400',
                 }}
               />
+              <p className="mt-3 px-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {isEs ? (
+                  <>
+                    Las reservas se hacen con <strong>1 día de anticipación</strong>. ¿Quieres
+                    venir hoy? Revisa la disponibilidad por{' '}
+                    <a
+                      href={BRAND.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-[#25D366] underline"
+                    >
+                      WhatsApp
+                    </a>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Bookings are made with <strong>1 day in advance</strong>. Want to come
+                    today? Check availability on{' '}
+                    <a
+                      href={BRAND.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-[#25D366] underline"
+                    >
+                      WhatsApp
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
             </div>
 
             {/* Derecha: Horarios */}
