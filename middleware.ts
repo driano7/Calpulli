@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest, NextResponse, type NextFetchEvent } from "next/server"
+import { classifyBot } from "@/lib/analytics/bots"
 import { locales, type Locale, isLocale } from "@/lib/locale"
 import { detectLocaleFromRequest, getLocaleFromCookies } from "@/lib/locale"
 
@@ -8,7 +9,25 @@ export const config = {
   ]
 }
 
-export async function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest, event: NextFetchEvent) {
+  // Analítica de bots: los crawlers no ejecutan el JS de la analítica
+  // pasiva, así que se registran aquí, server-side y sin bloquear la
+  // respuesta. La clasificación se repite en el endpoint destino.
+  try {
+    const ua = request.headers.get("user-agent") || ""
+    if (classifyBot(ua)) {
+      event.waitUntil(
+        fetch(new URL("/api/analytics/bot", request.url), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: request.nextUrl.pathname, userAgent: ua }),
+        }).catch(() => undefined)
+      )
+    }
+  } catch {
+    // La analítica nunca debe romper el sitio.
+  }
+
   const response = NextResponse.next()
 
   // Primero intentamos leer la cookie NEXT_LOCALE ya existente
