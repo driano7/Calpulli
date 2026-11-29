@@ -10,7 +10,7 @@ import { useLanguage } from '@/lib/hooks/useLanguage'
 import { VirtualTicket } from '@/components/tickets/VirtualTicket'
 import { AnimatedSection } from '@/components/AnimatedSection'
 import { formatBookingDate } from '@/lib/booking/types'
-import { formatPriceByLocale } from '@/lib/currency'
+import { formatPriceMXN } from '@/lib/currency'
 import PartnerBanner from '@/components/partners/PartnerBanner'
 
 export default function BookingsPage() {
@@ -49,7 +49,7 @@ export default function BookingsPage() {
   const minDate = oneMonthAgo.toISOString().split('T')[0]
   const maxDate = oneMonthFromNow.toISOString().split('T')[0]
 
-  const formatPrice = (price) => formatPriceByLocale(price, 'es')
+  const formatPrice = (price) => formatPriceMXN(price || 0, 'es')
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -911,14 +911,8 @@ export default function BookingsPage() {
                       {booking.partner ? (
                         <p className="mb-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                           {isEs
-                            ? `Vía ${booking.partner.name} · ${formatPriceByLocale(
-                                booking.partner.originalAmount,
-                                'es'
-                              )} → ${formatPriceByLocale(booking.partner.finalAmount, 'es')}`
-                            : `Via ${booking.partner.name} · ${formatPriceByLocale(
-                                booking.partner.originalAmount,
-                                'es'
-                              )} → ${formatPriceByLocale(booking.partner.finalAmount, 'es')}`}
+                            ? `Vía ${booking.partner.name} · ${formatPriceMXN(booking.partner.originalAmount || 0, 'es')} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`
+                            : `Via ${booking.partner.name} · ${formatPriceMXN(booking.partner.originalAmount || 0, 'es')} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`}
                         </p>
                       ) : null}
                       <div className="mt-auto flex items-center justify-between border-t border-zinc-200 pt-3 dark:border-white/10">
