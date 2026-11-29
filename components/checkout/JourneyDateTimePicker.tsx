@@ -2,7 +2,7 @@
 // Selector de fecha y hora por journey en el checkout.
 // UI "liquid glass" con colores terracota / cempasuchil y reglas de Xoco Café:
 //   - mínimo 1 día de anticipación (decisión de Donovan, 2026-11-29)
-//   - máximo 2 meses de anticipación (excepto luchas: 1 semana)
+//   - máximo 1 mes de anticipación (excepto luchas: 1 semana)
 //   - horarios de 09:00 a 19:00, de una hora en una hora.
 //
 // Para luchas: se puede pasar `dateTimeMap` (Record<fecha, hora>) para que el
@@ -61,7 +61,7 @@ export function JourneyDateTimePicker({
   minDate.setDate(today.getDate() + 1)
   const maxDate = dateTimeMap
     ? new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
-    : new Date(today.setMonth(today.getMonth() + 2))
+    : new Date(today.setMonth(today.getMonth() + 1))
 
   const allowedDatesSet = useMemo(() => {
     if (!dateTimeMap) return null
@@ -196,7 +196,7 @@ export function JourneyDateTimePicker({
                 }}
                 fromDate={minDate}
                 toDate={maxDate}
-                month={selectedDate || minDate}
+                defaultMonth={selectedDate || minDate}
                 locale={dateLocale}
                 weekStartsOn={1}
                 classNames={{
@@ -216,7 +216,7 @@ export function JourneyDateTimePicker({
                     'h-10 w-10 flex items-center justify-center text-sm rounded-xl transition-colors duration-200',
                   selected: 'bg-orange-500 text-white shadow-sm shadow-orange-500/40',
                   today: 'ring-2 ring-orange-500 dark:ring-orange-400',
-                  disabled: 'opacity-35 cursor-not-allowed',
+                  disabled: 'cursor-not-allowed text-zinc-400 opacity-40 dark:text-zinc-500',
                   outside: 'opacity-25 text-zinc-400',
                 }}
               />
