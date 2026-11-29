@@ -2058,24 +2058,24 @@ export default function CheckoutPage() {
                         : 'We redirect you to Stripe to complete your payment. We never ask for your card details here.'}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Visa">
+                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.00, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Visa">
                         <SiVisa className="h-5 w-auto text-[#1A1F71]" />
-                      </span>
-                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Mastercard">
+                      </motion.span>
+                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.07, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Mastercard">
                         <svg className="h-5 w-auto" viewBox="0 0 36 22" role="img" aria-label="Mastercard">
                           <circle cx="13" cy="11" r="8" fill="#EB001B" />
                           <circle cx="23" cy="11" r="8" fill="#F79E1B" fillOpacity="0.85" />
                         </svg>
-                      </span>
-                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="American Express">
+                      </motion.span>
+                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="American Express">
                         <SiAmericanexpress className="h-5 w-auto text-[#2E77BC]" />
-                      </span>
-                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Apple Pay">
+                      </motion.span>
+                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.21, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Apple Pay">
                         <SiApplepay className="h-5 w-auto text-zinc-900" />
-                      </span>
-                      <span className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Google Pay">
+                      </motion.span>
+                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Google Pay">
                         <SiGooglepay className="h-5 w-auto text-zinc-700" />
-                      </span>
+                      </motion.span>
                     </div>
                   </div>
 
