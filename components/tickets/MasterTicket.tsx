@@ -8,6 +8,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Share, Download, FileText, Users, Clock, MapPin, Link as LinkIcon } from 'lucide-react'
 import { useLanguage } from '@/lib/hooks/useLanguage'
+import { QRCodeSVG } from 'qrcode.react'
 import { formatPriceMXN } from '@/lib/currency'
 
 interface MasterTicketProps {
@@ -254,25 +255,10 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
                   <span className="mb-2 block text-center text-[0.6rem] uppercase tracking-widest text-gray-400">
                     {isEs ? 'Código Padre (Responsable)' : 'Parent Code (Responsible)'}
                   </span>
-                  <div className="relative">
-                    {/* QR placeholder */}
-                    <div className="h-16 w-16 border-4 border-orange-600 bg-white p-1">
-                      <svg
-                        className="h-full w-full"
-                        viewBox="0 0 256 256"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect width="256" height="256" fill="white" />
-                        <rect x="32" y="32" width="64" height="64" fill="black" />
-                        <rect x="160" y="32" width="64" height="64" fill="black" />
-                        <rect x="32" y="160" width="64" height="64" fill="black" />
-                        <rect x="80" y="80" width="96" height="96" fill="black" />
-                        <rect x="104" y="104" width="48" height="48" fill="white" />
-                      </svg>
-                    </div>
+                  <div className="flex justify-center">
+                    <QRCodeSVG value={qrValue} size={192} />
                   </div>
-                  <p className="mt-2 text-center font-mono text-sm font-bold tracking-widest text-orange-600">
+                  <p className="mt-3 text-center font-mono text-lg font-bold tracking-widest text-orange-600">
                     {parentCode}
                   </p>
                 </div>
