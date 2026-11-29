@@ -283,7 +283,10 @@ export default async function handler(req, res) {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
-      payment_method_types: ['card', 'link'],
+      // Solo 'card': Link queda fuera (decisión de Donovan, 2026-11-29).
+      // Apple Pay y Google Pay viajan DENTRO de 'card': Stripe los muestra
+      // automáticamente según el dispositivo/navegador del visitante.
+      payment_method_types: ['card'],
       line_items: lineItems,
       ...(stripeCustomerId
         ? {
