@@ -149,7 +149,7 @@ export function JourneyDateTimePicker({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.97 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="dark:border-orange-500/35 absolute z-50 mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:bg-zinc-900/95 dark:ring-white/10"
+          className="mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:border-orange-500/35 dark:bg-zinc-900/95 dark:ring-white/10"
         >
           <div className="flex flex-col gap-6 lg:flex-row">
             {/* Izquierda: Calendario */}
