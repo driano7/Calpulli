@@ -524,6 +524,17 @@ export default function CheckoutPage() {
       unitPrice: item.price || 0,
     }))
 
+  // Si algo falla, que el error se VEA: baja hasta el recuadro junto al
+  // botón de pago (antes el aviso salía hasta arriba y parecía que el
+  // botón "cargaba y no pasaba nada").
+  useEffect(() => {
+    if (!error) return
+    const target =
+      document.getElementById('checkout-pay-error') ||
+      document.getElementById('checkout-top-error')
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [error])
+
   const createCheckoutSession = async () => {
     const invalidItems = items.filter((item) => !item.date || !item.time)
     if (invalidItems.length > 0) {
@@ -1305,7 +1316,10 @@ export default function CheckoutPage() {
           </div>
 
           {error && (
-            <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-600 dark:bg-red-500/20 dark:text-red-300">
+            <div
+              id="checkout-top-error"
+              className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-600 dark:bg-red-500/20 dark:text-red-300"
+            >
               {error}
             </div>
           )}
@@ -2075,6 +2089,15 @@ export default function CheckoutPage() {
                           'Después del pago recibirás un ticket con código QR por cada experiencia.'
                         )}
                   </div>
+
+                  {error && (
+                    <div
+                      id="checkout-pay-error"
+                      className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600 dark:bg-red-500/20 dark:text-red-300"
+                    >
+                      {error}
+                    </div>
+                  )}
 
                   <button
                     onClick={() => void createCheckoutSession()}
