@@ -128,7 +128,7 @@
     "persons": "personas",
     "currency": "Moneda",
     "customer": "Cliente",
-    "payment": "Detalles de la tarjeta",
+    "payment": "Detalles de pago",
     "qrNote": "Después del pago recibirás un ticket con código QR por cada experiencia. Podrás descargarlos desde tu perfil.",
     "testMode": "Stripe modo prueba — usa la tarjeta 4242 4242 4242 4242",
     "cardNumber": "Número de tarjeta",
