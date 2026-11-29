@@ -145,7 +145,7 @@ export function CryptoPayment({
         testToggle: 'Modo testing (mock)',
         testHint: 'Usa direcciones mock — cualquier hash con "mock" confirma al instante',
         mockBtn: 'Usar hash mock para probar →',
-        scanQr: 'Escanear QR',
+        scanQr: 'Escanear el QR de mi transacción',
         uploadQr: 'Subir imagen QR',
         mockBadge: 'TESTING',
       }
@@ -160,7 +160,7 @@ export function CryptoPayment({
         testToggle: 'Testing mode (mock)',
         testHint: 'Use mock addresses — any hash with "mock" confirms instantly',
         mockBtn: 'Use mock hash to test →',
-        scanQr: 'Scan QR',
+        scanQr: 'Scan my transaction QR',
         uploadQr: 'Upload QR image',
         mockBadge: 'TESTING',
       }
