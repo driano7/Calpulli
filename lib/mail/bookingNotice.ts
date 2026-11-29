@@ -141,6 +141,8 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
 <html><body style="margin:0;padding:0;background:#fafaf9">
   <div style="max-width:600px;margin:0 auto;padding:28px 18px;font-family:Arial,Helvetica,sans-serif;color:#1c1917">
     <div style="font-weight:800;font-size:13px;letter-spacing:3px;color:#E4007C">CALPULLI CDMX</div>
+    <p style="margin:16px 0 0;font-size:16px">${isEn ? 'Hi' : '¡Hola'}, ${escapeHtml(name)}! 👋</p>
+    <p style="margin:2px 0 0;color:#57534e;font-size:14px">${isEn ? 'Your booking is all set — here is your ticket.' : 'Tu reserva está lista — aquí tienes tu boleto.'}</p>
     <h1 style="font-size:26px;line-height:1.2;margin:12px 0 4px">${escapeHtml(title)}</h1>
     ${
       subtitle
@@ -180,7 +182,7 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
       }</p>
     </div>
     <p style="margin:18px 0 0;color:#78716c;font-size:12px">${
-      isEn ? 'Questions or changes? WhatsApp: ' : '¿Dudas o cambios? WhatsApp: '
+      isEn ? '💬 Questions or changes? WhatsApp: ' : '💬 ¿Dudas o cambios? WhatsApp: '
     }<a href="${whatsappUrl}" style="color:#E4007C">${escapeHtml(whatsappUrl.replace('https://wa.me/', '+'))}</a></p>
   </div>
 </body></html>`
@@ -191,6 +193,7 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     const code = ticket?.ticketCode || reference
     const lines = [
       `CALPULLI CDMX — ${title}`,
+      `${isEn ? 'Hi' : '¡Hola'}, ${name}!`,
       `${dateLong} · ${time}`,
       `${isEn ? 'Participant' : 'Participante'}: ${name}${ticket?.isResponsible ? (isEn ? ' (responsible)' : ' (responsable)') : ''}`,
       `${isEn ? 'Meeting point' : 'Punto de encuentro'}: ${meetingPoint}`,
