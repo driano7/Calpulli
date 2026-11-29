@@ -650,9 +650,8 @@ export const DEFAULT_TEMPLATES: Record<string, LocalizedTemplate> = {
       </table>
       <p style="margin:20px 0 0;color:#57534e;line-height:1.7">Cada persona tiene su propio ticket con su código QR. Muéstralo al llegar.</p>
       {{ticketsList}}
-      ${btn('{{ticketUrl}}', 'Ver mi ticket')}
     `),
-    text: `Reserva confirmada {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}} · {{guests}} personas\n{{meetingPoint}}\nTotal: {{total}} {{currency}}\nTicket: {{ticketUrl}}`,
+    text: `Reserva confirmada {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}} · {{guests}} personas\n{{meetingPoint}}\nTotal: {{total}} {{currency}}\nTus códigos QR van en este correo y en el PDF adjunto.`,
   },
   ticket_participant: {
     subject: {
@@ -669,7 +668,6 @@ export const DEFAULT_TEMPLATES: Record<string, LocalizedTemplate> = {
           <tr><td style="padding:4px 0;color:#78716c;font-size:13px">Punto de encuentro</td><td align="right" style="padding:4px 0;font-weight:700">{{meetingPoint}}</td></tr>
         </table>
         <p style="margin:20px 0 0;color:#57534e;line-height:1.7">Muestra este QR al llegar. Es tu ticket individual.</p>
-        ${btn('{{ticketUrl}}', 'Ver mi ticket con QR')}
       `),
       en: wrap(`
         <h2 style="margin:0 0 4px;font-size:20px">Your ticket</h2>
@@ -680,12 +678,11 @@ export const DEFAULT_TEMPLATES: Record<string, LocalizedTemplate> = {
           <tr><td style="padding:4px 0;color:#78716c;font-size:13px">Meeting point</td><td align="right" style="padding:4px 0;font-weight:700">{{meetingPoint}}</td></tr>
         </table>
         <p style="margin:20px 0 0;color:#57534e;line-height:1.7">Show this QR when you arrive. This is your individual ticket.</p>
-        ${btn('{{ticketUrl}}', 'View my ticket with QR')}
       `),
     },
     text: {
-      es: `Tu ticket {{ticketCode}} · {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}}\n{{meetingPoint}}\nTicket: {{ticketUrl}}`,
-      en: `Your ticket {{ticketCode}} · {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}}\n{{meetingPoint}}\nTicket: {{ticketUrl}}`,
+      es: `Tu ticket {{ticketCode}} · {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}}\n{{meetingPoint}}\nTu QR va en la versión HTML de este correo y en el PDF adjunto.`,
+      en: `Your ticket {{ticketCode}} · {{bookingReference}}\n{{experienceTitle}}\n{{startDate}} {{startTime}}\n{{meetingPoint}}\nYour QR is in the HTML version of this email and in the attached PDF.`,
     },
   },
   booking_cash_reserved: {
