@@ -48,7 +48,7 @@ export default function DemoDashboardPreview() {
   return (
     <>
       <Head>
-        <title>Demo Partner Dashboard — Hostal MX</title>
+        <title>Demo Partner Dashboard — Hostal Calpulli</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <DashboardLayout demo>
