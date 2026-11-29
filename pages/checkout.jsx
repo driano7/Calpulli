@@ -23,7 +23,6 @@ import { useCartStore } from '@/lib/store/useCartStore'
 import { useAuth } from '@/lib/hooks/useAuth'
 import { useLanguage } from '@/lib/hooks/useLanguage'
 import { COUNTRY_PHONE_CODES } from '@/lib/demographics'
-import { FlipCard } from '@/components/ui/FlipCard'
 import { VirtualTicket } from '@/components/tickets/VirtualTicket'
 import { MasterTicket } from '@/components/tickets/MasterTicket'
 import { CryptoPayment } from '@/components/CryptoPayment'
@@ -191,15 +190,6 @@ export default function CheckoutPage() {
   }, [])
 
   // Consultar el límite de reservas por journey para este usuario/identidad.
-  // Form de la tarjeta (vista previa visual en la flip card)
-  const [form, setForm] = useState({
-    cardNumber: '',
-    cardHolder: '',
-    expiration: '',
-    cvv: '',
-  })
-  const [focusField, setFocusField] = useState(null)
-
   // ── Guest + Nombres de participantes ──────────────────────────────
   const [guestEmail, setGuestEmail] = useState('')
   const [guestEmailTouched, setGuestEmailTouched] = useState(false)
@@ -499,25 +489,6 @@ export default function CheckoutPage() {
     if (isGuest && !emailOk) return false
     return true
   })()
-
-  const handleCardInput = (field) => (e) => {
-    let value = e.target.value
-    if (field === 'cardNumber') {
-      const digits = value.replace(/\D/g, '').slice(0, 19)
-      value = digits.replace(/(.{4})/g, '$1 ').trim()
-    }
-    if (field === 'expiration') {
-      const digits = value.replace(/\D/g, '').slice(0, 4)
-      value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits
-    }
-    if (field === 'cvv') {
-      value = value.replace(/\D/g, '').slice(0, 4)
-    }
-    if (field === 'cardHolder') {
-      value = value.toUpperCase()
-    }
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
 
   // El carrito guarda SIEMPRE pesos (ver useCartStore): aqui no se convierte nada.
   const formatPrice = (price) => formatPriceMXN(price, locale)
@@ -2038,68 +2009,38 @@ export default function CheckoutPage() {
                 </>
               ) : payMethod === 'card' ? (
                 <>
-                  <div className="mx-auto w-full max-w-full overflow-hidden">
-                    <FlipCard
-                      cardNumber={form.cardNumber}
-                      cardHolder={form.cardHolder}
-                      expiration={form.expiration}
-                      cvv={form.cvv}
-                      isFlipped={focusField === 'cvv'}
-                    />
+                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-center dark:border-white/10 dark:bg-zinc-800/50">
+                    <p className="flex items-center justify-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                      <Lock className="h-4 w-4" />
+                      {locale === 'es' ? 'Pago seguro vía Stripe' : 'Secure payment via Stripe'}
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      {locale === 'es'
+                        ? 'Te redirigimos a Stripe para completar tu pago. Aquí no te pedimos los datos de tu tarjeta.'
+                        : 'We redirect you to Stripe to complete your payment. We never ask for your card details here.'}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-black italic tracking-wider text-[#1A1F71] shadow-sm">
+                        VISA
+                      </span>
+                      <span className="flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-bold text-zinc-700 shadow-sm">
+                        <svg className="h-3.5 w-6" viewBox="0 0 24 16" aria-hidden="true">
+                          <circle cx="9" cy="8" r="6" fill="#EB001B" />
+                          <circle cx="15" cy="8" r="6" fill="#F79E1B" fillOpacity="0.85" />
+                        </svg>
+                        Mastercard
+                      </span>
+                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-black tracking-wider text-[#2E77BC] shadow-sm">
+                        AMEX
+                      </span>
+                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow-sm">
+                        Apple Pay
+                      </span>
+                      <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 shadow-sm">
+                        <span className="font-bold text-[#4285F4]">G</span> Pay
+                      </span>
+                    </div>
                   </div>
-
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="cc-number"
-                      placeholder={t('checkout.cardNumber', 'Número de tarjeta')}
-                      value={form.cardNumber}
-                      onChange={handleCardInput('cardNumber')}
-                      onFocus={() => setFocusField('cardNumber')}
-                      onBlur={() => setFocusField(null)}
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm text-gray-900 focus:border-orange-500 focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-white sm:col-span-2"
-                    />
-                    <input
-                      type="text"
-                      autoComplete="cc-name"
-                      placeholder={t('checkout.cardHolder', 'Nombre en la tarjeta')}
-                      value={form.cardHolder}
-                      onChange={handleCardInput('cardHolder')}
-                      onFocus={() => setFocusField('cardHolder')}
-                      onBlur={() => setFocusField(null)}
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm text-gray-900 focus:border-orange-500 focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-white sm:col-span-2"
-                    />
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="cc-exp"
-                      placeholder={t('checkout.expiration', 'MM/AA')}
-                      value={form.expiration}
-                      onChange={handleCardInput('expiration')}
-                      onFocus={() => setFocusField('expiration')}
-                      onBlur={() => setFocusField(null)}
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm text-gray-900 focus:border-orange-500 focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-white"
-                    />
-                    <input
-                      type="password"
-                      inputMode="numeric"
-                      autoComplete="cc-csc"
-                      placeholder={t('checkout.cvv', 'CVV')}
-                      value={form.cvv}
-                      onChange={handleCardInput('cvv')}
-                      onFocus={() => setFocusField('cvv')}
-                      onBlur={() => setFocusField(null)}
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm text-gray-900 focus:border-orange-500 focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-white"
-                    />
-                  </div>
-
-                  <p className="mt-3 text-xs text-zinc-500 dark:text-gray-500">
-                    {t(
-                      'checkout.cardPreviewNote',
-                      'Esta es una vista previa visual. El cobro real ocurre en el checkout seguro de Stripe.'
-                    )}
-                  </p>
 
                   <div className="mt-4 rounded-xl border border-orange-500/20 bg-orange-500/10 p-4 text-xs text-orange-600 dark:text-orange-300">
                     {isGuest
