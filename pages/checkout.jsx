@@ -102,8 +102,16 @@ export default function CheckoutPage() {
 
   const removePartnerReferral = () => {
     clearStoredReferral()
+    setManualRef('')
     setManualRefError(null)
   }
+
+  // Si el visitante llegó por el link de un hotel/socio, el campo nace
+  // LLENO con ese código — pero editable: no es a huevo (decisión de
+  // Donovan, 2026-11-29). Al aplicar, se valida y se guarda el nuevo.
+  useEffect(() => {
+    if (partnerRef) setManualRef(partnerRef)
+  }, [partnerRef])
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showCancelNotice, setShowCancelNotice] = useState(false)
@@ -1657,40 +1665,41 @@ export default function CheckoutPage() {
                     htmlFor="partner-ref-code"
                     className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                   >
-                    {locale === 'es' ? 'Código de referido (opcional)' : 'Referral code (optional)'}
+                    {locale === 'es' ? 'Código de tu hotel u hostal (opcional)' : 'Your hotel or hostel code (optional)'}
                   </label>
                   {partnerReferral?.partner ? (
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                        {partnerReferral.partner.name} · {partnerRef}
-                      </span>
+                    <p className="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      {partnerReferral.partner.name} · {partnerRef}
+                    </p>
+                  ) : null}
+                  <div className="mt-2 flex gap-2">
+                    <input
+                      id="partner-ref-code"
+                      type="text"
+                      value={manualRef}
+                      onChange={(e) => setManualRef(e.target.value)}
+                      placeholder={
+                        locale === 'es' ? 'Código de tu hotel u hostal' : 'Your hotel or hostel code'
+                      }
+                      className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-white/10 dark:bg-zinc-950 dark:text-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void applyManualRef()}
+                      className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
+                    >
+                      {locale === 'es' ? 'Aplicar' : 'Apply'}
+                    </button>
+                    {partnerReferral?.partner ? (
                       <button
                         type="button"
                         onClick={removePartnerReferral}
-                        className="rounded-lg border px-2 py-1 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        className="rounded-lg border px-3 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
                       >
                         {locale === 'es' ? 'Quitar' : 'Remove'}
                       </button>
-                    </div>
-                  ) : (
-                    <div className="mt-2 flex gap-2">
-                      <input
-                        id="partner-ref-code"
-                        type="text"
-                        value={manualRef}
-                        onChange={(e) => setManualRef(e.target.value)}
-                        placeholder="hostal-mx"
-                        className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-white/10 dark:bg-zinc-950 dark:text-white"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => void applyManualRef()}
-                        className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
-                      >
-                        {locale === 'es' ? 'Aplicar' : 'Apply'}
-                      </button>
-                    </div>
-                  )}
+                    ) : null}
+                  </div>
                   {manualRefError ? (
                     <p className="mt-1 text-xs text-red-500">{manualRefError}</p>
                   ) : null}
