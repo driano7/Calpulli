@@ -90,11 +90,15 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
   const formatDate = (dateStr: string) => {
     if (!dateStr) return ''
     const date = new Date(dateStr)
+    // Fecha sin hora = medianoche UTC: se formatea en UTC para que no se
+    // recorra al día anterior en husos negativos.
+    const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr).trim())
     return date.toLocaleDateString('es-MX', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      ...(isDateOnly ? { timeZone: 'UTC' } : {}),
     })
   }
 
