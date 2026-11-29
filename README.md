@@ -45,3 +45,5 @@ Los roles se resuelven por `ADMIN_EMAILS` y `EMPLOYEE_EMAILS` en las variables d
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE). © 2024–2026 Donovan Riaño / Calpulli CDMX.
+
+<!-- deploy-trigger 2026-11-29: forzar build de Vercel con el correo-boleto (d66d860) -->
