@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Copy, Check, Wallet, ScanLine, Upload, FlaskConical } from 'lucide-react'
+import { X, Copy, Check, Wallet, ScanLine, FlaskConical } from 'lucide-react'
 import { useLanguage } from '@/lib/hooks/useLanguage'
 import { WALLETS, MOCK_WALLETS, type NetworkKey } from '@/lib/crypto/addresses'
 import type { PaymentStatus } from '@/lib/crypto/verify'
@@ -238,7 +238,6 @@ export function CryptoPayment({
     mxnPerUsd: number
   } | null>(null)
   const [rateLoading, setRateLoading] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const confirmedRef = useRef(false)
   const quoteIdRef = useRef<string | undefined>(undefined)
@@ -444,45 +443,6 @@ export function CryptoPayment({
     setShowQrScanner(false)
   }
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    try {
-      // Intenta con BarcodeDetector sobre imagen
-      if ('BarcodeDetector' in window) {
-        const bitmap = await createImageBitmap(file)
-        const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] })
-        const codes = await detector.detect(bitmap)
-        if (codes.length > 0) {
-          handleQrScanned(codes[0].rawValue)
-          return
-        }
-      }
-      // Fallback: usa zxing para imagen
-      const { BrowserMultiFormatReader } = await import('@zxing/browser')
-      const reader = new BrowserMultiFormatReader()
-      const imgUrl = URL.createObjectURL(file)
-      const img = new Image()
-      img.src = imgUrl
-      await new Promise<void>((res, rej) => {
-        img.onload = () => res()
-        img.onerror = () => rej()
-      })
-      const canvas = document.createElement('canvas')
-      canvas.width = img.width
-      canvas.height = img.height
-      const ctx = canvas.getContext('2d')!
-      ctx.drawImage(img, 0, 0)
-      // zxing puede leer desde canvas via decodeFromCanvas si está disponible, sino intenta con detector
-      URL.revokeObjectURL(imgUrl)
-      // Si no se pudo, avisa
-      setStatusMessage(isEs ? 'No se pudo leer el QR de la imagen' : 'Could not read QR from image')
-    } catch {
-      setStatusMessage(isEs ? 'Error al leer QR' : 'Error reading QR')
-    }
-    if (fileInputRef.current) fileInputRef.current.value = ''
-  }
-
   // Con cotización Lightning, el QR y el texto son el INVOICE (monto exacto),
   // no la dirección: pagar la dirección sería pagar un monto cualquiera.
   const payTarget =
@@ -594,8 +554,11 @@ export function CryptoPayment({
                     </p>
                   )}
                   <div className="grid gap-3">
-                    {walletsToShow.map((wallet) => (
-                      <button
+                    {walletsToShow.map((wallet, walletIdx) => (
+                      <motion.button
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.06 * walletIdx, duration: 0.3 }}
                         key={`${wallet.network}-${wallet.label}`}
                         type="button"
                         disabled={Boolean(wallet.pending)}
@@ -638,7 +601,7 @@ export function CryptoPayment({
                             </p>
                           ) : null}
                         </div>
-                      </button>
+                      </motion.button>
                     ))}
                   </div>
                 </>
@@ -660,7 +623,10 @@ export function CryptoPayment({
                       </span>
                     )}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <motion.img
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
                         payTarget
                       )}`}
@@ -672,7 +638,7 @@ export function CryptoPayment({
                         ? `${payTarget.slice(0, 72)}…`
                         : payTarget}
                     </p>
-                    <div className="mt-3 flex justify-center gap-2">
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.3 }} className="mt-3 flex justify-center gap-2">
                       <button
                         type="button"
                         onClick={copyAddress}
@@ -699,7 +665,7 @@ export function CryptoPayment({
                       >
                         QR PNG
                       </button>
-                    </div>
+                    </motion.div>
                   </div>
 
                   {selectedWallet.network === 'LIGHTNING' && quote?.invoice ? (
@@ -723,7 +689,7 @@ export function CryptoPayment({
                     <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-gray-300">
                       {L.referenceLabel}
                     </label>
-                    <div className="flex gap-2">
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26, duration: 0.3 }} className="flex gap-2">
                       <input
                         type="text"
                         value={txHash}
@@ -739,8 +705,8 @@ export function CryptoPayment({
                       >
                         Verificar
                       </button>
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    </motion.div>
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.3 }} className="mt-2 flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => setShowQrScanner((v) => !v)}
@@ -748,14 +714,6 @@ export function CryptoPayment({
                       >
                         <ScanLine className="h-3.5 w-3.5" />
                         {L.scanQr}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-300"
-                      >
-                        <Upload className="h-3.5 w-3.5" />
-                        {L.uploadQr}
                       </button>
                       {isTestMode && (
                         <button
@@ -767,14 +725,7 @@ export function CryptoPayment({
                           {L.mockBtn}
                         </button>
                       )}
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={handleFileUpload}
-                      />
-                    </div>
+                    </motion.div>
                     {showQrScanner && (
                       <div className="mt-3">
                         <AnyQrScanner
