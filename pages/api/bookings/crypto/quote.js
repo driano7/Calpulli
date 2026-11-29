@@ -58,6 +58,12 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Wallet no configurada para esa red' })
   }
 
+  if (!wallet.address) {
+    return res
+      .status(400)
+      .json({ error: en ? 'This network is not active yet' : 'Esta red aún no está activa' })
+  }
+
   try {
     const partner = await resolvePartnerForRequest(req, req.body || {})
     const fiatTotal = computeFiatTotal(items, partner)
