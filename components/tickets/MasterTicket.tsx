@@ -69,7 +69,7 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
       experienceTitle: b.experienceTitle,
       date: b.date,
       time: b.time,
-      ticketCode: b.ticketCode,
+      ticketCode: (b as any).tickets?.[i]?.ticketCode || b.ticketCode,
       isResponsible: i === 0 && b === responsibleBooking,
     }))
   })
