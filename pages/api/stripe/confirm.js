@@ -1,4 +1,4 @@
-import { getStripeClient } from '@/lib/stripe'
+import { getStripeClient, resolveStripeSecretKey, isStripeTestKey } from '@/lib/stripe'
 import {
   createBookingInTurso,
   findBookingsByStripeSession,
@@ -424,6 +424,11 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, bookings })
   } catch (error) {
     console.error('stripe.confirm error:', error)
-    return res.status(500).json({ error: 'No pudimos confirmar tu pago' })
+    // En modo test se devuelve el error real: sin dinero real en juego,
+    // ocultar el detalle solo estorba el diagnóstico.
+    const testMode = isStripeTestKey(resolveStripeSecretKey())
+    return res.status(500).json({
+      error: testMode && err instanceof Error ? err.message : 'No pudimos confirmar tu pago',
+    })
   }
 }
