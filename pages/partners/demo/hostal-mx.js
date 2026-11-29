@@ -1,5 +1,5 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX
-// Sales demo for Hostal MX. Uses the REAL referral infra (no fake data in DB).
+// Sales demo for Hostal Calpulli. Uses the REAL referral infra (no fake data in DB).
 // SEO: noindex, nofollow. Mobile-first (WhatsApp delivery).
 import Head from 'next/head'
 import Link from '@/components/Link'
@@ -24,7 +24,7 @@ export default function HostalMxDemo() {
   return (
     <>
       <Head>
-        <title>Tu alianza con Calpulli CDMX — Hostal MX (demo para socios)</title>
+        <title>Tu alianza con Calpulli CDMX — Hostal Calpulli (demo para socios)</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
@@ -105,10 +105,10 @@ export default function HostalMxDemo() {
             </a>
           </p>
           <div className="mt-3 rounded-2xl bg-emerald-50 p-4 text-sm dark:bg-emerald-500/10">
-            <p className="font-bold">Recomendado para huéspedes de Hostal MX Demo</p>
+            <p className="font-bold">Recomendado para huéspedes de Hostal Calpulli</p>
             <p>Explora los journeys seleccionados para tu estancia en la Ciudad de México.</p>
             <p className="mt-1 font-semibold">
-              Tu descuento de huésped del 10% ya está activo. — Hostal MX Demo
+              Tu descuento de huésped del 10% ya está activo. — Hostal Calpulli
             </p>
           </div>
           <p className="mt-2 text-xs text-zinc-500">
@@ -180,7 +180,7 @@ export default function HostalMxDemo() {
           <dl className="mt-3 space-y-1 text-sm">
             <div className="flex justify-between">
               <dt>Beneficio</dt>
-              <dd>Hostal MX Demo — beneficio de huésped del 10% aplicado</dd>
+              <dd>Hostal Calpulli — beneficio de huésped del 10% aplicado</dd>
             </div>
             <div className="flex justify-between">
               <dt>Importe regular</dt>
@@ -246,7 +246,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /journeys?ref=hostal-mx-demo
+                /journeys?ref=hostal-calpulli-demo
               </a>
             </li>
             <li>
@@ -260,7 +260,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /journeys/{twoJourneys[0]?.slug}?ref=hostal-mx-demo
+                /journeys/{twoJourneys[0]?.slug}?ref=hostal-calpulli-demo
               </a>
             </li>
             <li>
@@ -270,7 +270,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /recommendations?ref=hostal-mx-demo (→ /local)
+                /recommendations?ref=hostal-calpulli-demo (→ /local)
               </a>
             </li>
             <li>
@@ -280,7 +280,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /custom-journey?ref=hostal-mx-demo
+                /custom-journey?ref=hostal-calpulli-demo
               </a>
             </li>
             <li>
@@ -295,7 +295,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /journeys?ref=hostal-mx-demo&amp;placement=front-desk
+                /journeys?ref=hostal-calpulli-demo&amp;placement=front-desk
               </a>
             </li>
             <li>
@@ -310,7 +310,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /journeys?ref=hostal-mx-demo&amp;placement=check-in-card-a
+                /journeys?ref=hostal-calpulli-demo&amp;placement=check-in-card-a
               </a>
             </li>
             <li>
@@ -325,7 +325,7 @@ export default function HostalMxDemo() {
                 target="_blank"
                 rel="noreferrer"
               >
-                /journeys?ref=hostal-mx-demo&amp;placement=whatsapp
+                /journeys?ref=hostal-calpulli-demo&amp;placement=whatsapp
               </a>
             </li>
           </ul>
@@ -350,7 +350,7 @@ export default function HostalMxDemo() {
             ))}
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Guest cards, sticker, WhatsApp e Instagram usan tu nombre, código HOSTALMXDEMO y 10% de
+            Guest cards, sticker, WhatsApp e Instagram usan tu nombre, código HOSTALCALPULLI y 10% de
             descuento.
           </p>
         </section>
