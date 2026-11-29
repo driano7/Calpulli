@@ -304,12 +304,14 @@ export default async function handler(req, res) {
     }
 
     if (partner) {
-      await recordPartnerEvent({
+      // Analítica: NO se espera — la redirección a Stripe sale en cuanto
+      // Stripe devuelve la URL (esto agregaba una escritura a BD al camino).
+      recordPartnerEvent({
         partner,
         eventType: 'CHECKOUT_STARTED',
         eventKey: `${session.id}:CHECKOUT_STARTED:${partner.id}`,
         path: '/checkout',
-      })
+      }).catch(() => {})
     }
 
     return res.status(200).json({
