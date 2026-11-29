@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import DashboardLayout from '@/components/partners/dashboard/DashboardLayout'
 import LinkGenerator from '@/components/partners/LinkGenerator'
+import { PaymentLinkGenerator } from '@/components/partners/PaymentLinkPanel'
 
 export default function LinksPage() {
   const router = useRouter()
@@ -36,7 +37,10 @@ export default function LinksPage() {
   return (
     <DashboardLayout>
       {partner ? (
-        <LinkGenerator partner={partner} />
+        <>
+          <LinkGenerator partner={partner} />
+          <PaymentLinkGenerator partner={partner} partnerId={partnerId} />
+        </>
       ) : (
         <p className="text-sm text-zinc-500">Cargando…</p>
       )}
