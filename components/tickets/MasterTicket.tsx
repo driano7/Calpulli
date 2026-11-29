@@ -10,6 +10,7 @@ import { Share, Download, FileText, Users, Clock, MapPin, Link as LinkIcon } fro
 import { useLanguage } from '@/lib/hooks/useLanguage'
 import { QRCodeSVG } from 'qrcode.react'
 import { formatPriceMXN } from '@/lib/currency'
+import { JOURNEYS } from '@/data/journeysData'
 
 interface MasterTicketProps {
   /** Todos los bookings de la compra (uno por experiencia/actividad). */
@@ -61,6 +62,20 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
   const responsibleName = responsibleBooking?.customerName || ''
   const responsiblePhone = responsibleBooking?.customerPhone || ''
   const responsibleEmail = responsibleBooking?.customerEmail || ''
+
+  // Foto del journey para el encabezado: primero la que traiga la reserva;
+  // si el flujo la perdió (p. ej. al volver de Stripe se reconstruye el
+  // carrito sin imageUrl), se resuelve desde el catálogo por id o título.
+  const headerImage =
+    responsibleBooking?.experienceImage ||
+    (JOURNEYS as any[]).find(
+      (j) =>
+        ((responsibleBooking as any)?.experienceId &&
+          j.experience === (responsibleBooking as any).experienceId) ||
+        j.title_es === responsibleBooking?.experienceTitle ||
+        j.title_en === responsibleBooking?.experienceTitle
+    )?.heroImage ||
+    null
 
   /** Todos los participantes aplanados de todos los bookings. */
   const allParticipants = bookings.flatMap((b) => {
@@ -223,9 +238,9 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
       >
         {/* Header */}
         <div className="relative h-40 bg-gradient-to-r from-[#E4007C] to-[#BE1588]">
-          {responsibleBooking?.experienceImage ? (
+          {headerImage ? (
             <img
-              src={responsibleBooking.experienceImage}
+              src={headerImage}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
             />
