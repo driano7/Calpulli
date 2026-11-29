@@ -223,13 +223,13 @@ export async function resolvePartner(ref: unknown): Promise<Partner | null> {
 
 /**
  * Environment-controlled demo seed. ONLY when SEED_DEMO_PARTNER=1.
- * Creates Hostal MX Demo (HOSTEL, 10%/10%/30d) idempotently; never touches
+ * Creates Hostal Calpulli (HOSTEL, 10%/10%/30d) idempotently; never touches
  * bookings/events/commissions. No-op otherwise (production stays clean).
  */
 export async function ensureDemoPartnerIfEnabled(ref: unknown): Promise<void> {
   if (process.env.SEED_DEMO_PARTNER !== '1') return
   const slug = normalizeSlug(ref)
-  if (slug !== 'hostal-mx-demo' && normalizeCode(ref) !== 'hostalmxdemo') return
+  if (slug !== 'hostal-calpulli-demo' && normalizeCode(ref) !== 'hostalcalpulli') return
   await ensurePartnerSchema()
   const { ensurePartnerAccountSchema } = await import('./accounts')
   await ensurePartnerAccountSchema()
@@ -237,7 +237,7 @@ export async function ensureDemoPartnerIfEnabled(ref: unknown): Promise<void> {
     await turso.execute({
       sql: `INSERT OR IGNORE INTO partners (slug, referral_code, name, type, status, guest_discount_pct, commission_pct, attribution_days)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: ['hostal-mx-demo', 'hostalmxdemo', 'Hostal MX Demo', 'HOSTEL', 'ACTIVE', 0.1, 0.1, 30],
+      args: ['hostal-calpulli-demo', 'hostalcalpulli', 'Hostal Calpulli', 'HOSTEL', 'ACTIVE', 0.1, 0.1, 30],
     })
   } catch {
     // best effort
