@@ -598,6 +598,7 @@ export function CryptoPayment({
                       <button
                         key={`${wallet.network}-${wallet.label}`}
                         type="button"
+                        disabled={Boolean(wallet.pending)}
                         onClick={() => {
                           setSelectedWallet(wallet)
                           setQuote(null)
@@ -610,7 +611,7 @@ export function CryptoPayment({
                           void loadQuote(wallet)
                         }}
                         style={{ borderColor: `${NETWORK_COLORS[wallet.network] || '#a1a1aa'}73` }}
-                        className="flex items-center gap-4 rounded-xl border p-4 text-left transition-all hover:bg-zinc-500/5"
+                        className={`flex items-center gap-4 rounded-xl border p-4 text-left transition-all ${wallet.pending ? 'cursor-not-allowed opacity-60' : 'hover:bg-zinc-500/5'}`}
                       >
                         <span className="text-2xl">{wallet.icon}</span>
                         <div className="flex-1">
@@ -624,11 +625,18 @@ export function CryptoPayment({
                                 {L.mockBadge}
                               </span>
                             )}
+                            {wallet.pending && (
+                              <span className="rounded bg-zinc-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">
+                                {isEs ? 'Pendiente' : 'Pending'}
+                              </span>
+                            )}
                           </p>
                           <p className="text-xs text-zinc-500">{renderColoredHint(wallet.hint)}</p>
-                          <p className="mt-1 break-all font-mono text-[10px] text-zinc-400">
-                            {wallet.address.slice(0, 20)}…
-                          </p>
+                          {wallet.address ? (
+                            <p className="mt-1 break-all font-mono text-[10px] text-zinc-400">
+                              {wallet.address.slice(0, 20)}…
+                            </p>
+                          ) : null}
                         </div>
                       </button>
                     ))}
