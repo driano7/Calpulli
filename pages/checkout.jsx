@@ -1685,7 +1685,7 @@ export default function CheckoutPage() {
                     <div className="mt-0 w-full">
                       <JourneyDateTimePicker
                         item={item}
-                        onChange={(date, time) => updateItem(item.lineId, { date, time })}
+                        onChange={(_lineId, date, time) => updateItem(item.lineId, { date, time })}
                         locale={locale}
                         dateTimeMap={item.experienceId === 'luchas' ? luchaDateTimeMap : undefined}
                       />
