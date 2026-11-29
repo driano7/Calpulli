@@ -222,8 +222,15 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="relative h-32 bg-gradient-to-r from-orange-500 to-orange-600">
-          <div className="absolute inset-0 bg-black/20" />
+        <div className="relative h-40 bg-gradient-to-r from-[#E4007C] to-[#BE1588]">
+          {responsibleBooking?.experienceImage ? (
+            <img
+              src={responsibleBooking.experienceImage}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-black/35" />
           <div className="absolute top-4 right-4">
             <button
               onClick={onClose}
@@ -240,9 +247,11 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
               </svg>
             </button>
           </div>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center">
-            <div className="font-serif text-2xl font-bold text-white">Calpulli CDMX</div>
-            <p className="text-xs text-white/80">Exclusive Mexico Experiences</p>
+          <div className="absolute bottom-4 left-1/2 w-full -translate-x-1/2 px-4 text-center">
+            <div className="font-serif text-2xl font-bold text-white">
+              {responsibleBooking?.experienceTitle || 'Calpulli CDMX'}
+            </div>
+            <p className="text-xs text-white/80">Calpulli CDMX · Exclusive Mexico Experiences</p>
           </div>
         </div>
 
@@ -258,7 +267,7 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
                   <div className="flex justify-center">
                     <QRCodeSVG value={qrValue} size={192} />
                   </div>
-                  <p className="mt-3 text-center font-mono text-lg font-bold tracking-widest text-orange-600">
+                  <p className="mt-3 text-center font-mono text-lg font-bold tracking-widest text-[#E4007C]">
                     {parentCode}
                   </p>
                 </div>
@@ -289,9 +298,9 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
           </div>
 
           {/* Responsable */}
-          <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 dark:border-orange-500/30 dark:bg-orange-500/10">
+          <div className="rounded-xl border border-pink-200 bg-pink-50 p-4 dark:border-pink-500/30 dark:bg-pink-500/10">
             <div className="flex items-center gap-3">
-              <Users className="h-5 w-5 text-orange-600" />
+              <Users className="h-5 w-5 text-[#E4007C]" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   {isEs ? 'Responsable de la reserva' : 'Reservation Responsible'}
@@ -373,7 +382,7 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
           <button
             onClick={generateTicketImage}
             disabled={isGenerating !== null}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 px-4 font-semibold text-white transition-colors hover:bg-orange-600 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E4007C] py-3 px-4 font-semibold text-white transition-colors hover:bg-[#BE1588] disabled:opacity-50"
           >
             {isGenerating === 'png' ? (
               <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
