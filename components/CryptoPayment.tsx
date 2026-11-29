@@ -41,15 +41,15 @@ const STATUS_STYLES: Record<PaymentStatus, { color: string; labelEs: string; lab
 // Bitcoin y Lightning en amarillo, ETH morado, BTC amarillo y las
 // stablecoins (USDT/USDC) en verde.
 const NETWORK_COLORS: Record<string, string> = {
-  ETHEREUM: '#627EEA',
-  BASE: '#627EEA',
-  ARBITRUM: '#627EEA',
-  OPTIMISM: '#627EEA',
+  ETHEREUM: '#8B5CF6',
+  BASE: '#8B5CF6',
+  ARBITRUM: '#8B5CF6',
+  OPTIMISM: '#8B5CF6',
   BITCOIN: '#F7931A',
   LIGHTNING: '#EAB308',
 }
 const ASSET_COLORS: Record<string, string> = {
-  ETH: '#627EEA',
+  ETH: '#8B5CF6',
   BTC: '#F7931A',
   USDT: '#26A17B',
   USDC: '#26A17B',
