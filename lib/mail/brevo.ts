@@ -34,6 +34,7 @@ export async function sendBrevoEmail({
   subject,
   html,
   text,
+  attachment,
 }: {
   apiKey: string
   senderEmail: string
@@ -42,6 +43,8 @@ export async function sendBrevoEmail({
   subject: string
   html: string
   text?: string
+  /** Adjuntos: contenido en base64 (formato de la API de Brevo). */
+  attachment?: Array<{ name: string; content: string }>
 }): Promise<BrevoSendResponse> {
   if (!apiKey) {
     throw new BrevoError(401, null, 'BREVO_API_KEY no configurada')
@@ -53,6 +56,7 @@ export async function sendBrevoEmail({
     subject,
     htmlContent: html,
     textContent: text,
+    ...(attachment && attachment.length ? { attachment } : {}),
   }
 
   const controller = new AbortController()
