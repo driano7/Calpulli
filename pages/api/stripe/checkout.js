@@ -3,6 +3,8 @@ import { JOURNEYS } from '@/data/journeysData'
 import { resolvePartnerForRequest, recordPartnerEvent } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
 import { isLuchaDateValid } from '@/lib/db/schema'
+import { getSessionUser } from '@/lib/auth'
+import { getOrCreateStripeCustomer } from '@/lib/stripeCustomers'
 
 export const config = { runtime: 'nodejs' }
 
@@ -262,11 +264,35 @@ export default async function handler(req, res) {
         : {}),
     }
 
+    // Usuario REGISTRADO: su sesión de Stripe cuelga de su Customer y la
+    // tarjeta queda guardada para próximos pagos. Invitado: sin customer
+    // (puede guardar su tarjeta en Link, que es de Stripe, no nuestra).
+    // Cualquier fallo aquí NO bloquea la compra: se sigue como invitado.
+    let stripeCustomerId = null
+    try {
+      const authHeader = req.headers.authorization
+      if (authHeader?.startsWith('Bearer ')) {
+        const sessionUser = await getSessionUser(authHeader.slice(7))
+        if (sessionUser) {
+          stripeCustomerId = await getOrCreateStripeCustomer(sessionUser)
+        }
+      }
+    } catch {
+      stripeCustomerId = null
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       payment_method_types: ['card', 'link'],
       line_items: lineItems,
-      ...(customerEmail ? { customer_email: customerEmail } : {}),
+      ...(stripeCustomerId
+        ? {
+            customer: stripeCustomerId,
+            payment_intent_data: { setup_future_usage: 'off_session' },
+          }
+        : customerEmail
+          ? { customer_email: customerEmail }
+          : {}),
       locale: locale === 'es' ? 'es-419' : 'auto',
       metadata,
       success_url: `${baseUrl}/checkout?status=success&session_id={CHECKOUT_SESSION_ID}`,
