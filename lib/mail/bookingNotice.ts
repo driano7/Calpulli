@@ -65,7 +65,10 @@ function formatDateLong(startDate: string, isEn: boolean): string {
 
 /** Avisa al cliente según cómo pagó. Si falla el correo, la reserva sigue. */
 export async function notifyBooking(booking: any, options: NotifyBookingOptions): Promise<void> {
-  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || ''
+  // Sin NEXT_PUBLIC_SITE_URL configurada, la foto del journey salía con URL
+  // relativa y en el correo se veía rota: el respaldo es el dominio en vivo.
+  const origin =
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://donovan-amx.vercel.app'
   const whatsappUrl = BRAND.social.whatsapp
   const rawMeetingPoint = String(
     booking.meetingPoint || booking.meeting_point || booking.location || ''
