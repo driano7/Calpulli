@@ -235,12 +235,25 @@ export interface SendResult {
   providerId?: string
 }
 
+export interface MailAttachment {
+  filename: string
+  /** Contenido del archivo en base64. */
+  contentBase64: string
+}
+
 export interface SendOptions {
   to: string
   userId?: string | null
   vars?: Record<string, string | number>
   /** Idioma del destinatario ('es' | 'en'). Se usa para elegir la plantilla. */
   locale?: string
+  /**
+   * HTML extra armado en código que se inserta antes de </body>. Sirve para
+   * bloques que no dependen de la plantilla guardada en la BD (QR, fotos).
+   */
+  appendHtml?: string
+  /** Archivos adjuntos (p. ej. el boleto en PDF). */
+  attachments?: MailAttachment[]
 }
 
 /**
@@ -266,7 +279,12 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
     )
     const vars = { lang: locale, siteUrl: defaultSiteUrl, ...(options.vars ?? {}) }
     const subject = renderTemplate(template.subject, vars)
-    const html = renderTemplate(template.html, vars)
+    let html = renderTemplate(template.html, vars)
+    if (options.appendHtml) {
+      html = html.includes('</body>')
+        ? html.replace('</body>', `${options.appendHtml}</body>`)
+        : html + options.appendHtml
+    }
     const text = renderTemplate(template.text, vars)
     renderedSubject = subject
 
@@ -314,6 +332,10 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         subject,
         html,
         text,
+        attachment: options.attachments?.map((a) => ({
+          name: a.filename,
+          content: a.contentBase64,
+        })),
       })
 
       await logMail({
@@ -339,6 +361,10 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       subject,
       html,
       text,
+      attachments: options.attachments?.map((a) => ({
+        filename: a.filename,
+        content: Buffer.from(a.contentBase64, 'base64'),
+      })),
     })
 
     await logMail({
@@ -438,11 +464,12 @@ export async function trySend(
   to: string | null | undefined,
   userId: string | null | undefined,
   vars: Record<string, string | number>,
-  locale: string = 'es'
+  locale: string = 'es',
+  extras?: { appendHtml?: string; attachments?: MailAttachment[] }
 ): Promise<void> {
   if (!to) return
   try {
-    await sendMail(key, { to, userId, vars, locale })
+    await sendMail(key, { to, userId, vars, locale, ...(extras ?? {}) })
   } catch (error) {
     console.error(`[mail] fallo preparando ${key}:`, error)
   }
