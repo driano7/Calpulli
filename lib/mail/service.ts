@@ -256,6 +256,14 @@ export interface SendOptions {
   attachments?: MailAttachment[]
   /** Referencia de reserva asociada (para ligar el webhook de entrega). */
   bookingReference?: string | null
+  /** Cuerpo HTML completo construido en código: sustituye a la plantilla. */
+  htmlOverride?: string
+  /** Texto plano completo (acompaña a htmlOverride). */
+  textOverride?: string
+  /** Asunto completo: sustituye al de la plantilla. */
+  subjectOverride?: string
+  /** Código de ticket: la guarda de duplicados se aplica por ticket. */
+  ticketCode?: string | null
 }
 
 /**
@@ -280,27 +288,32 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       ''
     )
     const vars = { lang: locale, siteUrl: defaultSiteUrl, ...(options.vars ?? {}) }
-    const subject = renderTemplate(template.subject, vars)
-    let html = renderTemplate(template.html, vars)
-    if (options.appendHtml) {
+    const subject = options.subjectOverride || renderTemplate(template.subject, vars)
+    let html = options.htmlOverride || renderTemplate(template.html, vars)
+    if (!options.htmlOverride && options.appendHtml) {
       html = html.includes('</body>')
         ? html.replace('</body>', `${options.appendHtml}</body>`)
         : html + options.appendHtml
     }
-    const text = renderTemplate(template.text, vars)
+    const text = options.textOverride || renderTemplate(template.text, vars)
     renderedSubject = subject
 
     // Control de duplicados: si ya enviamos esta misma plantilla a este mismo
     // correo con éxito en la ventana de tiempo, no reenviamos.
-    const duplicate = await checkDuplicateSend(key, options.to, DUPLICATE_WINDOW_MINUTES)
+    const duplicate = await checkDuplicateSend(
+      key,
+      options.to,
+      DUPLICATE_WINDOW_MINUTES,
+      options.ticketCode ?? null
+    )
     if (duplicate) {
       await logMail({
         id: logId,
         key,
         to: options.to,
         userId: options.userId ?? null,
-      bookingReference: options.bookingReference ?? null,
         bookingReference: options.bookingReference ?? null,
+        ticketCode: options.ticketCode ?? null,
         subject,
         status: 'skipped',
         error: 'duplicate within window',
@@ -315,8 +328,8 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         key,
         to: options.to,
         userId: options.userId ?? null,
-      bookingReference: options.bookingReference ?? null,
         bookingReference: options.bookingReference ?? null,
+        ticketCode: options.ticketCode ?? null,
         subject,
         status: 'skipped',
         error: reason,
@@ -349,8 +362,8 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
         key,
         to: options.to,
         userId: options.userId ?? null,
-      bookingReference: options.bookingReference ?? null,
         bookingReference: options.bookingReference ?? null,
+        ticketCode: options.ticketCode ?? null,
         subject,
         status: 'sent',
         providerId: messageId ?? null,
@@ -381,6 +394,7 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       to: options.to,
       userId: options.userId ?? null,
       bookingReference: options.bookingReference ?? null,
+        ticketCode: options.ticketCode ?? null,
       subject,
       status: 'sent',
       providerId: info.messageId ?? null,
@@ -394,6 +408,7 @@ export async function sendMail(key: string, options: SendOptions): Promise<SendR
       to: options.to,
       userId: options.userId ?? null,
       bookingReference: options.bookingReference ?? null,
+        ticketCode: options.ticketCode ?? null,
       subject: renderedSubject,
       status: 'failed',
       error: message.slice(0, 500),
@@ -417,17 +432,25 @@ function randomHex(): string {
 async function checkDuplicateSend(
   templateKey: string,
   toEmail: string,
-  windowMinutes: number
+  windowMinutes: number,
+  ticketCode: string | null = null
 ): Promise<boolean> {
   try {
+    // Con código de ticket, el duplicado se juzga POR TICKET: el comprador
+    // recibe un correo por cada boleto (misma plantilla, mismo correo) y eso
+    // no es un duplicado; lo que se evita es reenviar el MISMO boleto.
+    if (ticketCode) await ensureEmailLogSchema()
     const result = await turso.execute({
       sql: `SELECT id FROM email_log
             WHERE template_key = ?
               AND to_email = ?
               AND status = 'sent'
               AND created_at >= datetime('now', ?)
+              ${ticketCode ? 'AND ticket_code = ?' : ''}
             LIMIT 1`,
-      args: [templateKey, toEmail, `-${windowMinutes} minutes`],
+      args: ticketCode
+        ? [templateKey, toEmail, `-${windowMinutes} minutes`, ticketCode]
+        : [templateKey, toEmail, `-${windowMinutes} minutes`],
     })
     return result.rows.length > 0
   } catch {
@@ -444,6 +467,7 @@ async function ensureEmailLogSchema() {
     'ALTER TABLE email_log ADD COLUMN delivery_status TEXT',
     'ALTER TABLE email_log ADD COLUMN delivery_event TEXT',
     'ALTER TABLE email_log ADD COLUMN delivery_at TEXT',
+    'ALTER TABLE email_log ADD COLUMN ticket_code TEXT',
   ]
   for (const sql of alters) {
     try {
@@ -465,13 +489,14 @@ async function logMail(entry: {
   error?: string | null
   providerId?: string | null
   bookingReference?: string | null
+  ticketCode?: string | null
 }) {
   try {
     await ensureEmailLogSchema()
     await turso.execute({
       sql: `INSERT INTO email_log
-              (id, template_key, to_email, user_id, subject, status, error, provider_id, sent_at, booking_reference)
-            VALUES (?,?,?,?,?,?,?,?,?,?)`,
+              (id, template_key, to_email, user_id, subject, status, error, provider_id, sent_at, booking_reference, ticket_code)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
       args: [
         entry.id,
         entry.key,
@@ -483,6 +508,7 @@ async function logMail(entry: {
         entry.providerId ?? null,
         entry.status === 'sent' ? new Date().toISOString() : null,
         entry.bookingReference ?? null,
+        entry.ticketCode ?? null,
       ],
     })
   } catch (error) {
@@ -501,6 +527,10 @@ export async function trySend(
     appendHtml?: string
     attachments?: MailAttachment[]
     bookingReference?: string | null
+    htmlOverride?: string
+    textOverride?: string
+    subjectOverride?: string
+    ticketCode?: string | null
   }
 ): Promise<void> {
   if (!to) return
