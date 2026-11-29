@@ -7,6 +7,21 @@ import DashboardLayout from '@/components/partners/dashboard/DashboardLayout'
 import { formatPriceMXN } from '@/lib/currency'
 import { PaymentLinkForBooking } from '@/components/partners/PaymentLinkPanel'
 
+const EMAIL_BADGES = {
+  delivered: ['Correo entregado', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'],
+  bounced: ['Correo rebotó', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'],
+  invalid: ['Correo inválido', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'],
+  blocked: ['Correo bloqueado', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'],
+  failed: ['Correo no enviado', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'],
+  spam: ['Marcado spam', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'],
+  soft_bounced: ['Rebote temporal', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'],
+  deferred: ['Correo en espera', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'],
+  sent: ['Correo enviado', 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'],
+  opened: ['Correo abierto', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'],
+  clicked: ['Correo abierto', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'],
+  skipped: ['Correo omitido', 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'],
+}
+
 export default function BookingsPage() {
   const router = useRouter()
   const [rows, setRows] = useState([])
@@ -55,6 +70,7 @@ export default function BookingsPage() {
               <th className="p-2">Descuento</th>
               <th className="p-2">Comisión</th>
               <th className="p-2">Estado</th>
+              <th className="p-2">Correo</th>
               <th className="p-2">Cobro</th>
             </tr>
           </thead>
@@ -70,6 +86,17 @@ export default function BookingsPage() {
                 <td className="p-2">{formatPriceMXN(b.commissionAmount, 'es')}</td>
                 <td className="p-2">
                   {b.bookingStatus} / {b.commissionStatus}
+                </td>
+                <td className="p-2">
+                  {b.emailStatus && EMAIL_BADGES[b.emailStatus] ? (
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 font-medium ${EMAIL_BADGES[b.emailStatus][1]}`}
+                    >
+                      {EMAIL_BADGES[b.emailStatus][0]}
+                    </span>
+                  ) : (
+                    <span className="text-zinc-400">—</span>
+                  )}
                 </td>
                 <td className="p-2">
                   {Number(b.amountPaid) <= 0 && !/cancel/i.test(b.bookingStatus || '') ? (
