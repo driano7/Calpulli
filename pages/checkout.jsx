@@ -694,15 +694,12 @@ export default function CheckoutPage() {
               }))
             : bodyItems
 
-        // Efectivo sin WhatsApp no se guarda: sin teléfono no hay contacto.
-        if (payMethod === 'cash' && !customerPhone.trim()) {
-          setError(
-            locale === 'es'
-              ? 'Para reservar en efectivo necesitamos tu WhatsApp.'
-              : 'Cash booking requires your WhatsApp number.'
-          )
-          return
-        }
+        // OJO: aquí NO va la validación de WhatsApp del efectivo. Esta
+        // función solo confirma pagos de Stripe al volver de su página, y
+        // en ese regreso la página se recarga: payMethod vuelve a 'cash' y
+        // el teléfono queda vacío, así que esa validación cancelaba TODAS
+        // las confirmaciones de tarjeta. El efectivo valida su WhatsApp en
+        // su propio botón, antes de llamar a /api/bookings/cash.
 
         const response = await fetch('/api/stripe/confirm', {
           method: 'POST',
@@ -719,7 +716,9 @@ export default function CheckoutPage() {
               items.map((it) => [it.experienceId, pNames[it.lineId] || []])
             ),
             acquisitionChannel: getAcquisitionChannel(),
-            paymentMethod: payMethod,
+            // Al volver de Stripe el estado se reinicia (payMethod='cash'):
+            // esta confirmación siempre es de un pago con tarjeta/Link.
+            paymentMethod: 'card',
             customerPhone: customerPhone.trim() || undefined,
             referralCode: partnerRef || undefined,
             placement: partnerPlacement || undefined,
