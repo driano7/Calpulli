@@ -61,11 +61,16 @@ export const generateBookingCode = (): string => {
 
 export const formatBookingDate = (date: string, locale = 'es') => {
   const dateObj = new Date(date)
+  // Una fecha sin hora ('2026-12-04') se interpreta como medianoche UTC;
+  // sin fijar la zona al formatear, en husos negativos se muestra el día
+  // anterior. Las fechas de reserva se formatean en UTC.
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '').trim())
   return dateObj.toLocaleDateString(locale === 'es' ? 'es-MX' : 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
     weekday: 'long',
+    ...(isDateOnly ? { timeZone: 'UTC' } : {}),
   })
 }
 
