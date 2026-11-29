@@ -282,27 +282,31 @@ export default function CheckoutPage() {
   /**
    * Modo invitado: al escribir el nombre (y email válido) del comprador,
    * se autocompleta la primera persona de "¿quien va al tour?" para que no
-   * tenga que teclearla dos veces. El campo sigue siendo editable: el usuario
-   * puede cambiar cada nombre desde los inputs de cada ticket o desde la ficha.
-   * Se crea solo una vez (cuando aún no hay personas agregadas).
+   * tenga que teclearla dos veces. La persona automática (id 'gp_buyer') se
+   * mantiene SINCRONIZADA con los campos de nombre/email mientras el
+   * comprador sigue escribiendo: antes se creaba una sola vez en cuanto el
+   * nombre llegaba a 2 caracteres y quedaba congelada así ('Do' en vez de
+   * 'Donovan Riaño'). Los demás invitados no se tocan.
    */
-  const buyerCreatedRef = useRef(false)
   useEffect(() => {
-    if (!isGuest || buyerCreatedRef.current) return
+    if (!isGuest) return
     const email = guestEmail.trim()
     const name = guestName.trim()
     const emailOk = /^[^\s@]+@[^\s@]+$/.test(email)
-    const nameOk = name.length >= 2
-    if (!emailOk || !nameOk) return
-    if (guestPeople.length > 0) {
-      buyerCreatedRef.current = true
-      return
-    }
-    const created = { id: 'gp_buyer', email, name }
-    setGuestPeople([created])
-    setResponsibleId('gp_buyer')
-    buyerCreatedRef.current = true
-  }, [isGuest, guestEmail, guestName, items.length, guestPeople.length])
+    if (!emailOk || name.length < 2) return
+    setGuestPeople((prev) => {
+      const idx = prev.findIndex((person) => person.id === 'gp_buyer')
+      if (idx >= 0) {
+        if (prev[idx].name === name && prev[idx].email === email) return prev
+        const next = [...prev]
+        next[idx] = { ...next[idx], name, email }
+        return next
+      }
+      if (prev.length > 0) return prev
+      return [{ id: 'gp_buyer', email, name }]
+    })
+    setResponsibleId((current) => current || 'gp_buyer')
+  }, [isGuest, guestEmail, guestName])
 
   /**
    * Luchas: cuando el carrito tiene items de lucha, trae los eventos del
