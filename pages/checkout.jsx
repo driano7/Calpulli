@@ -106,6 +106,7 @@ export default function CheckoutPage() {
   }
 
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showCancelNotice, setShowCancelNotice] = useState(false)
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(false)
   const [createdBookings, setCreatedBookings] = useState([])
@@ -510,6 +511,14 @@ export default function CheckoutPage() {
     if (status === 'success' && sessionId) {
       window.history.replaceState({}, document.title, '/checkout')
       void confirmPayment(sessionId)
+    }
+
+    if (status === 'cancel') {
+      // Volvió de Stripe sin pagar: que no quede en el limbo — aviso
+      // amable de que no hubo cargo y su carrito sigue aquí.
+      window.history.replaceState({}, document.title, '/checkout')
+      setShowCancelNotice(true)
+      window.setTimeout(() => setShowCancelNotice(false), 9000)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token])
@@ -1323,6 +1332,33 @@ export default function CheckoutPage() {
               {error}
             </div>
           )}
+
+          <AnimatePresence>
+            {showCancelNotice && (
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 24 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-zinc-900"
+                role="status"
+              >
+                <p className="flex-1 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
+                  {locale === 'es'
+                    ? 'Cancelaste el pago — no se hizo ningún cargo. Tu carrito sigue aquí y puedes completar tu reserva cuando quieras.'
+                    : 'You cancelled the payment — no charge was made. Your cart is still here, and you can complete your booking whenever you are ready.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowCancelNotice(false)}
+                  aria-label={locale === 'es' ? 'Cerrar aviso' : 'Dismiss'}
+                  className="rounded-full p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* El correo del comprador ya existe: se ofrece entrar */}
           {showLoginPrompt && (
