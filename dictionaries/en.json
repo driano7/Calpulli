@@ -128,7 +128,7 @@
     "persons": "people",
     "currency": "Currency",
     "customer": "Customer",
-    "payment": "Card details",
+    "payment": "Payment details",
     "qrNote": "After payment you'll receive a ticket with a QR code for each experience. Download them from your profile.",
     "testMode": "Stripe test mode — use card 4242 4242 4242 4242",
     "cardNumber": "Card number",
