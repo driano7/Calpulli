@@ -109,6 +109,8 @@ export default function BookingsPage() {
         ...b,
         id: b.id || b.bookingId || b.bookingReference || '',
         date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : ''),
+        time: b.time || b.startTime || '',
+        totalPrice: b.totalPrice ?? b.totalAmount ?? b.journeyAmount,
         participantNames:
           Array.isArray(b.participantNames) && b.participantNames.length
             ? b.participantNames
@@ -696,6 +698,24 @@ export default function BookingsPage() {
                 />
               </div>
 
+              {/* ID de reserva / Código ticket */}
+              <div>
+                <label className="mb-2 block text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                  {isEs ? 'ID de reserva' : 'Booking ID'}
+                </label>
+                <input
+                  type="text"
+                  placeholder={
+                    isEs ? 'ID de reserva o código de ticket' : 'Booking ID or ticket code'
+                  }
+                  value={searchFilters.reference}
+                  onChange={(e) =>
+                    setSearchFilters({ ...searchFilters, reference: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500"
+                />
+              </div>
+
               {/* Botón buscar */}
               <button
                 onClick={handleSearch}
@@ -742,6 +762,7 @@ export default function BookingsPage() {
               !searchFilters.activityId &&
               !searchFilters.date &&
               !searchFilters.name &&
+              !searchFilters.reference &&
               !isSearching &&
               !searchError && (
                 <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-500 dark:border-white/10 dark:bg-zinc-900/50 dark:text-zinc-400">
