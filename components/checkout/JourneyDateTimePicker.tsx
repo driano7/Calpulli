@@ -1,7 +1,7 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
 // Selector de fecha y hora por journey en el checkout.
 // UI "liquid glass" con colores terracota / cempasuchil y reglas de Xoco Café:
-//   - mínimo 3 días de anticipación
+//   - mínimo 1 día de anticipación (decisión de Donovan, 2026-11-29)
 //   - máximo 2 meses de anticipación (excepto luchas: 1 semana)
 //   - horarios de 09:00 a 19:00, de una hora en una hora.
 //
@@ -57,7 +57,7 @@ export function JourneyDateTimePicker({
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const minDate = new Date(today)
-  minDate.setDate(today.getDate() + 3)
+  minDate.setDate(today.getDate() + 1)
   const maxDate = dateTimeMap
     ? new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
     : new Date(today.setMonth(today.getMonth() + 2))
