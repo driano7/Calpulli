@@ -5,7 +5,17 @@ import { transitionAttribution, resolvePartnerForRequest } from '@/lib/partners'
 import { persistBookings, registerReferralConversions } from './confirm'
 import { notifyBooking } from '@/lib/mail/bookingNotice'
 
-export const config = { runtime: 'nodejs' }
+export const config = { runtime: 'nodejs', api: { bodyParser: false } }
+
+// Stripe firma el payload CRUDO: con el bodyParser de Next el cuerpo llega
+// parseado y constructEvent no puede verificar la firma (webhook muerto).
+async function readRawBody(req) {
+  const chunks = []
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk)
+  }
+  return Buffer.concat(chunks)
+}
 
 // Webhook de Stripe. Idempotente por stripe_session_id:
 // (1) si /api/stripe/confirm no creó las reservas (el cliente pagó y no
@@ -160,7 +170,8 @@ export default async function handler(req, res) {
 
   let event
   try {
-    event = stripe.webhooks.constructEvent(req.body, signature, webhookSecret)
+    const rawBody = await readRawBody(req)
+    event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret)
   } catch (err) {
     console.error('stripe.webhook signature error:', err)
     return res.status(400).json({ error: 'Invalid signature' })
