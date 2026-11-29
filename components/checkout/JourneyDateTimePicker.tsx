@@ -8,7 +8,7 @@
 // Para luchas: se puede pasar `dateTimeMap` (Record<fecha, hora>) para que el
 // calendario solo habilite las fechas del scraper, la hora se fija a 2 horas
 // antes de la función, y el alcance se limita a 1 semana.
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, Clock, ChevronDown, Check } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
@@ -34,7 +34,8 @@ interface JourneyDateTimePickerProps {
   dateTimeMap?: Record<string, string>
 }
 
-const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00']
+// Horarios provisionales (3 opciones) en lo que Donovan define los definitivos.
+const TIME_SLOTS = ['09:00', '12:00', '17:00']
 
 export function JourneyDateTimePicker({
   item,
@@ -81,6 +82,8 @@ export function JourneyDateTimePicker({
     return `${formatDateShort(selectedDate!, locale as 'es' | 'en')} · ${selectedTime}`
   }, [selectedDate, selectedTime, isEs, locale, hasSelection])
 
+  const timeSectionRef = useRef<HTMLDivElement>(null)
+
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return
     const iso = date.toISOString().slice(0, 10)
@@ -88,7 +91,15 @@ export function JourneyDateTimePicker({
     const time = dateTimeMap?.[iso] || selectedTime
     setSelectedTime(time)
     onChange(item.lineId, iso, time)
-    setOpen(false)
+    if (dateTimeMap) {
+      // Luchas: la hora es fija, se puede cerrar de una vez.
+      setOpen(false)
+    } else {
+      // Flujo normal: el panel se queda abierto y baja solo a la hora.
+      window.setTimeout(() => {
+        timeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      }, 80)
+    }
   }
 
   const handleTimeSelect = (time: string) => {
@@ -211,10 +222,10 @@ export function JourneyDateTimePicker({
             </div>
 
             {/* Derecha: Horarios */}
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1" ref={timeSectionRef}>
               <div className="px-2 pb-1">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                  {isEs ? 'Hora' : 'Time'}
+                  {isEs ? '¿A qué hora?' : 'What time?'}
                 </p>
                 {isLuchaMode && (
                   <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-orange-500 dark:text-orange-400">
@@ -237,49 +248,23 @@ export function JourneyDateTimePicker({
                 </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-3 gap-2">
-                    {TIME_SLOTS.map((slot) => {
-                      const isSelected = selectedTime === slot
-                      return (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => handleTimeSelect(slot)}
-                          disabled={
-                            selectedDate &&
-                            isSameDay(selectedDate, minDate) &&
-                            isTimeBeforeNow(slot)
-                          }
-                          className={cn(
-                            'flex h-12 flex-col items-center justify-center rounded-xl border text-sm transition-all duration-200',
-                            isSelected
-                              ? cn(
-                                  'border-orange-500 bg-orange-500 text-white shadow-lg shadow-orange-500/40',
-                                  'hover:scale-[1.02]'
-                                )
-                              : cn(
-                                  'border-zinc-200 text-zinc-700 hover:bg-orange-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-orange-900/20 dark:hover:text-orange-400',
-                                  item.time === slot
-                                    ? 'ring-2 ring-orange-500 dark:ring-orange-400'
-                                    : ''
-                                )
-                          )}
-                        >
-                          <Clock className="mb-1 h-4 w-4" />
-                          <span
-                            className={cn(
-                              'font-medium leading-tight',
-                              isSelected
-                                ? 'text-orange-900 dark:text-white'
-                                : 'text-zinc-900 dark:text-zinc-100'
-                            )}
-                          >
-                            {slot}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                  <select
+                    value={TIME_SLOTS.includes(selectedTime) ? selectedTime : ''}
+                    onChange={(e) => {
+                      if (e.target.value) handleTimeSelect(e.target.value)
+                    }}
+                    disabled={!selectedDate}
+                    className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-zinc-900 dark:text-white"
+                  >
+                    <option value="">
+                      {isEs ? 'Selecciona un horario' : 'Select a time'}
+                    </option>
+                    {TIME_SLOTS.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
                   {!selectedDate && (
                     <div className="mt-4 rounded-xl border border-zinc-100 bg-zinc-50/50 px-3 py-2 text-xs text-zinc-500 dark:border-white/10 dark:bg-zinc-900/30 dark:text-zinc-500">
                       {isEs ? 'Selecciona una fecha primero' : 'Select a date first'}
