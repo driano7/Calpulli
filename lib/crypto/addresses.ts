@@ -18,6 +18,7 @@ export interface WalletConfig {
   address: string
   icon: string
   hint: string
+  pending?: boolean
 }
 
 const EVM_WALLET =
@@ -64,17 +65,16 @@ export const WALLETS: WalletConfig[] = [
     icon: '⚡',
     hint: 'Pagos instantáneos con Bitcoin, casi sin comisión',
   },
-  ...(BTC_WALLET
-    ? [
-        {
-          network: 'BITCOIN' as const,
-          label: 'Bitcoin (on-chain)',
-          address: BTC_WALLET,
-          icon: '₿',
-          hint: 'BTC directo en la cadena. Requiere 1 confirmación (~10 min).',
-        },
-      ]
-    : []),
+  {
+    network: 'BITCOIN',
+    label: 'Bitcoin (on-chain)',
+    address: BTC_WALLET,
+    icon: '₿',
+    hint: BTC_WALLET
+      ? 'BTC directo en la cadena. Requiere 1 confirmación (~10 min).'
+      : 'Muy pronto: estamos activando los pagos directos en Bitcoin.',
+    pending: !BTC_WALLET,
+  },
 ]
 
 export const MOCK_WALLETS: WalletConfig[] = [
