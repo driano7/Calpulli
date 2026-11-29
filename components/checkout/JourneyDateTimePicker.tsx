@@ -10,7 +10,7 @@
 // antes de la función, y el alcance se limita a 1 semana.
 import { useState, useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, Clock, ChevronDown, Check } from 'lucide-react'
+import { Calendar, Clock, ChevronDown } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
 import { es, enUS } from 'date-fns/locale'
 import { cn, formatDateShort } from '@/lib/utils'
@@ -189,11 +189,11 @@ export function JourneyDateTimePicker({
                 mode="single"
                 selected={selectedDate}
                 onSelect={handleDateSelect}
-                disabled={{
-                  before: minDate,
-                  after: maxDate,
-                  filter: (day) => !isDateAllowed(day),
-                }}
+                disabled={[
+                  { before: minDate },
+                  { after: maxDate },
+                  (day: Date) => !isDateAllowed(day),
+                ]}
                 fromDate={minDate}
                 toDate={maxDate}
                 defaultMonth={selectedDate || minDate}
@@ -331,7 +331,6 @@ export function JourneyDateTimePicker({
                 }}
                 className="shadow-orange-500/35 w-full rounded-xl border border-orange-500 bg-gradient-to-b from-orange-500 to-orange-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-orange-500/50 active:scale-[0.98]"
               >
-                <Check className="mr-1.5 h-4 w-4" />
                 {isEs ? 'Confirmar selección' : 'Confirm selection'}
               </button>
             </div>
