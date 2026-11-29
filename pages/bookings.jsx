@@ -925,12 +925,6 @@ export default function BookingsPage() {
                         <span className="text-2xl font-bold text-gray-900 dark:text-white">
                           {formatPrice(booking.totalPrice)}
                         </span>
-                        <button
-                          onClick={() => setShowTicket(booking)}
-                          className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
-                        >
-                          Ver Ticket
-                        </button>
                       </div>
                     </div>
                   </div>
