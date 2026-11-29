@@ -55,6 +55,30 @@ export default async function handler(req, res) {
       payoutReference: r.payout_reference || null,
       currency: r.currency,
     }))
+    // Estado del correo de confirmación (email_log + webhook de Brevo):
+    // el último estado conocido por referencia de reserva.
+    const refs = bookings.map((b) => b.bookingReference).filter(Boolean)
+    if (refs.length) {
+      try {
+        const placeholders = refs.map(() => '?').join(',')
+        const mail = await turso.execute({
+          sql: `SELECT booking_reference, status, delivery_status FROM email_log
+                WHERE booking_reference IN (${placeholders})
+                  AND template_key IN ('booking_confirmed', 'booking_cash_reserved')
+                ORDER BY created_at DESC`,
+          args: refs,
+        })
+        const byRef = {}
+        for (const row of mail.rows) {
+          if (!byRef[row.booking_reference]) {
+            byRef[row.booking_reference] = row.delivery_status || row.status
+          }
+        }
+        for (const b of bookings) b.emailStatus = byRef[b.bookingReference] || null
+      } catch {
+        /* email_log aún sin la columna o sin datos: no es fatal */
+      }
+    }
     return res.status(200).json({ bookings, range: { from: range.from, to: range.to } })
   } catch (err) {
     return partnerApiError(res, err)
