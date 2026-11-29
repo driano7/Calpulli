@@ -91,20 +91,46 @@ export default function BookingsPage() {
     if (user) {
       fetchBookings()
     } else {
-      // Invitado: cargar desde localStorage
-      const storedBookings =
-        typeof window !== 'undefined' ? localStorage.getItem('calpulli_bookings') : null
-      if (storedBookings) {
+      // Invitado: cargar desde localStorage. El checkout guardó
+      // históricamente en 'amaxing_bookings' y hoy también en
+      // 'calpulli_bookings': se leen AMBAS llaves, se fusionan sin
+      // duplicar y se normaliza la forma (la respuesta de /confirm y la
+      // consulta de tickets no usan los mismos nombres de campo).
+      const readStored = (key) => {
         try {
-          const parsed = JSON.parse(storedBookings || '[]')
-          const guestBookings = parsed.filter((b) => b.userId && b.userId.startsWith('guest_'))
-          if (guestBookings.length > 0) {
-            setBookings(guestBookings)
-            setShowGuestBookings(true)
-          }
-        } catch (e) {
-          console.error('Error parsing guest bookings:', e)
+          const raw = typeof window !== 'undefined' ? localStorage.getItem(key) : null
+          const arr = raw ? JSON.parse(raw) : []
+          return Array.isArray(arr) ? arr : []
+        } catch {
+          return []
         }
+      }
+      const normalizeStored = (b) => ({
+        ...b,
+        id: b.id || b.bookingId || b.bookingReference || '',
+        date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : ''),
+        participantNames:
+          Array.isArray(b.participantNames) && b.participantNames.length
+            ? b.participantNames
+            : Array.isArray(b.tickets)
+            ? b.tickets.map((t) => t.participantName).filter(Boolean)
+            : [],
+      })
+      const seenRefs = new Set()
+      const guestBookings = [
+        ...readStored('calpulli_bookings'),
+        ...readStored('amaxing_bookings'),
+      ]
+        .map(normalizeStored)
+        .filter((b) => {
+          const key = b.bookingReference || b.id
+          if (!key || seenRefs.has(key)) return false
+          seenRefs.add(key)
+          return b.isGuest || !b.userId || String(b.userId).startsWith('guest_')
+        })
+      if (guestBookings.length > 0) {
+        setBookings(guestBookings)
+        setShowGuestBookings(true)
       }
       setIsLoadingBookings(false)
     }
@@ -412,15 +438,15 @@ export default function BookingsPage() {
                   />
                 </div>
 
-                {/* Clave de reserva / Código ticket */}
+                {/* ID de reserva / Código ticket */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-zinc-600 dark:text-zinc-300">
-                    {isEs ? 'Clave de reserva' : 'Booking reference'}
+                    {isEs ? 'ID de reserva' : 'Booking ID'}
                   </label>
                   <input
                     type="text"
                     placeholder={
-                      isEs ? 'Código o clave de reserva' : 'Booking reference or ticket code'
+                      isEs ? 'ID de reserva o código de ticket' : 'Booking ID or ticket code'
                     }
                     value={searchFilters.reference}
                     onChange={(e) =>
