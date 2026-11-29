@@ -216,7 +216,8 @@ export function JourneyDateTimePicker({
                     'h-10 w-10 flex items-center justify-center text-sm rounded-xl transition-colors duration-200',
                   selected: 'bg-orange-500 text-white shadow-sm shadow-orange-500/40',
                   today: 'ring-2 ring-orange-500 dark:ring-orange-400',
-                  disabled: 'cursor-not-allowed text-zinc-400 opacity-40 dark:text-zinc-500',
+                  disabled:
+                    'cursor-not-allowed bg-[linear-gradient(to_top_right,transparent_47%,rgba(150,150,150,0.55)_47%,rgba(150,150,150,0.55)_53%,transparent_53%)] text-zinc-400 opacity-60 dark:text-zinc-500',
                   outside: 'opacity-25 text-zinc-400',
                 }}
               />
