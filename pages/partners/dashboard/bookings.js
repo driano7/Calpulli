@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import DashboardLayout from '@/components/partners/dashboard/DashboardLayout'
 import { formatPriceMXN } from '@/lib/currency'
+import { PaymentLinkForBooking } from '@/components/partners/PaymentLinkPanel'
 
 export default function BookingsPage() {
   const router = useRouter()
@@ -54,6 +55,7 @@ export default function BookingsPage() {
               <th className="p-2">Descuento</th>
               <th className="p-2">Comisión</th>
               <th className="p-2">Estado</th>
+              <th className="p-2">Cobro</th>
             </tr>
           </thead>
           <tbody>
@@ -68,6 +70,13 @@ export default function BookingsPage() {
                 <td className="p-2">{formatPriceMXN(b.commissionAmount, 'es')}</td>
                 <td className="p-2">
                   {b.bookingStatus} / {b.commissionStatus}
+                </td>
+                <td className="p-2">
+                  {Number(b.amountPaid) <= 0 && !/cancel/i.test(b.bookingStatus || '') ? (
+                    <PaymentLinkForBooking booking={b} partner={null} partnerId={partnerId} />
+                  ) : (
+                    <span className="text-zinc-400">—</span>
+                  )}
                 </td>
               </tr>
             ))}
