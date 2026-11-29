@@ -36,6 +36,46 @@ const STATUS_STYLES: Record<PaymentStatus, { color: string; labelEs: string; lab
   ERROR: { color: '#ef4444', labelEs: 'Error', labelEn: 'Error' },
 }
 
+// Colores por cadena y por activo (pedido de Donovan, 2026-11-29):
+// familia EVM (Ethereum y sus L2: Base, Arbitrum, Optimism) en morado,
+// Bitcoin y Lightning en amarillo, ETH morado, BTC amarillo y las
+// stablecoins (USDT/USDC) en verde.
+const NETWORK_COLORS: Record<string, string> = {
+  ETHEREUM: '#627EEA',
+  BASE: '#627EEA',
+  ARBITRUM: '#627EEA',
+  OPTIMISM: '#627EEA',
+  BITCOIN: '#F7931A',
+  LIGHTNING: '#EAB308',
+}
+const ASSET_COLORS: Record<string, string> = {
+  ETH: '#627EEA',
+  BTC: '#F7931A',
+  USDT: '#26A17B',
+  USDC: '#26A17B',
+}
+
+function renderColoredHint(text: string) {
+  const parts = text.split(/(\bETH\b|\bBTC\b|\bUSDT\b|\bUSDC\b|Bitcoin)/g)
+  return parts.map((part, i) => {
+    const color =
+      part === 'ETH'
+        ? ASSET_COLORS.ETH
+        : part === 'BTC' || part === 'Bitcoin'
+          ? ASSET_COLORS.BTC
+          : part === 'USDT' || part === 'USDC'
+            ? ASSET_COLORS.USDT
+            : null
+    return color ? (
+      <span key={i} style={{ color }} className="font-semibold">
+        {part}
+      </span>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  })
+}
+
 function AnyQrScanner({ onScan, onClose }: { onScan: (raw: string) => void; onClose: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
@@ -480,9 +520,24 @@ export function CryptoPayment({
                 {selectedWallet && quote && (
                   <p className="mt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                     {isEs ? 'Paga' : 'Pay'}{' '}
-                    {quote.asset === 'BTC'
-                      ? `${Number(quote.cryptoAmount).toLocaleString()} sats`
-                      : `${quote.cryptoAmount} ${quote.asset}`}{' '}
+                    {quote.asset === 'BTC' ? (
+                      <>
+                        {Number(quote.cryptoAmount).toLocaleString()}{' '}
+                        <span style={{ color: ASSET_COLORS.BTC }} className="font-bold">
+                          sats
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        {quote.cryptoAmount}{' '}
+                        <span
+                          style={{ color: ASSET_COLORS[quote.asset] || undefined }}
+                          className="font-bold"
+                        >
+                          {quote.asset}
+                        </span>
+                      </>
+                    )}{' '}
                     —{' '}
                     {isEs
                       ? 'cotización del servidor, fija por 30 min'
@@ -554,11 +609,15 @@ export function CryptoPayment({
                           )
                           void loadQuote(wallet)
                         }}
-                        className="flex items-center gap-4 rounded-xl border border-zinc-200 p-4 text-left transition-all hover:border-orange-500/50 hover:bg-orange-500/5 dark:border-white/10 dark:hover:border-orange-500/40"
+                        style={{ borderColor: `${NETWORK_COLORS[wallet.network] || '#a1a1aa'}73` }}
+                        className="flex items-center gap-4 rounded-xl border p-4 text-left transition-all hover:bg-zinc-500/5"
                       >
                         <span className="text-2xl">{wallet.icon}</span>
                         <div className="flex-1">
-                          <p className="flex items-center gap-2 font-bold text-zinc-900 dark:text-white">
+                          <p
+                            className="flex items-center gap-2 font-bold"
+                            style={{ color: NETWORK_COLORS[wallet.network] || undefined }}
+                          >
                             {wallet.label}
                             {isTestMode && (
                               <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">
@@ -566,7 +625,7 @@ export function CryptoPayment({
                               </span>
                             )}
                           </p>
-                          <p className="text-xs text-zinc-500">{wallet.hint}</p>
+                          <p className="text-xs text-zinc-500">{renderColoredHint(wallet.hint)}</p>
                           <p className="mt-1 break-all font-mono text-[10px] text-zinc-400">
                             {wallet.address.slice(0, 20)}…
                           </p>
@@ -577,8 +636,14 @@ export function CryptoPayment({
                 </>
               ) : (
                 <>
-                  <div className="rounded-2xl border border-zinc-200 p-5 text-center dark:border-white/10">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
+                  <div
+                    className="rounded-2xl border p-5 text-center"
+                    style={{ borderColor: `${NETWORK_COLORS[selectedWallet.network] || '#a1a1aa'}73` }}
+                  >
+                    <p
+                      className="mb-3 text-xs font-bold uppercase tracking-widest"
+                      style={{ color: NETWORK_COLORS[selectedWallet.network] || undefined }}
+                    >
                       {L.scanAndPay(selectedWallet.label)}
                     </p>
                     {isTestMode && (
