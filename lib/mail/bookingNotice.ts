@@ -1,10 +1,10 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
 // Aviso de reserva (tarjeta, cripto o efectivo). Se comparte entre los
 // endpoints de confirmación para que todos manden el mismo correo.
-import { trySend, type MailAttachment } from './service'
+import { trySend } from './service'
 import { BRAND } from '../brand'
 import { qrImageUrl } from './qr'
-import { buildTicketPdfBase64 } from './ticketPdf'
+import { JOURNEYS } from '../../data/journeysData'
 
 /** Escapa lo que va dentro del correo (nombres de personas). */
 function escapeHtml(value: unknown): string {
@@ -84,8 +84,10 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
 
   // Bloque visual que se agrega al final del correo (lo inyecta el servicio
   // de envío, no depende de la plantilla guardada en la BD): foto principal
-  // del journey, sello de pago y el QR de cada ticket.
-  const rawImage = String(booking.imageUrl || '').trim()
+  // del journey — la misma del listado de /journeys (journeysData) —, sello
+  // de pago y el QR de cada ticket.
+  const journeyData = (JOURNEYS as any[]).find((j) => j.experience === booking.experienceId)
+  const rawImage = String(journeyData?.heroImage || booking.imageUrl || '').trim()
   const photoUrl = rawImage
     ? rawImage.startsWith('http')
       ? rawImage
@@ -123,19 +125,10 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
       ${qrBlockFor(list)}
       <p style="margin:14px 0 0;color:#78716c;font-size:12px">${
         isEn
-          ? 'Your ticket is also attached to this email as a PDF.'
-          : 'Tu boleto también va adjunto a este correo en PDF.'
+          ? 'Show the QR code of your ticket when you arrive.'
+          : 'Muestra el código QR de tu ticket al llegar.'
       }</p>
     </div>`
-
-  const pdfInput = {
-    bookingReference: String(booking.bookingReference || ''),
-    experienceTitle: String(booking.experienceTitle || 'Tu tour'),
-    startDate: String(booking.startDate || '').slice(0, 10),
-    startTime: String(booking.time || '10:00'),
-    meetingPoint: rawMeetingPoint || 'Te lo confirmamos por WhatsApp',
-    paymentLabel,
-  }
 
   const vars = {
     firstName: escapeHtml(String(booking.customerName || '').split(' ')[0] || 'viajera'),
@@ -152,21 +145,6 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     whatsappUrl,
   }
 
-  // PDF del comprador: una página por ticket (el boleto padre completo).
-  const buyerPdf = tickets.length
-    ? await buildTicketPdfBase64({
-        ...pdfInput,
-        tickets: tickets.map((t: any) => ({
-          participantName: String(t.participantName || ''),
-          ticketCode: String(t.ticketCode || ''),
-          isResponsible: !!t.isResponsible,
-        })),
-      })
-    : null
-  const buyerAttachments: MailAttachment[] | undefined = buyerPdf
-    ? [{ filename: `boleto-${booking.bookingReference}.pdf`, contentBase64: buyerPdf }]
-    : undefined
-
   await trySend(
     isCash ? 'booking_cash_reserved' : 'booking_confirmed',
     options.userEmail,
@@ -174,8 +152,8 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     vars,
     locale,
     tickets.length
-      ? { appendHtml: buildBlock(tickets), attachments: buyerAttachments }
-      : undefined
+      ? { appendHtml: buildBlock(tickets), bookingReference: booking.bookingReference }
+      : { bookingReference: booking.bookingReference }
   )
 
   // Correo individual por participante: cada quien recibe SU ticket con QR,
@@ -218,21 +196,6 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
       tickets[0]
     if (!ticket) continue
 
-    // PDF individual: solo la página de SU ticket.
-    const ownPdf = await buildTicketPdfBase64({
-      ...pdfInput,
-      tickets: [
-        {
-          participantName: String(ticket.participantName || ''),
-          ticketCode: String(ticket.ticketCode || ''),
-          isResponsible: !!ticket.isResponsible,
-        },
-      ],
-    })
-    const ownAttachments: MailAttachment[] | undefined = ownPdf
-      ? [{ filename: `boleto-${ticket.ticketCode}.pdf`, contentBase64: ownPdf }]
-      : undefined
-
     await trySend(
       'ticket_participant',
       email,
@@ -250,7 +213,7 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
         ticketCode: escapeHtml(ticket.ticketCode),
       },
       locale,
-      { appendHtml: buildBlock([ticket]), attachments: ownAttachments }
+      { appendHtml: buildBlock([ticket]), bookingReference: booking.bookingReference }
     )
   }
 }
