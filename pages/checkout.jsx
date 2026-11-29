@@ -743,12 +743,36 @@ export default function CheckoutPage() {
         // Esto permite métricas admin/empleado sin guardar PII. El guest puede descargar
         // los tickets en esta misma vista; no es necesario guardarlos a largo plazo.
         try {
-          const existing = localStorage.getItem('amaxing_bookings')
-          const parsed = existing ? JSON.parse(existing) : []
-          localStorage.setItem(
-            'amaxing_bookings',
-            JSON.stringify([...(Array.isArray(parsed) ? parsed : []), ...bookings])
-          )
+          // Guardado local enriquecido: /bookings (invitado) filtra por
+          // estos campos y la respuesta de confirmación no siempre los
+          // trae con el mismo nombre. Se escribe en la llave histórica
+          // ('amaxing_bookings', la lee el perfil) y en la actual
+          // ('calpulli_bookings', la lee /bookings).
+          const storedBookings = bookings.map((b, idx) => {
+            const item = items[idx] || items[0]
+            return {
+              ...b,
+              userId:
+                b.userId ||
+                (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
+              customerName:
+                b.customerName || (pNames[item?.lineId]?.[0] || '').trim() || undefined,
+              experienceId: b.experienceId || item?.experienceId || undefined,
+              participantNames:
+                Array.isArray(b.tickets) && b.tickets.length
+                  ? b.tickets.map((t) => t.participantName)
+                  : b.participantNames || [],
+              date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : item?.date || ''),
+            }
+          })
+          for (const key of ['amaxing_bookings', 'calpulli_bookings']) {
+            const existing = localStorage.getItem(key)
+            const parsed = existing ? JSON.parse(existing) : []
+            localStorage.setItem(
+              key,
+              JSON.stringify([...(Array.isArray(parsed) ? parsed : []), ...storedBookings])
+            )
+          }
         } catch (e) {
           /* storage lleno o no disponible */
         }
@@ -901,12 +925,36 @@ export default function CheckoutPage() {
         setCreatedBookings(bookings)
 
         try {
-          const existing = localStorage.getItem('amaxing_bookings')
-          const parsed = existing ? JSON.parse(existing) : []
-          localStorage.setItem(
-            'amaxing_bookings',
-            JSON.stringify([...(Array.isArray(parsed) ? parsed : []), ...bookings])
-          )
+          // Guardado local enriquecido: /bookings (invitado) filtra por
+          // estos campos y la respuesta de confirmación no siempre los
+          // trae con el mismo nombre. Se escribe en la llave histórica
+          // ('amaxing_bookings', la lee el perfil) y en la actual
+          // ('calpulli_bookings', la lee /bookings).
+          const storedBookings = bookings.map((b, idx) => {
+            const item = items[idx] || items[0]
+            return {
+              ...b,
+              userId:
+                b.userId ||
+                (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
+              customerName:
+                b.customerName || (pNames[item?.lineId]?.[0] || '').trim() || undefined,
+              experienceId: b.experienceId || item?.experienceId || undefined,
+              participantNames:
+                Array.isArray(b.tickets) && b.tickets.length
+                  ? b.tickets.map((t) => t.participantName)
+                  : b.participantNames || [],
+              date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : item?.date || ''),
+            }
+          })
+          for (const key of ['amaxing_bookings', 'calpulli_bookings']) {
+            const existing = localStorage.getItem(key)
+            const parsed = existing ? JSON.parse(existing) : []
+            localStorage.setItem(
+              key,
+              JSON.stringify([...(Array.isArray(parsed) ? parsed : []), ...storedBookings])
+            )
+          }
         } catch (e) {
           /* storage lleno o no disponible */
         }
@@ -991,12 +1039,17 @@ export default function CheckoutPage() {
     // Enriquecer bookings con datos del checkout para el Ticket Padre
     const masterBookings = createdBookings.map((b, idx) => {
       const item = items[idx] || items[0]
-      const participantNames = Array.isArray(b.tickets)
-        ? b.tickets.map((t) => t.participantName)
-        : []
+      const participantNames =
+        Array.isArray(b.tickets) && b.tickets.length
+          ? b.tickets.map((t) => t.participantName).filter(Boolean)
+          : b.customerName
+          ? [b.customerName]
+          : []
       return {
         ...b,
         peopleCount: b.guests || 1,
+        date: b.date || (b.startDate ? String(b.startDate).slice(0, 10) : ''),
+        time: b.time || b.startTime || '',
         customerName: participantNames[0] || b.customerName || '',
         customerPhone: b.customerPhone || customerPhone || '',
         customerEmail: b.customerEmail || (isGuest ? guestEmail : user?.email) || '',
