@@ -28,10 +28,10 @@
         "es": "La lucha libre mexicana no es un deporte que se mira: es un oficio con su teatro, sus personajes y su público. Este journey ofrece dos recorridos a dos arenas de la ciudad, cada uno con su propio lugar y su propio ritmo. La entrada al recinto está incluida; la comida va antes, si el tiempo lo permite.",
         "en": "Mexican lucha libre is not a sport you watch: it is a trade with its own theatre, its characters and its audience. This journey offers two routes to two arenas in the city, each with its own place and its own pace. Venue entry is included; food comes before, if the schedule allows."
       },
-      "priceMXN": 999,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
@@ -50,7 +50,9 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["doctores"],
+        "neighborhoods": [
+          "doctores"
+        ],
         "guides": []
       }
     },
@@ -71,10 +73,10 @@
         "es": "Chapultepec no es un solo lugar. Es un acumulador de épocas que se leen en el mismo cerro. Este recorrido sigue seis momentos: del Metro al león de la entrada, del altar a la patria a la cueva, del bosque de los dioses al castillo de los emperadores, y de vuelta al agua.",
         "en": "Chapultepec is not a single place. It is an accumulation of eras readable on the same hill. This route follows six moments: from the Metro to the lion at the gate, from the national altar to the cave, from the forest of the gods to the castle of the emperors, and back to the water."
       },
-      "priceMXN": 849,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": 160,
       "onRequestOnly": false,
       "rating": null,
@@ -93,8 +95,12 @@
       ],
       "verifiedAt": null,
       "relations": {
-        "neighborhoods": ["chapultepec"],
-        "guides": ["chapultepec-agua"]
+        "neighborhoods": [
+          "chapultepec"
+        ],
+        "guides": [
+          "chapultepec-agua"
+        ]
       }
     },
     {
@@ -114,10 +120,10 @@
         "es": "Todo el mundo entra a Jamaica por las flores. Casi nadie se queda por el resto. Este Journey recorre el mercado como se recorre un lugar: primero mirando, después preguntando, y al final con las manos ocupadas, porque aquí se aprende haciendo.",
         "en": "Everyone enters Jamaica for the flowers. Almost nobody stays for the rest. This route walks the market the way you walk a place: first looking, then asking, and at the end with your hands busy, because here you learn by doing."
       },
-      "priceMXN": 649,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
@@ -135,7 +141,9 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["jamaica"],
+        "neighborhoods": [
+          "jamaica"
+        ],
         "guides": []
       }
     },
@@ -156,10 +164,10 @@
         "es": "Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el tender— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.",
         "en": "Mexico City does not erase: it layers. Each layer — water, stone, mural, street stall — leaves its mark on the one before without covering it completely. This route starts in the Zócalo, climbs the water corridor, goes inside the Palacio de Bellas Artes and comes out at the Alameda, to end among craft stalls and a neighbourhood bakery. It finishes where it began, which is the best way to show that a city is not a single era."
       },
-      "priceMXN": 699,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": 190,
       "onRequestOnly": false,
       "rating": null,
@@ -178,8 +186,12 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["centro-historico"],
-        "guides": ["centro-palacios"]
+        "neighborhoods": [
+          "centro-historico"
+        ],
+        "guides": [
+          "centro-palacios"
+        ]
       }
     },
     {
@@ -199,10 +211,10 @@
         "es": "Roma y Condesa son dos barrios que se inventaron a principios del siglo pasado y que hoy se venden como una sola idea: la de un lugar donde vive, se come y se trabaja con gusto. Este recorrido no explica por qué se puso de moda. Explica qué se construyó aquí, quién lo habitó, qué pasó con el valor del suelo y qué preguntas deja una ciudad que se rehízo para habitarse.",
         "en": "Roma and Condesa are two neighborhoods invented at the beginning of the last century and now sold as a single idea: a place where you live, eat and work with pleasure. This route does not explain why it became fashionable. It explains what was built here, who lived in it, what happened to the value of the land, and what questions a city leaves behind when it rebuilds itself to be lived in."
       },
-      "priceMXN": 649,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": 175,
       "onRequestOnly": false,
       "rating": null,
@@ -220,8 +232,13 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["condesa", "roma"],
-        "guides": ["condesa-a-pie"]
+        "neighborhoods": [
+          "condesa",
+          "roma"
+        ],
+        "guides": [
+          "condesa-a-pie"
+        ]
       }
     },
     {
@@ -241,12 +258,12 @@
         "es": "El Museo Nacional de Antropología se recorre como se lee una publicación: por capas. Cada bloque separa lo que el visitante tiene delante, lo que la institución documenta y lo que todavía no se ha verificado. Este recorrido está en construcción: la estructura, el orden y el movimiento ya están; el relato, no.",
         "en": "The National Museum of Anthropology is walked like a publication is read: in layers. Each block separates what the visitor has in front of them, what the institution documents, and what is still unverified. This route is under construction: the structure, the order and the movement are done; the story is not."
       },
-      "priceMXN": 849,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": 150,
-      "onRequestOnly": true,
+      "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
       "momentCount": 10,
@@ -267,8 +284,12 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["chapultepec"],
-        "guides": ["chapultepec-agua"]
+        "neighborhoods": [
+          "chapultepec"
+        ],
+        "guides": [
+          "chapultepec-agua"
+        ]
       }
     },
     {
@@ -288,10 +309,10 @@
         "es": "Coyoacán se recorre como un pueblo, no como una colonia: dos jardines que son una sala de estar, una parroquia de quinientos años, la casa más famosa de México con su boleto resuelto de antemano, un mercado que se come caminando y las calles donde se refugiaron escritores y exiliados. Cuatro horas para entender que la Ciudad de México es un archipiélago de pueblos.",
         "en": "Coyoacán is walked like a village, not a neighbourhood: two gardens that work as a living room, a five-hundred-year-old parish, Mexico's most famous house with its ticket solved in advance, a market you eat as you walk, and the streets where writers and exiles took refuge. Four hours to understand that Mexico City is an archipelago of towns."
       },
-      "priceMXN": 849,
-      "priceCurrency": "MXN",
-      "isFree": false,
-      "isBookable": true,
+      "priceMXN": null,
+      "priceCurrency": null,
+      "isFree": null,
+      "isBookable": false,
       "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
@@ -309,8 +330,12 @@
       ],
       "verifiedAt": null,
       "relations": {
-        "neighborhoods": ["coyoacan"],
-        "guides": ["chimalistac-puentes"]
+        "neighborhoods": [
+          "coyoacan"
+        ],
+        "guides": [
+          "chimalistac-puentes"
+        ]
       }
     }
   ]
