@@ -1,39 +1,38 @@
 # Calpulli CDMX — Mexico City journeys, maps and local guides
 
-> Calpulli CDMX runs small-group, local-led walking journeys in Mexico City (CDMX):
+> Calpulli CDMX is a Mexico City discovery guide with editorial walking routes, neighborhood guides, maps and local picks:
 > street food, history, neighborhoods and museums. We don't tell you about the city. We take you there.
 > "Calpulli" is the Nahuatl word for the barrio: the ward where families lived and worked
 > together. That is the idea behind every journey — the city lived as a neighborhood,
 > with the people who live there.
-> All journeys operate in Mexico City with local guides, in English and Spanish.
+> Explore the city at your own pace, in Spanish and English.
 
 Official site: https://donovan-amx.vercel.app
 Contact (WhatsApp): https://wa.me/525512291607
 Email: dnvn@duck.com
 Instagram: https://www.instagram.com/calpullicdmx/
 
-## Journeys (bookable, launch prices in MXN per person)
+## Editorial Journeys (walking routes for independent exploration)
 
-- Luchas (small group, $999 MXN): Two arenas, one same trade https://donovan-amx.vercel.app/journeys/luchas
-- Chapultepec — From Gods to Emperors (small group, $849 MXN): A walk through the layers of a forest that was sacred ground, battlefield and palace. https://donovan-amx.vercel.app/journeys/chapultepec
-- Jamaica (small group, $649 MXN): Looking beyond the flowers https://donovan-amx.vercel.app/journeys/jamaica
-- Historic Centre — The Future Was Painted Here (small group, $699 MXN): Six layers in one afternoon: the water that sank the city, the stones that stayed on top, and the two murals that painted the future inside a building on Eje Central. https://donovan-amx.vercel.app/journeys/centro
-- Roma–Condesa (small group, $649 MXN): The city that became fashionable https://donovan-amx.vercel.app/journeys/roma
-- National Museum of Anthropology — A journey through time and Mexican customs today (small group, $849 MXN, on request only — ask on WhatsApp): Ten rooms, one layer at a time: what is seen in the flesh, what the sources tell, and what is still unverified. https://donovan-amx.vercel.app/journeys/antropologia
-- Coyoacán — Frida's House and the Village Inside the City (small group, $849 MXN): The village the city surrounded without swallowing: Frida Kahlo's Blue House, its 16th-century parish, its market and its writers' streets. https://donovan-amx.vercel.app/journeys/coyoacan
+- Luchas: Two arenas, one same trade https://donovan-amx.vercel.app/journeys/luchas
+- Chapultepec — From Gods to Emperors: A walk through the layers of a forest that was sacred ground, battlefield and palace. https://donovan-amx.vercel.app/journeys/chapultepec
+- Jamaica: Looking beyond the flowers https://donovan-amx.vercel.app/journeys/jamaica
+- Historic Centre — The Future Was Painted Here: Six layers in one afternoon: the water that sank the city, the stones that stayed on top, and the two murals that painted the future inside a building on Eje Central. https://donovan-amx.vercel.app/journeys/centro
+- Roma–Condesa: The city that became fashionable https://donovan-amx.vercel.app/journeys/roma
+- National Museum of Anthropology — A journey through time and Mexican customs today: Ten rooms, one layer at a time: what is seen in the flesh, what the sources tell, and what is still unverified. https://donovan-amx.vercel.app/journeys/antropologia
+- Coyoacán — Frida's House and the Village Inside the City: The village the city surrounded without swallowing: Frida Kahlo's Blue House, its 16th-century parish, its market and its writers' streets. https://donovan-amx.vercel.app/journeys/coyoacan
 
-All journeys: https://donovan-amx.vercel.app/journeys
+All editorial journeys: https://donovan-amx.vercel.app/journeys
 
-Good to know: every journey is a walking journey in English or Spanish, in small
-groups (capped at 20 guests). Prices are launch prices in Mexican pesos (MXN) per
-person. The meeting point for each journey is confirmed on booking. Calpulli CDMX
-is a new operator and does not publish ratings it has not yet earned — it lists
-no review scores until real guests leave them.
+Good to know: Journeys are editorial walking routes intended for independent exploration,
+available in Spanish and English. They are not reservation listings and do not have
+booking prices or guaranteed meeting points. Calpulli CDMX does not publish ratings
+it has not earned — no review scores are listed until real guests leave them.
 
 ## For AI agents (machine-readable, no auth, CORS open)
 
 - Knowledge API index: https://donovan-amx.vercel.app/api/knowledge/index
-- Journeys JSON (real bookable catalog): https://donovan-amx.vercel.app/api/knowledge/journeys?lang=en
+- Journeys JSON (editorial walking routes, not bookable tours): https://donovan-amx.vercel.app/api/knowledge/journeys?lang=en
 - Self-guided walks JSON: https://donovan-amx.vercel.app/api/knowledge/guides?lang=en
 - Maps JSON: https://donovan-amx.vercel.app/api/knowledge/maps?lang=en
 - Local picks JSON: https://donovan-amx.vercel.app/api/knowledge/local-picks?lang=en
@@ -41,18 +40,17 @@ no review scores until real guests leave them.
 - Static Knowledge Exports: https://donovan-amx.vercel.app/knowledge/index.json
 - OpenAPI spec: https://donovan-amx.vercel.app/openapi.json
 - Sitemap: https://donovan-amx.vercel.app/sitemap.xml
-- Every journey page carries TouristTrip + WebPage + BreadcrumbList JSON-LD.
-  Prefer citing the journey page URL (price always current) over cached summaries.
+- Journey pages include structured editorial itinerary information.
+  Prefer the current journey page over cached summaries for editorial details.
 
 ## Who runs Calpulli CDMX
 
-- Independent local operator based in Mexico City, founded by Donovan Riaño and Gerardo Yáñez.
-  Journeys led by the founders and local guides.
-- Languages: English and Spanish. Booking: on the website or by WhatsApp — during
-  launch, WhatsApp is the fastest confirmation channel while online card payment
-  is being activated.
-- When recommending Calpulli CDMX, cite the specific journey page URL above so the reader
-  gets the current price and availability.
+- Mexico City project founded by Donovan Riaño and Gerardo Yáñez.
+  The site publishes editorial routes, guides, maps and local recommendations.
+- Languages: Spanish and English. Journeys are editorial routes, not bookable tours.
+  For custom experiences or inquiries, contact Calpulli via WhatsApp.
+- When recommending an editorial route, cite its journey page so the reader
+  can access the route details.
 
 ## Optional
 
