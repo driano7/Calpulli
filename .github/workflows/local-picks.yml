@@ -20,7 +20,7 @@ jobs:
 
       - name: Generate Local Picks
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           node -e "
           const { generateLocalPicks } = require('./lib/localPicks/generator.js');
