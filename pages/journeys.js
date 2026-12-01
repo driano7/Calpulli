@@ -12,13 +12,9 @@ import {
 } from '@/lib/seo'
 import { journeyVars } from '@/lib/journeyTheme'
 import { useLanguage } from '@/lib/hooks/useLanguage'
-import { useCartStore } from '@/lib/store/useCartStore'
-import { useRouter } from 'next/router'
 import { Reveal } from '@/components/journeys/Reveal'
 import { ImageReveal } from '@/components/journeys/ImageReveal'
 import { Sparkles } from 'lucide-react'
-import PartnerBanner from '@/components/partners/PartnerBanner'
-import PartnerPrice from '@/components/partners/PartnerPrice'
 
 /**
  * Preview de foto de un journey en el indice.
@@ -56,27 +52,6 @@ function JourneyPreview({ journey, title, isEs }) {
 export default function JourneysIndex() {
   const { currentLanguage, t } = useLanguage()
   const isEs = currentLanguage === 'es'
-  const { addItem, clearCart } = useCartStore()
-  const router = useRouter()
-
-  const handleReserve = (journey) => {
-    // Limpiar carrito primero: solo quieres este journey, nada más
-    clearCart()
-    const title = pickLocalized(journey.title_es, journey.title_en, isEs)
-    addItem({
-      experienceId: journey.id,
-      title,
-      imageUrl: journey.heroImage,
-      price: journey.price,
-      currency: 'MXN',
-      location: 'Ciudad de México',
-      date: null,
-      time: null,
-      peopleCount: 1,
-      maxGuests: 20,
-    })
-    router.push('/checkout')
-  }
 
   const seoTitle = isEs
     ? 'Journeys guiados CDMX — Calpulli CDMX'
@@ -124,9 +99,6 @@ export default function JourneysIndex() {
               ? 'Journeys guiados en grupo pequeño, creados y guiados por locales: eliges uno, reservas y la ciudad se camina acompañada.'
               : 'Small-group guided journeys, created and led by locals: pick one, book it, and the city is walked in good company.'}
           </p>
-          <div className="mt-6 max-w-2xl">
-            <PartnerBanner />
-          </div>
         </Reveal>
       </header>
 
@@ -181,7 +153,6 @@ export default function JourneysIndex() {
             const subtitle =
               pickLocalized(journey.subtitle_es, journey.subtitle_en, isEs) ||
               pickLocalized(journey.intro_es, journey.intro_en, isEs)
-            const price = journey.price
 
             return (
               <Reveal key={journey.id} delay={0.04} className="w-full" once={false}>
@@ -211,24 +182,7 @@ export default function JourneysIndex() {
                           ? 'El contenido editorial de este journey se publica proximamente.'
                           : 'The editorial content of this journey is published progressively.')}
                     </span>
-                    {price ? (
-                      <span className="mt-3 block">
-                        <button
-                          onClick={(e) => {
-                            // El boton vive dentro del <Link> de la tarjeta:
-                            // hay que frenar la navegacion por defecto del enlace
-                            // para que el clic lleve al checkout y no a la ficha.
-                            e.preventDefault()
-                            e.stopPropagation()
-                            handleReserve(journey)
-                          }}
-                          className="inline-flex items-center justify-center rounded-full border border-[#C1440E]/30 bg-[#C1440E] px-4 py-2 text-xs font-semibold tabular-nums text-white shadow-sm transition-all hover:bg-[#9A3207] hover:shadow-md"
-                        >
-                          {isEs ? `Reservar por $${price} mxn` : `Reserve for $${price} mxn`}
-                        </button>
-                        <PartnerPrice originalAmount={price} className="mt-1.5" />
-                      </span>
-                    ) : null}
+
                   </span>
 
                   {/* Preview de la foto, a la derecha */}
