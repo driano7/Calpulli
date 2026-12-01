@@ -151,7 +151,7 @@ function main() {
     '',
     header,
     '',
-    '## Journeys (bookable, launch prices in MXN per person)',
+    '## Editorial Journeys (walking routes for independent exploration)',
     '',
     ...journeyFullBlocks.flatMap((b) => [b, '']),
     `All journeys: ${SITE}/journeys`,
