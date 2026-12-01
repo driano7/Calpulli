@@ -55,7 +55,7 @@ export default function JourneysIndex() {
 
   const seoTitle = isEs
     ? 'Journeys guiados CDMX — Calpulli CDMX'
-    : 'Guided Journeys in Mexico City — Calpulli CDMX'
+    : 'Editorial Journeys in Mexico City — Calpulli CDMX'
   const seoDescription = isEs
     ? 'Siete recorridos editoriales por la Ciudad de México: Luchas, Coyoacán, Chapultepec, Jamaica, Centro, Roma-Condesa y Antropología, para explorar a tu ritmo.'
     : 'Seven editorial walking routes through Mexico City: Lucha Libre, Coyoacán, Chapultepec, Jamaica, Centro, Roma–Condesa and Anthropology, designed for independent exploration.'
