@@ -1,118 +1,125 @@
-// Deck de fotos CDMX de la homepage — puerto fiel de la demo aprobada (demo12).
+// Narrativa visual por scroll de la homepage — reemplaza el mazo de tarjetas
+// con tres capítulos editoriales (Tu tiempo, Tus intereses, Tu ubicación)
+// manteniendo las 6 parejas de fotos día/noche y las 4 puertas de navegación.
 //
-// Comportamiento (idéntico a la demo):
-// - 6 tarjetas en ciclo infinito, 5 visibles (frente + 2 por lado) y 1 oculta atrás.
-// - Clic en una tarjeta lateral la trae al frente; sin flechas; auto-avance cada ~5 s
-//   solo mientras el deck está en pantalla (IntersectionObserver).
-// - Movimiento orgánico: la transición de posición dura .8 s con easing de leve
-//   overshoot, y el cruce entre las dos fotos de cada tarjeta usa duraciones
-//   (0.72–1.3 s) y delays (0–230 ms) distintos por tarjeta.
-// - Las dos fotos de cada tarjeta se cruzan al cambiar el tema del sitio
-//   (clase .dark de Tailwind en <html>): entra la segunda foto con un barrido
-//   diagonal de luz. Nada de esto se anuncia en los textos visibles.
-// - Barra de puertas bajo el deck: bloque estático en su sección, sin
-//   flotar ni seguir al usuario (Donovan lo pidió así). Solo
-//   "Nuestros journeys" lleva el degradado de marca — el degradado marca
-//   lo que Calpulli vende.
-//
-// ── PARES DE FOTOS ──────────────────────────────────────────────────────────
-// Para cambiar una foto basta editar su URL aquí. Fotos de Wikimedia Commons
-// (verificadas una por una) salvo bellas_n, que ya vive en el repo.
-// Marcadas con «PENDIENTE» van las que en la demo eran foto propia de Donovan:
-// llevan el equivalente más cercano de Commons hasta que él suba las suyas
-// a public/ y se apunte la ruta local.
-const PAIRS = [
-  {
+// Comportamiento:
+// - Desktop (>=768px): columna narrativa a la izquierda + escenario visual
+//   sticky a la derecha que sincroniza capítulo activo y progreso local con
+//   el scroll (throttled con rAF y activo solo cuando la sección está visible).
+// - Mobile (<768px): narrativa apilada natural en formato díptico editorial,
+//   sin sticky trapping ni scroll horizontal.
+// - Tema claro/oscuro: cada foto conserva su par día/noche y el barrido
+//   diagonal de luz (.pd-sweep) al activar .dark en <html>.
+// - prefers-reduced-motion: desactiva parallax/animaciones de scroll y
+//   permite navegar entre capítulos de forma estática e inmediata.
+
+import { useEffect, useRef, useState, useCallback } from 'react'
+import Image from '@/components/Image'
+import Link from '@/components/Link'
+import { useLanguage } from '@/lib/hooks/useLanguage'
+import { BookOpen, Compass, Map as MapIcon, CalendarDays } from 'lucide-react'
+import { Reveal } from '@/components/journeys/Reveal'
+
+const PAIRS = {
+  revolucion: {
     id: 'revolucion',
     name: 'Monumento a la Revolución',
-    // Commons / Commons (magenta) — como en la demo.
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Monumento_a_la_revoluci%C3%B3n2017.jpg/960px-Monumento_a_la_revoluci%C3%B3n2017.jpg',
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Toma_a%C3%A9rea_nocturna_del_Monumento_a_la_Revoluci%C3%B3n_4.jpg/960px-Toma_a%C3%A9rea_nocturna_del_Monumento_a_la_Revoluci%C3%B3n_4.jpg',
     dur: '1.15s',
     del: '0ms',
   },
-  {
+  angel: {
     id: 'angel',
     name: 'Ángel de la Independencia',
-    // Día: Commons (equivalente cercano a la de la demo).
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Angel_de_la_independencia170409.jpg/960px-Angel_de_la_independencia170409.jpg',
-    // PENDIENTE: noche era la foto morada de Donovan; esta de Commons también
-    // es la columna iluminada en morado, sirve de suplente.
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Angel_de_la_idependencia.jpg/960px-Angel_de_la_idependencia.jpg',
     dur: '0.8s',
     del: '130ms',
   },
-  {
+  unam: {
     id: 'unam',
     name: 'Biblioteca Central · UNAM',
-    // PENDIENTE: día era foto de Donovan; suplente aérea de Commons.
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Im%C3%A1genes_a%C3%A9reas_de_la_Biblioteca_Central_de_la_UNAM_1.jpg/960px-Im%C3%A1genes_a%C3%A9reas_de_la_Biblioteca_Central_de_la_UNAM_1.jpg',
-    // Commons — como en la demo.
     night:
       'https://upload.wikimedia.org/wikipedia/commons/e/eb/Biblioteca_Central_UNAM_de_noche.jpg',
     dur: '1.3s',
     del: '50ms',
   },
-  {
+  bellas: {
     id: 'bellas',
     name: 'Palacio de Bellas Artes',
-    // PENDIENTE: día era la foto dorada de Donovan; suplente de Commons
-    // (la misma que ya usa la guía mensual de Local Picks).
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Palacio_de_Bellas_Artes%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-13%2C_DD_40.jpg/960px-Palacio_de_Bellas_Artes%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-13%2C_DD_40.jpg',
-    // Ya vive en el repo (public/static/images/bellas.jpeg).
     night: '/static/images/bellas.jpeg',
     dur: '0.95s',
     del: '230ms',
   },
-  {
+  zocalo: {
     id: 'zocalo',
     name: 'Zócalo · Plaza de la Constitución',
     nameEn: 'Zócalo · Constitution Square',
-    // PENDIENTE: día era un frame del video de Catrina de Donovan; suplente Commons.
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Z%C3%B3calo_CDMX_2019.jpg/960px-Z%C3%B3calo_CDMX_2019.jpg',
-    // PENDIENTE: noche era la foto de Palacio Nacional de Donovan; suplente
-    // Commons de la Catedral iluminada, a un costado de la plaza.
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mexico_City_Metropolitan_Cathedral_west_bell_tower_night.jpg/960px-Mexico_City_Metropolitan_Cathedral_west_bell_tower_night.jpg',
     dur: '1.05s',
     del: '90ms',
   },
-  {
+  latino: {
     id: 'latino',
     name: 'Torre Latinoamericana',
-    // Commons — vista desde la Alameda.
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Torre_Latinoamericana_from_Alameda_Central_promenade.jpg/960px-Torre_Latinoamericana_from_Alameda_Central_promenade.jpg',
-    // PENDIENTE: noche era la foto de azotea de Donovan; suplente Commons con
-    // la torre iluminada en verde.
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/8_horas_5_minutos_en_la_torre_latinoamericana%2C_D.F..jpg/960px-8_horas_5_minutos_en_la_torre_latinoamericana%2C_D.F..jpg',
     dur: '0.72s',
     del: '180ms',
   },
-]
+}
 
-// Posiciones del abanico (igual que la demo): frente, derecha 1, derecha 2,
-// oculta atrás, izquierda 2, izquierda 1.
-const POS = [
-  { x: 0, s: 1, o: 1, z: 6 },
-  { x: 63, s: 0.86, o: 0.94, z: 5 },
-  { x: 120, s: 0.72, o: 0.72, z: 4 },
-  { x: 0, s: 0.6, o: 0, z: 1 },
-  { x: -120, s: 0.72, o: 0.72, z: 4 },
-  { x: -63, s: 0.86, o: 0.94, z: 5 },
-]
-
-// Abanico comprimido para pantallas chicas (≤640px): los laterales extremos
-// del abanico normal se salen del viewport y descuadran la página en móvil.
-const POS_COMPACT = [
-  { x: 0, s: 1, o: 1, z: 6 },
-  { x: 50, s: 0.88, o: 0.94, z: 5 },
-  { x: 92, s: 0.74, o: 0.72, z: 4 },
-  { x: 0, s: 0.6, o: 0, z: 1 },
-  { x: -92, s: 0.74, o: 0.72, z: 4 },
-  { x: -50, s: 0.88, o: 0.94, z: 5 },
+const CHAPTERS = [
+  {
+    id: 'time',
+    num: '01',
+    eyebrowEs: 'Tu tiempo',
+    eyebrowEn: 'Your time',
+    titleEs: 'Tu tiempo.',
+    titleEn: 'Your time.',
+    bodyEs:
+      'No necesitas un día entero para vivir algo memorable. Encuentra recorridos y lugares que tengan sentido para el tiempo que tienes.',
+    bodyEn:
+      "You don't need a whole day to experience something memorable. Find routes and places that make sense for the time you have.",
+    primaryId: 'revolucion',
+    secondaryId: 'latino',
+  },
+  {
+    id: 'interests',
+    num: '02',
+    eyebrowEs: 'Tus intereses',
+    eyebrowEn: 'Your interests',
+    titleEs: 'Tus intereses.',
+    titleEn: 'Your interests.',
+    bodyEs:
+      'La ciudad cambia cuando la exploras desde lo que te gusta. Arquitectura, comida, arte, mercados, historia y cultura: encuentra tu propia manera de vivirla.',
+    bodyEn:
+      'The city changes when you explore it through what you love. Architecture, food, art, markets, history, and culture: find your own way to experience it.',
+    primaryId: 'bellas',
+    secondaryId: 'unam',
+  },
+  {
+    id: 'location',
+    num: '03',
+    eyebrowEs: 'Tu ubicación',
+    eyebrowEn: 'Your location',
+    titleEs: 'Tu ubicación.',
+    titleEn: 'Your location.',
+    bodyEs:
+      'Descubre lo que hay alrededor, conecta lugares y explora la ciudad con más contexto. Tu punto de partida también puede ser el comienzo de algo.',
+    bodyEn:
+      "Discover what's around you, connect places, and explore the city with more context. Your starting point can also be the beginning of something.",
+    primaryId: 'angel',
+    secondaryId: 'zocalo',
+  },
 ]
 
 const DOORS = [
@@ -143,13 +150,6 @@ const DOORS = [
   },
 ]
 
-import { useEffect, useRef, useState } from 'react'
-import Image from '@/components/Image'
-import Link from '@/components/Link'
-import { useLanguage } from '@/lib/hooks/useLanguage'
-import { BookOpen, Compass, Map as MapIcon, CalendarDays } from 'lucide-react'
-import { Reveal } from '@/components/journeys/Reveal'
-
 const ICONS = {
   journeys: <BookOpen size={17} strokeWidth={2} />,
   guides: <Compass size={17} strokeWidth={2} />,
@@ -157,136 +157,348 @@ const ICONS = {
   local: <CalendarDays size={17} strokeWidth={2} />,
 }
 
+const clamp01 = (v) => Math.max(0, Math.min(1, v))
+
+function ThemePhoto({ pair, isEn, sizes, priority = false, className = '', style }) {
+  const name = isEn && pair.nameEn ? pair.nameEn : pair.name
+  return (
+    <figure
+      className={`pd-frame ${className}`}
+      style={{
+        '--dur': pair.dur,
+        '--del': pair.del,
+        ...style,
+      }}
+    >
+      <Image src={pair.day} alt={name} fill sizes={sizes} className="pd-ph" priority={priority} />
+      <Image
+        src={pair.night}
+        alt=""
+        fill
+        sizes={sizes}
+        className="pd-ph pd-night"
+        aria-hidden="true"
+      />
+      <i className="pd-sweep" aria-hidden="true" />
+      <figcaption className="pd-cap">{name}</figcaption>
+    </figure>
+  )
+}
+
 export default function PhotoDeck() {
   const { currentLanguage } = useLanguage()
   const isEn = currentLanguage === 'en'
-  const [order, setOrder] = useState(() => PAIRS.map((_, i) => i))
-  const [compact, setCompact] = useState(false)
-  const stageRef = useRef(null)
-  const timerRef = useRef(null)
 
-  const advance = () => setOrder((o) => [...o.slice(1), o[0]])
+  const [activeChapter, setActiveChapter] = useState(0)
+  const [chapterProgress, setChapterProgress] = useState(0.5)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
-  const bringToFront = (pairIdx) => {
-    setOrder((o) => {
-      const pos = o.indexOf(pairIdx)
-      if (pos <= 0) return o
-      return [...o.slice(pos), ...o.slice(0, pos)]
-    })
-  }
+  const desktopRef = useRef(null)
+  const chapterRefs = useRef([])
 
-  // Abanico comprimido en pantallas chicas.
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 640px)')
-    const update = () => setCompact(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReducedMotion(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // Auto-avance solo con el deck en pantalla (igual que la demo).
-  useEffect(() => {
-    const el = stageRef.current
-    if (!el) return undefined
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return undefined
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          if (!timerRef.current) timerRef.current = setInterval(advance, 5000)
-        } else if (timerRef.current) {
-          clearInterval(timerRef.current)
-          timerRef.current = null
-        }
-      },
-      { threshold: 0.2 }
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      if (timerRef.current) clearInterval(timerRef.current)
+  const updateFromScroll = useCallback(() => {
+    const nodes = chapterRefs.current
+    if (!nodes.length) return
+
+    const anchorY = window.innerHeight * 0.44
+    let bestIdx = 0
+    let bestDist = Infinity
+
+    nodes.forEach((node, idx) => {
+      if (!node) return
+      const rect = node.getBoundingClientRect()
+      const center = rect.top + rect.height * 0.5
+      const dist = Math.abs(center - anchorY)
+      if (dist < bestDist) {
+        bestDist = dist
+        bestIdx = idx
+      }
+    })
+
+    setActiveChapter(bestIdx)
+
+    const activeNode = nodes[bestIdx]
+    if (activeNode) {
+      const rect = activeNode.getBoundingClientRect()
+      const raw = (anchorY - rect.top) / Math.max(1, rect.height)
+      setChapterProgress(clamp01(raw))
     }
   }, [])
 
-  // Un clic reinicia el conteo del auto-avance (igual que la demo).
-  const handleClick = (pairIdx) => {
-    bringToFront(pairIdx)
-    if (timerRef.current) {
-      clearInterval(timerRef.current)
-      timerRef.current = setInterval(advance, 5000)
+  useEffect(() => {
+    const container = desktopRef.current
+    if (!container || reducedMotion) return undefined
+
+    let rafId = null
+    let listening = false
+
+    const onScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null
+        updateFromScroll()
+      })
+    }
+
+    const startListening = () => {
+      if (listening) return
+      listening = true
+      updateFromScroll()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll, { passive: true })
+    }
+
+    const stopListening = () => {
+      if (!listening) return
+      listening = false
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+        rafId = null
+      }
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) startListening()
+        else stopListening()
+      },
+      { rootMargin: '200px 0px 200px 0px', threshold: 0 }
+    )
+
+    io.observe(container)
+    return () => {
+      io.disconnect()
+      stopListening()
+    }
+  }, [reducedMotion, updateFromScroll])
+
+  const jumpToChapter = (idx) => {
+    setActiveChapter(idx)
+    if (reducedMotion) {
+      setChapterProgress(1)
+      return
+    }
+    const node = chapterRefs.current[idx]
+    if (node) {
+      node.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
   }
 
   return (
-    <section
-      className="pd-section"
-      aria-label={isEn ? 'Mexico City photos' : 'Fotos de la Ciudad de México'}
-    >
-      <h2 className="text-center text-3xl font-bold text-gray-900 dark:text-white">
-        {isEn ? 'The city, in cards' : 'La ciudad, en tarjetas'}
-      </h2>
+    <section className="pd-section" aria-labelledby="pd-intro-heading">
+      {/* Introducción editorial conectada a los capítulos */}
+      <header className="mx-auto max-w-3xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9f0e7f] dark:text-[#e4007c]">
+          {isEn ? 'Explore Mexico City' : 'Explora la Ciudad de México'}
+        </p>
+        <h2
+          id="pd-intro-heading"
+          className="mt-2 font-serif text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl lg:text-5xl"
+        >
+          {isEn ? 'The city, with less friction.' : 'La ciudad, con menos complicaciones.'}
+        </h2>
+        <p className="mt-3 text-base text-gray-600 dark:text-gray-300 sm:text-lg">
+          {isEn
+            ? 'Less time planning. More time experiencing it.'
+            : 'Menos tiempo planeando. Más tiempo viviéndola.'}
+        </p>
+      </header>
 
+      {/* DESKTOP: Narrativa sticky sincronizada con scroll */}
       <div
-        ref={stageRef}
-        className="pd-stage"
-        role="group"
-        aria-label={isEn ? 'Photo deck' : 'Mazo de fotos'}
+        ref={desktopRef}
+        className="mt-12 hidden md:grid md:grid-cols-12 md:items-start md:gap-8 lg:mt-16 lg:gap-12"
       >
-        {PAIRS.map((pair, pairIdx) => {
-          const pos = order.indexOf(pairIdx)
-          const p = (compact ? POS_COMPACT : POS)[pos]
-          const name = isEn && pair.nameEn ? pair.nameEn : pair.name
-          return (
-            <figure
-              key={pair.id}
-              className="pd-card"
-              style={{
-                '--dur': pair.dur,
-                '--del': pair.del,
-                transform: `translateX(calc(-50% + ${p.x}%)) scale(${p.s})`,
-                opacity: p.o,
-                zIndex: p.z,
-              }}
-              onClick={() => handleClick(pairIdx)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  handleClick(pairIdx)
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={name}
+        {/* Columna izquierda: 3 capítulos narrativos */}
+        <div className="md:col-span-5">
+          {CHAPTERS.map((ch, idx) => {
+            const isActive = activeChapter === idx
+            const primary = PAIRS[ch.primaryId]
+            const secondary = PAIRS[ch.secondaryId]
+            const primaryName = isEn && primary.nameEn ? primary.nameEn : primary.name
+            const secondaryName = isEn && secondary.nameEn ? secondary.nameEn : secondary.name
+
+            return (
+              <div
+                key={ch.id}
+                ref={(el) => {
+                  chapterRefs.current[idx] = el
+                }}
+                className="flex min-h-[52vh] items-center py-8"
+              >
+                <button
+                  type="button"
+                  onClick={() => jumpToChapter(idx)}
+                  aria-current={isActive ? 'step' : undefined}
+                  className={`pd-step dark:focus-visible:ring-offset-gray-950 group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9f0e7f] focus-visible:ring-offset-4 ${
+                    isActive || reducedMotion ? 'opacity-100' : 'opacity-35 hover:opacity-70'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9f0e7f] dark:text-[#e4007c]">
+                      {ch.num} — {isEn ? ch.eyebrowEn : ch.eyebrowEs}
+                    </span>
+                    <span
+                      className={`h-px flex-1 transition-colors duration-300 ${
+                        isActive
+                          ? 'bg-[#9f0e7f]/50 dark:bg-[#e4007c]/50'
+                          : 'bg-gray-300/60 dark:bg-white/10'
+                      }`}
+                    />
+                  </div>
+
+                  <h3 className="mt-3 font-serif text-3xl font-bold tracking-tight text-gray-900 dark:text-white lg:text-4xl">
+                    {isEn ? ch.titleEn : ch.titleEs}
+                  </h3>
+
+                  <p className="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                    {isEn ? ch.bodyEn : ch.bodyEs}
+                  </p>
+
+                  <p className="mt-4 text-xs font-medium tracking-wide text-gray-500 dark:text-gray-400">
+                    {primaryName} · {secondaryName}
+                  </p>
+                </button>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Columna derecha: escenario visual sticky */}
+        <div className="sticky top-24 md:col-span-7">
+          <div className="pd-stage-desktop relative h-[min(540px,68vh)] w-full">
+            {CHAPTERS.map((ch, idx) => {
+              const isActive = activeChapter === idx
+              const primary = PAIRS[ch.primaryId]
+              const secondary = PAIRS[ch.secondaryId]
+              const p = reducedMotion ? 1 : isActive ? chapterProgress : idx < activeChapter ? 1 : 0
+              const secondaryEase = clamp01((p - 0.15) / 0.65)
+
+              return (
+                <div
+                  key={ch.id}
+                  aria-hidden={!isActive}
+                  className={`pd-scene ${isActive ? 'pd-scene-active' : 'pd-scene-idle'}`}
+                >
+                  {/* Fotografía principal del capítulo */}
+                  <ThemePhoto
+                    pair={primary}
+                    isEn={isEn}
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 45vw, 480px"
+                    className="pd-primary-frame"
+                    style={
+                      reducedMotion
+                        ? undefined
+                        : {
+                            transform: `translate3d(0, ${(0.5 - p) * 14}px, 0) scale(${
+                              1.04 - p * 0.04
+                            })`,
+                          }
+                    }
+                  />
+
+                  {/* Fotografía compañera que entra progresivamente con el scroll */}
+                  <ThemePhoto
+                    pair={secondary}
+                    isEn={isEn}
+                    sizes="(max-width: 1024px) 32vw, 340px"
+                    className="pd-secondary-frame"
+                    style={
+                      reducedMotion
+                        ? undefined
+                        : {
+                            opacity: 0.35 + secondaryEase * 0.65,
+                            transform: `translate3d(0, ${(1 - secondaryEase) * 26}px, 0) scale(${
+                              0.95 + secondaryEase * 0.05
+                            })`,
+                          }
+                    }
+                  />
+                </div>
+              )
+            })}
+
+            {/* Indicador de capítulo discreto para navegación directa */}
+            <div
+              className="pd-dots"
+              role="tablist"
+              aria-label={isEn ? 'Story chapters' : 'Capítulos de la historia'}
             >
-              <Image
-                src={pair.day}
-                alt={name}
-                fill
-                sizes="(max-width: 768px) 64vw, 300px"
-                className="pd-ph"
-                priority={pos === 0}
-              />
-              <Image
-                src={pair.night}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 64vw, 300px"
-                className="pd-ph pd-night"
-                aria-hidden="true"
-              />
-              <i className="pd-sweep" aria-hidden="true" />
-              <figcaption className="pd-cap">{name}</figcaption>
-            </figure>
+              {CHAPTERS.map((ch, idx) => {
+                const isActive = activeChapter === idx
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`${ch.num} ${isEn ? ch.eyebrowEn : ch.eyebrowEs}`}
+                    onClick={() => jumpToChapter(idx)}
+                    className={`pd-dot ${isActive ? 'pd-dot-active' : ''}`}
+                  >
+                    <span>{ch.num}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* MOBILE: Narrativa apilada natural en formato díptico editorial */}
+      <div className="mt-10 space-y-14 md:hidden">
+        {CHAPTERS.map((ch, idx) => {
+          const primary = PAIRS[ch.primaryId]
+          const secondary = PAIRS[ch.secondaryId]
+
+          return (
+            <Reveal key={ch.id} once>
+              <article className="space-y-5">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9f0e7f] dark:text-[#e4007c]">
+                    {ch.num} — {isEn ? ch.eyebrowEn : ch.eyebrowEs}
+                  </span>
+                  <h3 className="mt-1.5 font-serif text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    {isEn ? ch.titleEn : ch.titleEs}
+                  </h3>
+                  <p className="mt-2.5 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                    {isEn ? ch.bodyEn : ch.bodyEs}
+                  </p>
+                </div>
+
+                <div className="relative pb-2">
+                  <ThemePhoto
+                    pair={primary}
+                    isEn={isEn}
+                    priority={idx === 0}
+                    sizes="92vw"
+                    className="pd-mobile-primary"
+                  />
+                  <ThemePhoto
+                    pair={secondary}
+                    isEn={isEn}
+                    sizes="76vw"
+                    className="pd-mobile-secondary"
+                  />
+                </div>
+              </article>
+            </Reveal>
           )
         })}
       </div>
 
-      <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-        {isEn
-          ? 'Tap a side card to bring it to the front'
-          : 'Toca una tarjeta lateral para traerla al frente'}
-      </p>
-
+      {/* Cuatro puertas de navegación preservadas al cierre de la narrativa */}
       <Reveal once={false}>
         <nav className="pd-doorbar" aria-label={isEn ? 'Explore Calpulli' : 'Explora Calpulli'}>
           {DOORS.map((door) => {
@@ -313,50 +525,91 @@ export default function PhotoDeck() {
         .pd-section {
           overflow-x: clip;
         }
-        .pd-stage {
-          position: relative;
-          height: min(560px, 132vw);
-          max-width: 1020px;
-          margin: 14px auto 0;
-          perspective: 1300px;
+        .pd-step {
+          transition: opacity 0.35s ease;
+          border-radius: 12px;
         }
-        .pd-card {
+        .pd-stage-desktop {
+          position: relative;
+        }
+        .pd-scene {
           position: absolute;
-          left: 50%;
-          top: 8px;
-          width: min(300px, 60vw);
-          aspect-ratio: 4 / 5;
-          border-radius: 26px;
+          inset: 0;
+          transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+        }
+        .pd-scene-active {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+          z-index: 2;
+        }
+        .pd-scene-idle {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0) scale(0.975);
+          z-index: 1;
+        }
+        :global(.pd-frame) {
+          position: relative;
           overflow: hidden;
-          background: #000;
-          box-shadow: 0 30px 60px rgba(20, 5, 35, 0.35);
-          transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.35, 1), opacity 0.6s ease;
-          cursor: pointer;
-          will-change: transform;
+          border-radius: 20px;
+          background: #0d0614;
+          box-shadow: 0 24px 54px rgba(15, 4, 28, 0.28);
           margin: 0;
         }
-        .pd-card:focus-visible {
-          outline: 2px solid #9f0e7f;
-          outline-offset: 3px;
+        :global(.pd-primary-frame) {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 72%;
+          height: 86%;
+          will-change: transform;
+          transition: transform 0.16s linear;
         }
-        :global(.pd-card .pd-ph) {
+        :global(.pd-secondary-frame) {
+          position: absolute;
+          right: 0;
+          bottom: 18px;
+          width: 46%;
+          height: 60%;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          box-shadow: 0 28px 60px rgba(10, 2, 20, 0.42);
+          will-change: transform, opacity;
+          transition: transform 0.18s linear, opacity 0.18s linear;
+          z-index: 3;
+        }
+        :global(.pd-mobile-primary) {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+        }
+        :global(.pd-mobile-secondary) {
+          width: 78%;
+          aspect-ratio: 4 / 3;
+          margin-left: auto;
+          margin-top: -28px;
+          position: relative;
+          z-index: 2;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          box-shadow: 0 20px 42px rgba(10, 2, 20, 0.34);
+        }
+        :global(.pd-frame .pd-ph) {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
         }
-        :global(.pd-card .pd-night) {
+        :global(.pd-frame .pd-night) {
           opacity: 0;
           transform: scale(1.07);
           transition: opacity var(--dur) cubic-bezier(0.4, 0, 0.2, 1) var(--del),
             transform var(--dur) cubic-bezier(0.3, 1.45, 0.4, 1) var(--del);
         }
-        :global(.dark .pd-card .pd-night) {
+        :global(.dark .pd-frame .pd-night) {
           opacity: 1;
           transform: scale(1);
         }
-        .pd-sweep {
+        :global(.pd-sweep) {
           position: absolute;
           inset: 0;
           background: linear-gradient(
@@ -367,8 +620,9 @@ export default function PhotoDeck() {
           );
           transform: translateX(-120%);
           pointer-events: none;
+          z-index: 2;
         }
-        :global(.dark) .pd-sweep {
+        :global(.dark .pd-sweep) {
           animation: pd-sw 1s ease var(--del);
         }
         @keyframes pd-sw {
@@ -376,21 +630,56 @@ export default function PhotoDeck() {
             transform: translateX(120%);
           }
         }
-        .pd-cap {
+        :global(.pd-cap) {
           position: absolute;
           left: 0;
           right: 0;
           bottom: 0;
-          padding: 26px 15px 12px;
-          background: linear-gradient(transparent, rgba(10, 2, 18, 0.8));
+          padding: 32px 16px 13px;
+          background: linear-gradient(transparent, rgba(10, 2, 18, 0.84));
           color: #fff;
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 600;
+          letter-spacing: 0.01em;
           text-align: left;
+          z-index: 3;
         }
-        /* Cuadrícula de puertas: las 4 con exactamente las mismas
-           dimensiones (feedback de Isis, 2026-11-12) y más altas,
-           para que no se sientan apretadas. */
+        .pd-dots {
+          position: absolute;
+          left: 16px;
+          bottom: 8px;
+          display: flex;
+          gap: 8px;
+          z-index: 5;
+        }
+        .pd-dot {
+          padding: 5px 11px;
+          border-radius: 999px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          border: 1px solid rgba(120, 80, 160, 0.35);
+          background: rgba(255, 255, 255, 0.82);
+          color: #3f2854;
+          cursor: pointer;
+          transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        :global(.dark) .pd-dot {
+          background: rgba(18, 7, 31, 0.78);
+          border-color: rgba(255, 255, 255, 0.2);
+          color: #e9d8f4;
+        }
+        .pd-dot-active {
+          background: #9f0e7f;
+          border-color: #9f0e7f;
+          color: #fff;
+        }
+        :global(.dark) .pd-dot-active {
+          background: #e4007c;
+          border-color: #e4007c;
+          color: #fff;
+        }
+        /* Cuadrícula de puertas: las 4 con exactamente las mismas dimensiones. */
         .pd-doorbar {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -398,7 +687,7 @@ export default function PhotoDeck() {
           gap: 10px;
           max-width: 1020px;
           padding: 14px;
-          margin: 20px auto 0;
+          margin: 48px auto 0;
           border-top: 1px solid rgba(120, 80, 160, 0.18);
           background: rgba(250, 246, 239, 0.55);
           -webkit-backdrop-filter: blur(16px) saturate(1.4);
@@ -483,10 +772,13 @@ export default function PhotoDeck() {
           color: #fff;
         }
         @media (prefers-reduced-motion: reduce) {
-          .pd-card {
+          .pd-step,
+          .pd-scene,
+          :global(.pd-primary-frame),
+          :global(.pd-secondary-frame) {
             transition: none;
           }
-          :global(.dark) .pd-sweep {
+          :global(.dark .pd-sweep) {
             animation: none;
           }
         }

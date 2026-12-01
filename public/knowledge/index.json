@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:02:15.196Z",
+  "generatedAt": "2026-12-01T19:40:43.887Z",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:02:15.196Z"
+    "generatedAt": "2026-12-01T19:40:43.887Z"
   },
   "entity": "index",
   "counts": {
@@ -14,46 +14,102 @@
     "guides": 5,
     "maps": 5,
     "localPicks": 16,
-    "neighborhoods": 11,
+    "neighborhoods": 13,
     "categories": 4,
     "places": 0,
-    "relationships": 31
+    "relationships": 40
   },
   "relationships": [
+    {
+      "from": "journey:luchas",
+      "to": "neighborhood:doctores",
+      "relation": "journeyLocatedInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "title/subtitle/intro/moments match"
+    },
     {
       "from": "journey:chapultepec",
       "to": "neighborhood:chapultepec",
       "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "title/subtitle match"
+      "evidence": "title/subtitle/intro/moments match"
+    },
+    {
+      "from": "journey:chapultepec",
+      "to": "guide:chapultepec-agua",
+      "relation": "entityCanCombineWith",
+      "sourceType": "derived",
+      "evidence": "shared neighborhood"
+    },
+    {
+      "from": "journey:jamaica",
+      "to": "neighborhood:jamaica",
+      "relation": "journeyLocatedInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "title/subtitle/intro/moments match"
     },
     {
       "from": "journey:centro",
       "to": "neighborhood:centro-historico",
       "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "title/subtitle match"
+      "evidence": "title/subtitle/intro/moments match"
+    },
+    {
+      "from": "journey:centro",
+      "to": "guide:centro-palacios",
+      "relation": "entityCanCombineWith",
+      "sourceType": "derived",
+      "evidence": "shared neighborhood"
     },
     {
       "from": "journey:roma",
       "to": "neighborhood:condesa",
       "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "title/subtitle match"
+      "evidence": "title/subtitle/intro/moments match"
     },
     {
       "from": "journey:roma",
       "to": "neighborhood:roma",
       "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "title/subtitle match"
+      "evidence": "title/subtitle/intro/moments match"
+    },
+    {
+      "from": "journey:roma",
+      "to": "guide:condesa-a-pie",
+      "relation": "entityCanCombineWith",
+      "sourceType": "derived",
+      "evidence": "shared neighborhood"
+    },
+    {
+      "from": "journey:antropologia",
+      "to": "neighborhood:chapultepec",
+      "relation": "journeyLocatedInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "title/subtitle/intro/moments match"
+    },
+    {
+      "from": "journey:antropologia",
+      "to": "guide:chapultepec-agua",
+      "relation": "entityCanCombineWith",
+      "sourceType": "derived",
+      "evidence": "shared neighborhood"
     },
     {
       "from": "journey:coyoacan",
       "to": "neighborhood:coyoacan",
       "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "title/subtitle match"
+      "evidence": "title/subtitle/intro/moments match"
+    },
+    {
+      "from": "journey:coyoacan",
+      "to": "guide:chimalistac-puentes",
+      "relation": "entityCanCombineWith",
+      "sourceType": "derived",
+      "evidence": "shared neighborhood"
     },
     {
       "from": "guide:condesa-a-pie",
@@ -106,13 +162,6 @@
     },
     {
       "from": "map:comida-tradicional",
-      "to": "neighborhood:centro-historico",
-      "relation": "mapCoversNeighborhood",
-      "sourceType": "derived",
-      "evidence": "title/highlights match"
-    },
-    {
-      "from": "map:comida-tradicional",
       "to": "neighborhood:tacubaya",
       "relation": "mapCoversNeighborhood",
       "sourceType": "derived",
@@ -121,6 +170,13 @@
     {
       "from": "map:comida-tradicional",
       "to": "neighborhood:narvarte",
+      "relation": "mapCoversNeighborhood",
+      "sourceType": "derived",
+      "evidence": "title/highlights match"
+    },
+    {
+      "from": "map:zonas-precaucion",
+      "to": "neighborhood:doctores",
       "relation": "mapCoversNeighborhood",
       "sourceType": "derived",
       "evidence": "title/highlights match"
@@ -152,6 +208,13 @@
       "relation": "mapCoversNeighborhood",
       "sourceType": "derived",
       "evidence": "title/highlights match"
+    },
+    {
+      "from": "localpick:2026-11-08",
+      "to": "neighborhood:roma",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
     },
     {
       "from": "localpick:2026-11-07",

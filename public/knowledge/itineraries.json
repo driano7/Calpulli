@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:02:15.196Z",
+  "generatedAt": "2026-12-01T19:40:43.887Z",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:02:15.196Z"
+    "generatedAt": "2026-12-01T19:40:43.887Z"
   },
   "entity": "itineraries",
   "total": 5,
@@ -25,10 +25,26 @@
         "es": "El trazo del antiguo hipódromo, sus edificios de los años 30 y el corredor de jacarandas de Ámsterdam. Ideal al atardecer, entre cafés y parques.",
         "en": "The former racetrack layout, its 1930s architecture, and the jacaranda corridor of Amsterdam. Perfect at dusk, between cafés and parks."
       },
+      "highlights": {
+        "es": [
+          "Parque México trazado sobre curva del hipódromo (1927) + Foro Lindbergh Art Deco",
+          "Edificio Basurto & casas funcionalistas de Juan O’Gorman en la Roma-Condesa",
+          "Ámsterdam sin tráfico: balcones franceses y bugambilias en cada esquina"
+        ],
+        "en": [
+          "Parque México laid on the racetrack oval (1927) + Art Deco Lindbergh Forum",
+          "Basurto Building & functionalist houses by Juan O’Gorman in Roma-Condesa",
+          "Car-free Amsterdam: French balconies and bougainvilleas on every corner"
+        ]
+      },
       "duration": {
         "es": "60 min · 2.1 km · plano",
         "en": "60 min · 2.1 km · flat"
       },
+      "priceMXN": 0,
+      "priceCurrency": "MXN",
+      "isFree": true,
+      "isBookable": false,
       "image": "/static/images/polanco.jpeg",
       "accentColor": "#0E8C7A",
       "relations": {
@@ -50,10 +66,26 @@
         "es": "De Bellas Artes al Zócalo por Madero y Regina: palacios virreinales, cantera rosa y el contraste entre la traza mexica y la neoclásica.",
         "en": "From Bellas Artes to Zócalo via Madero and Regina: viceregal palaces, pink quarry stone, and the clash of Mexica and neoclassical grids."
       },
+      "highlights": {
+        "es": [
+          "Casa de los Azulejos (1737) talavera poblana + mural de Orozco en el patio",
+          "Palacio Postal (1907) herrería dorada + Palacio de Minería (1813) meteoritos",
+          "Catedral (1573–1813) tres siglos de estilos sobre templo mexica; Templo Mayor al lado"
+        ],
+        "en": [
+          "House of Tiles (1737) Puebla Talavera + Orozco mural in the patio",
+          "Postal Palace (1907) gilded iron + Mining Palace (1813) meteorites",
+          "Cathedral (1573–1813) three centuries of styles atop Mexica temple; Templo Mayor next door"
+        ]
+      },
       "duration": {
         "es": "75 min · 1.4 km · adoquín",
         "en": "75 min · 1.4 km · cobblestone"
       },
+      "priceMXN": 0,
+      "priceCurrency": "MXN",
+      "isFree": true,
+      "isBookable": false,
       "image": "/static/images/bellas.jpeg",
       "accentColor": "#C1440E",
       "relations": {
@@ -75,10 +107,26 @@
         "es": "La parte menos visitada del bosque: hidráulica, murales bajo agua y la fuente de Tláloc. Silencio y sombra para caminar sin prisa.",
         "en": "The forest’s quiet side: waterworks, underwater murals and the Tláloc fountain. Shade and silence for an unhurried walk."
       },
+      "highlights": {
+        "es": [
+          "Cárcamo de Dolores: mural submarino de Rivera “El agua, origen de la vida” + fuente Tláloc",
+          "Jardín Botánico & Audiorama: 5 hectáreas de sombra entre Antropología y Castillo",
+          "Calzada Flotante (Chapultepec) puente elevado entre copas de árboles"
+        ],
+        "en": [
+          "Cárcamo de Dolores: Rivera’s underwater mural “Water, Origin of Life” + Tláloc fountain",
+          "Botanical Garden & Audiorama: 5 hectares of shade between Anthropology and Castle",
+          "Floating Causeway: elevated bridge through the canopy"
+        ]
+      },
       "duration": {
         "es": "80 min · 3.0 km · bosque",
         "en": "80 min · 3.0 km · forest"
       },
+      "priceMXN": 0,
+      "priceCurrency": "MXN",
+      "isFree": true,
+      "isBookable": false,
       "image": "/static/images/chapu.jpeg",
       "accentColor": "#2E86AB",
       "relations": {
@@ -100,10 +148,26 @@
         "es": "Un barrio del siglo XVII congelado: puentes jorobados, capilla del Carmen y el sonido del agua entre ahuehuetes.",
         "en": "A 17th-century village frozen in time: humpback bridges, Carmen chapel and water murmuring among ahuehuetes."
       },
+      "highlights": {
+        "es": [
+          "Puente del Púlpito (siglo XVII) sobre antigua acequia del río Magdalena",
+          "Iglesia del Carmen y jardín de San Sebastián: cantera y bugambilias",
+          "Vecino a San Ángel: remate en Plaza San Jacinto + San Ángel Inn (bazar sábado)"
+        ],
+        "en": [
+          "Púlpito Bridge (17th c.) over the former Magdalena River canal",
+          "Carmen Church and San Sebastián garden: quarry stone & bougainvillea",
+          "Next to San Ángel: finish at San Jacinto Plaza + San Ángel Inn (Saturday bazaar)"
+        ]
+      },
       "duration": {
         "es": "60 min · 1.8 km · empedrado",
         "en": "60 min · 1.8 km · cobblestone"
       },
+      "priceMXN": 0,
+      "priceCurrency": "MXN",
+      "isFree": true,
+      "isBookable": false,
       "image": "/static/images/fridaYDiego/Las-dos-fridas-autorretrato.png",
       "accentColor": "#7B2BD9",
       "relations": {
@@ -125,10 +189,26 @@
         "es": "Patrimonio UNESCO: la Biblioteca Central de O’Gorman (mosaicos de piedra natural) y Rectoría de Siqueiros. Arquitectura + roca volcánica.",
         "en": "UNESCO World Heritage: O’Gorman’s Central Library (natural-stone mosaics) and Siqueiros at the Rectory. Architecture + volcanic rock."
       },
+      "highlights": {
+        "es": [
+          "Biblioteca Central (1952) mosaico de 4,000 m²: cosmos, Códice, México moderno",
+          "Murales de Siqueiros en Rectoría + Museo MUAC + Espacio Escultórico (64 prismas)",
+          "Las Islas: explanada donde se cruzan estudiantes, murales y lava del Xitle"
+        ],
+        "en": [
+          "Central Library (1952) 4,000 m² mosaic: cosmos, Codex, modern Mexico",
+          "Siqueiros at the Rectory + MUAC museum + Sculptural Space (64 prisms)",
+          "Las Islas lawn: where students, murals and Xitle lava meet"
+        ]
+      },
       "duration": {
         "es": "70 min · 2.4 km · campus",
         "en": "70 min · 2.4 km · campus"
       },
+      "priceMXN": 0,
+      "priceCurrency": "MXN",
+      "isFree": true,
+      "isBookable": false,
       "image": "/static/images/BestMuseums2/muacc.jpg",
       "accentColor": "#F2A03D",
       "relations": {

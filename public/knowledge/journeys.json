@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:02:15.196Z",
+  "generatedAt": "2026-12-01T19:40:43.887Z",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:02:15.196Z"
+    "generatedAt": "2026-12-01T19:40:43.887Z"
   },
   "entity": "journeys",
   "total": 7,
@@ -30,6 +30,9 @@
       },
       "priceMXN": 999,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -47,7 +50,8 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": []
+        "neighborhoods": ["doctores"],
+        "guides": []
       }
     },
     {
@@ -69,6 +73,9 @@
       },
       "priceMXN": 849,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": 160,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -86,7 +93,8 @@
       ],
       "verifiedAt": null,
       "relations": {
-        "neighborhoods": ["chapultepec"]
+        "neighborhoods": ["chapultepec"],
+        "guides": ["chapultepec-agua"]
       }
     },
     {
@@ -108,6 +116,9 @@
       },
       "priceMXN": 649,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -124,7 +135,8 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": []
+        "neighborhoods": ["jamaica"],
+        "guides": []
       }
     },
     {
@@ -146,6 +158,9 @@
       },
       "priceMXN": 699,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": 190,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -163,7 +178,8 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["centro-historico"]
+        "neighborhoods": ["centro-historico"],
+        "guides": ["centro-palacios"]
       }
     },
     {
@@ -185,6 +201,9 @@
       },
       "priceMXN": 649,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": 175,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -201,7 +220,8 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": ["condesa", "roma"]
+        "neighborhoods": ["condesa", "roma"],
+        "guides": ["condesa-a-pie"]
       }
     },
     {
@@ -223,6 +243,9 @@
       },
       "priceMXN": 849,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": 150,
       "onRequestOnly": true,
       "rating": null,
       "reviewCount": 0,
@@ -244,7 +267,8 @@
       ],
       "verifiedAt": "2026-10-21",
       "relations": {
-        "neighborhoods": []
+        "neighborhoods": ["chapultepec"],
+        "guides": ["chapultepec-agua"]
       }
     },
     {
@@ -266,6 +290,9 @@
       },
       "priceMXN": 849,
       "priceCurrency": "MXN",
+      "isFree": false,
+      "isBookable": true,
+      "durationMinutes": null,
       "onRequestOnly": false,
       "rating": null,
       "reviewCount": 0,
@@ -282,7 +309,8 @@
       ],
       "verifiedAt": null,
       "relations": {
-        "neighborhoods": ["coyoacan"]
+        "neighborhoods": ["coyoacan"],
+        "guides": ["chimalistac-puentes"]
       }
     }
   ]

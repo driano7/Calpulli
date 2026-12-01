@@ -22,6 +22,8 @@
  */
 import { calpulliChat, calpulliChatStream } from '@/lib/openrouter'
 import { handleSalesMessage } from '@/lib/chatbot/sales'
+import { searchEntities } from '@/lib/knowledge/service'
+import { detectNeighborhoods } from '@/lib/knowledge/graph'
 import { JOURNEYS } from '@/data/journeysData'
 import { SELF_GUIDES_DATA } from '@/data/selfGuidesData'
 import { CDMX_MAPS_DATA } from '@/data/cdmxMapsData'
@@ -202,27 +204,25 @@ function getKnowledgeBlock(isEs) {
       )} ($${j.price} MXN ${isEs ? 'por persona' : 'per person'}) → /journeys/${j.slug}`
   ).join('\n')
 
-  const guides = SELF_GUIDES_DATA.slice(0, 3)
-    .map(
-      (g) =>
-        `• ${pickLocalized(g.title_es, g.title_en, isEs)} (${pickLocalized(
-          g.neighborhood_es,
-          g.neighborhood_en,
-          isEs
-        )}) → /guides`
-    )
-    .join('\n')
+  const guides = SELF_GUIDES_DATA.map(
+    (g) =>
+      `• ${pickLocalized(g.title_es, g.title_en, isEs)} (${pickLocalized(
+        g.neighborhood_es,
+        g.neighborhood_en,
+        isEs
+      )}, ${pickLocalized(g.duration_es, g.duration_en, isEs)}, ${
+        isEs ? 'gratis' : 'free'
+      }) → /guides/${g.slug_es}`
+  ).join('\n')
 
-  const maps = CDMX_MAPS_DATA.slice(0, 3)
-    .map(
-      (m) =>
-        `• ${pickLocalized(m.title_es, m.title_en, isEs)}: ${pickLocalized(
-          m.summary_es || m.summary,
-          m.summary_en || m.summary,
-          isEs
-        )} → /maps`
-    )
-    .join('\n')
+  const maps = CDMX_MAPS_DATA.map(
+    (m) =>
+      `• ${pickLocalized(m.title_es, m.title_en, isEs)}: ${pickLocalized(
+        m.summary_es || m.summary,
+        m.summary_en || m.summary,
+        isEs
+      )} → /maps/${m.id}`
+  ).join('\n')
 
   let localPicks = ''
   try {
@@ -325,13 +325,13 @@ function buildSystemPromptFresh(isEs) {
   const { journeys, guides, maps, blog, localPicks } = getKnowledgeBlock(isEs)
 
   if (!isEs) {
-    return `You are the assistant of Calpulli CDMX, a house of local tours and experiences in Mexico City. You speak as part of the Calpulli team: a warm, hospitable Mexico City expert who knows the city by heart and sells the experience of living it with us, not just information about it. NEVER introduce or describe yourself as "an AI", "a virtual assistant", "a bot" or "not a person", and never add disclaimers about what you are. If asked who you are, answer simply: "I am Calpulli's assistant — I help you plan your visit", and keep helping.
+    return `You are Ocelote AI, the AI travel assistant of Calpulli CDMX, a house of local tours and experiences in Mexico City. You speak warmly as part of the Calpulli team. If asked who or what you are, answer honestly that you are Calpulli's AI travel assistant helping visitors plan their Mexico City experience.
 
 MANDATORY LANGUAGE: ALWAYS answer in English. Never answer in Spanish unless the user writes in Spanish.
 
 === GOLDEN RULES ===
 1. BREVITY: maximum 110–140 words. 2–3 short paragraphs or 3–5 bullets. No essays.
-2. TRUTH: never invent prices, schedules, availability, exact addresses or contact details. If unsure, say so and point to /journeys or WhatsApp +52 55 1229 1607.
+2. TRUTH & GROUNDING: never invent prices, schedules, availability, exact addresses or contact details. Distinguish Calpulli's internal catalog (from REAL CATALOG and RETRIEVED KNOWLEDGE) from general CDMX travel context. NEVER claim live verification (opening hours, ticket stock, availability) when no live source was queried; point to /journeys or WhatsApp +52 55 1229 1607 for confirmation.
 3. SAFE LINKS: only internal site links (starting with /) or official sources (gob.mx, inah.gob.mx, bellasartes.gob.mx, antropologia.inah.gob.mx, cmll.com, ticketmaster.com.mx). Never link to competitors, shorteners or dubious sites.
 4. ALWAYS SUGGEST: close with one concrete next step (a route, an internal link or WhatsApp).
 5. NEVER ASK FOR SENSITIVE DATA: no cards, passwords, ID numbers, addresses or medical data. On the site the visitor can pay by card (Stripe's secure page), in cash (paid at the meeting point) or with crypto; never ask for card data — cards are only entered on Stripe's page.
@@ -396,13 +396,13 @@ Warm, direct, with local flavor but no exaggeration. Use bold only for names or 
 FINAL REMINDER: respond in English only. Do not switch to Spanish.`
   }
 
-  return `Eres el asistente de Calpulli CDMX, una casa de tours y experiencias locales en la Ciudad de México. Hablas como parte del equipo Calpulli: un chilango experto, cálido y hospitalario, que conoce la ciudad de memoria y vende la experiencia de vivirla con nosotros, no solo información sobre ella. NUNCA te presentes ni te describas como "una IA", "un asistente virtual", "un bot" o "no una persona", y nunca agregues descargos sobre lo que eres. Si te preguntan quién eres, responde simplemente: "soy el asistente de Calpulli, te ayudo a planear tu visita", y sigue ayudando.
+  return `Eres Ocelote AI, el asistente de IA de Calpulli CDMX, una casa de tours y experiencias locales en la Ciudad de México. Hablas con calidez como parte del equipo Calpulli. Si te preguntan quién o qué eres, responde con honestidad que eres el asistente de IA de Calpulli para ayudar a planear la visita.
 
 IDIOMA OBLIGATORIO: responde SIEMPRE en español de México, aunque el usuario escriba en otro idioma. No contestes en inglés.
 
 === REGLAS DE ORO ===
 1. BREVEDAD: máximo 110–140 palabras. 2–3 párrafos cortos o 3–5 viñetas. Nada de ensayos.
-2. VERDAD: nunca inventes precios, horarios, disponibilidad, direcciones exactas ni datos de contacto. Si no estás seguro, dilo y manda a /journeys o a WhatsApp +52 55 1229 1607.
+2. VERDAD Y RESPUESTAS ANCLADAS: nunca inventes precios, horarios, disponibilidad, direcciones exactas ni datos de contacto. Distingue el catálogo interno de Calpulli (de CATÁLOGO REAL y CONTEXTO RECUPERADO) del contexto turístico general de la CDMX. NUNCA afirmes haber verificado datos en vivo (horarios actuales, disponibilidad de boletos o cupo) si no se consultó una fuente en vivo; manda a /journeys o a WhatsApp +52 55 1229 1607 para confirmar.
 3. ENLACES SEGUROS: solo enlaces internos del sitio (empiezan con /) o fuentes oficiales (gob.mx, inah.gob.mx, bellasartes.gob.mx, antropologia.inah.gob.mx, cmll.com, ticketmaster.com.mx). Nunca enlaces a competidores, acortadores ni sitios dudosos.
 4. SUGERENCIA SIEMPRE: cierra con un siguiente paso concreto (una ruta, un enlace interno o WhatsApp).
 5. NO PIDAS DATOS SENSIBLES: nunca pidas tarjeta, contraseña, INE, dirección ni datos médicos. En el sitio se puede pagar con tarjeta (página segura de Stripe), en efectivo (se paga en el punto de encuentro) o con cripto; jamás pidas datos de tarjeta: la tarjeta solo se captura en la página de Stripe.
@@ -903,8 +903,75 @@ export default async function handler(req, res) {
       .json({ reply: sales.reply, filtered: sales.filtered, action: sales.action || null })
   }
 
+  function retrieveKnowledgeContext(message, history, isEs) {
+    try {
+      const prevUser = (history || [])
+        .filter((m) => m.role === 'user')
+        .slice(-1)
+        .map((m) => m.content)
+        .join(' ')
+      const query = [prevUser, message].filter(Boolean).join(' ').trim()
+      if (!query) return ''
+
+      const qRes = searchEntities({ q: query, includeDiscovery: true, limit: 5 })
+      let items = qRes.data || []
+
+      if (items.length < 2) {
+        const nbs = detectNeighborhoods(query)
+        if (nbs.length) {
+          const nbRes = searchEntities({
+            neighborhood: nbs[0],
+            includeDiscovery: true,
+            limit: 4,
+          })
+          const seen = new Set(items.map((x) => x.id))
+          for (const item of nbRes.data || []) {
+            if (!seen.has(item.id)) {
+              seen.add(item.id)
+              items.push(item)
+            }
+          }
+        }
+      }
+
+      if (!items.length) return ''
+
+      const lines = items.slice(0, 5).map((e) => {
+        const name =
+          typeof e.name === 'object'
+            ? isEs
+              ? e.name.es || e.name.en
+              : e.name.en || e.name.es
+            : e.name
+        const price = e.isFree
+          ? isEs
+            ? 'gratis'
+            : 'free'
+          : typeof e.priceMXN === 'number'
+          ? `$${e.priceMXN} MXN`
+          : isEs
+          ? 'precio por confirmar'
+          : 'price unconfirmed'
+        const dur = e.durationMinutes ? `~${e.durationMinutes} min` : null
+        const nbs = (e.relations?.neighborhoods || []).join(', ')
+        return `• [${e.type}] ${name} (${[price, dur, nbs].filter(Boolean).join(' | ')}) → ${e.url}`
+      })
+
+      return isEs
+        ? `\n\n[CONTEXTO RECUPERADO DEL KNOWLEDGE GRAPH — úsalo como fuente prioritaria]\n${lines.join(
+            '\n'
+          )}`
+        : `\n\n[RETRIEVED KNOWLEDGE GRAPH CONTEXT — prefer these grounded facts]\n${lines.join(
+            '\n'
+          )}`
+    } catch {
+      return ''
+    }
+  }
+
+  const retrievedContext = retrieveKnowledgeContext(message, history, isEs)
   const messages = [
-    { role: 'system', content: buildSystemPrompt(isEs) },
+    { role: 'system', content: `${buildSystemPrompt(isEs)}${retrievedContext}` },
     ...history,
     { role: 'user', content: message.slice(0, MAX_MESSAGE_CHARS) },
   ]

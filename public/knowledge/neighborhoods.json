@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:02:15.196Z",
+  "generatedAt": "2026-12-01T19:40:43.887Z",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:02:15.196Z"
+    "generatedAt": "2026-12-01T19:40:43.887Z"
   },
   "entity": "neighborhoods",
-  "total": 11,
-  "count": 11,
+  "total": 13,
+  "count": 13,
   "data": [
     {
       "id": "neighborhood:condesa",
@@ -47,7 +47,7 @@
         "tours": [],
         "guides": ["centro-palacios"],
         "journeys": ["centro"],
-        "maps": ["comida-tradicional", "vida-nocturna"],
+        "maps": ["vida-nocturna"],
         "localPicks": ["2026-11-07", "2026-11-02", "fiesta-dia-muertos", "fiesta-independencia"]
       }
     },
@@ -88,7 +88,7 @@
         "guides": [],
         "journeys": ["roma"],
         "maps": [],
-        "localPicks": ["2026-11-06", "2026-10-01"]
+        "localPicks": ["2026-11-08", "2026-11-06", "2026-10-01"]
       }
     },
     {
@@ -106,7 +106,7 @@
       "relations": {
         "tours": [],
         "guides": ["chapultepec-agua"],
-        "journeys": ["chapultepec"],
+        "journeys": ["chapultepec", "antropologia"],
         "maps": ["top-atracciones"],
         "localPicks": []
       }
@@ -189,6 +189,46 @@
         "journeys": [],
         "maps": ["vida-nocturna"],
         "localPicks": ["2026-11-03", "2026-10-03"]
+      }
+    },
+    {
+      "id": "neighborhood:doctores",
+      "type": "Neighborhood",
+      "url": "/guides",
+      "name": {
+        "es": "Doctores",
+        "en": "Doctores"
+      },
+      "description": {
+        "es": "Dos arenas, un mismo oficio",
+        "en": "Two arenas, one same trade"
+      },
+      "relations": {
+        "tours": [],
+        "guides": [],
+        "journeys": ["luchas"],
+        "maps": ["zonas-precaucion"],
+        "localPicks": []
+      }
+    },
+    {
+      "id": "neighborhood:jamaica",
+      "type": "Neighborhood",
+      "url": "/guides",
+      "name": {
+        "es": "Jamaica",
+        "en": "Jamaica"
+      },
+      "description": {
+        "es": "Mirar más allá de las flores",
+        "en": "Looking beyond the flowers"
+      },
+      "relations": {
+        "tours": [],
+        "guides": [],
+        "journeys": ["jamaica"],
+        "maps": [],
+        "localPicks": []
       }
     },
     {

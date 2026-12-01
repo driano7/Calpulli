@@ -24,6 +24,25 @@ Plataforma de turismo local para descubrir la CDMX como un chilango: tours gastr
 4. Paga con tarjeta (Stripe), efectivo (se paga en el punto de encuentro) o cripto.
 5. Descarga tu ticket con QR desde el checkout o desde tu perfil.
 
+## Knowledge Infrastructure & AI Readiness
+
+Calpulli is built to make Mexico City easier to discover, understand, and explore.
+
+Behind its editorial guides, journeys, maps, and local recommendations is a structured knowledge layer that connects places, neighborhoods, cultural context, itineraries, and visitor interests.
+
+This architecture helps both travelers and AI-powered tools retrieve relevant information, understand relationships across the city, and surface more useful recommendations.
+
+### Core principles
+
+- **Traveler-first:** Technology exists to simplify exploration and reduce planning friction.
+- **Context over listings:** We connect places with neighborhoods, history, culture, and practical context.
+- **Structured knowledge:** Content is organized into entities and relationships to improve discovery and retrieval.
+- **Grounded information:** We distinguish editorial content, derived relationships, and verified information.
+- **Accessible discovery:** Knowledge is available through the website and structured interfaces designed for search engines, AI systems, and agents.
+- **Human editorial judgment:** The system supports discovery but does not replace local knowledge or editorial responsibility.
+
+Our goal isn't to make Calpulli the only source of information about Mexico City. It's to make Calpulli a useful, reliable, and discoverable source when people are deciding how to experience it.
+
 ## Para desarrolladores
 
 El sitio usa Next.js 12, React 17, Tailwind CSS y Framer Motion. Los datos de tours y journeys viven en `data/`. Las reservas se guardan en Turso. Las noticias y local picks (8 actividades/mes) se generan el día 1 de cada mes con OpenRouter. Los reportes de socios (diarios/semanales/mensuales) se envían mediante cron diario con Brevo y su lista de distribución se gestiona desde `/profile` (solo admin).
