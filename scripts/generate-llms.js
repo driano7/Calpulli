@@ -91,8 +91,6 @@ function main() {
   const journeyShortLines = journeys.map((j) => {
     const name = j.name?.en || j.name?.es
     const tag = j.tagline?.en || j.tagline?.es
-    const price = j.priceMXN ? `$${j.priceMXN} MXN` : 'price on request'
-    const req = j.onRequestOnly ? ', on request only — ask on WhatsApp' : ''
     return `- ${name}: ${tag} ${SITE}${j.url}`
   })
 
@@ -141,8 +139,6 @@ function main() {
   const journeyFullBlocks = journeys.map((j) => {
     const name = j.name?.en || j.name?.es
     const desc = j.description?.en || j.description?.es
-    const price = j.priceMXN ? `$${j.priceMXN} MXN` : 'Price on request'
-    const req = j.onRequestOnly ? ' (on request only — ask on WhatsApp)' : ''
     const moments =
       Array.isArray(j.momentTitles) && j.momentTitles.length
         ? `Moments (${j.momentCount}): ${j.momentTitles.join(' · ')}`
