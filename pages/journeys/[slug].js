@@ -63,7 +63,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <PartnerHeader />
         <JamaicaJourney />
       </>
     )
@@ -73,7 +72,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <PartnerHeader />
         <RomaJourney />
       </>
     )
@@ -83,7 +81,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <PartnerHeader />
         <LuchasJourney />
       </>
     )
@@ -93,7 +90,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <PartnerHeader />
         <CentroJourney />
       </>
     )
@@ -103,7 +99,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <PartnerHeader />
         <ChapultepecJourney />
       </>
     )
