@@ -1,28 +1,27 @@
-# Calpulli CDMX — Tours y experiencias por la Ciudad de México
+# Calpulli CDMX — Rutas editoriales y descubrimiento local en Ciudad de México
 
-Plataforma de turismo local para descubrir la CDMX como un chilango: tours gastronómicos, jornadas culturales, guías de barrio, mapas interactivos y reservas con ticket QR. Todo en español e inglés.
+Proyecto de descubrimiento local para explorar la Ciudad de México: recorridos editoriales, guías de barrio, mapas interactivos y recomendaciones. Disponible en español e inglés.
 
 ## Qué puedes hacer en el sitio
 
 | Función                | Qué ofrece                                                                                                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tours**              | Recorridos guiados por la ciudad (comida callejera, museos, barrios) con precios, disponibilidad y reserva online.                                                                                |
-| **Journeys**           | Caminatas editoriales culturales (Lucha Libre, Centro Histórico, Chapultepec, Roma-Condesa, Jamaica, Antropología) para leer y recorrer a tu ritmo. No se reservan: son contenido para disfrutar. |
+| **Tours**              | El catálogo comercial no está expuesto actualmente: `/tours` redirige a `/journeys`. No anunciar tours estándar reservables hasta reactivar y verificar el catálogo. |
+| **Journeys**           | Rutas editoriales culturales (Lucha Libre, Centro Histórico, Chapultepec, Roma-Condesa, Jamaica, Antropología y Coyoacán) para leer y explorar por tu cuenta. No son reservables. |
 | **Guías interactivas** | Recorridos autoguiados con mapa y audio: Condesa, Centro, Chapultepec, Chimalistac, UNAM.                                                                                                         |
 | **Mapas de la ciudad** | 5 mapas curados: comida tradicional, zonas con precaución, vida nocturna, joyas escondidas y top atracciones.                                                                                     |
 | **Local Picks**        | Guía mensual curada por chilangos con 3 festividades fijadas todo el año (Año Nuevo, 16 de Septiembre, Día de Muertos) y 8 recomendaciones que rotan cada mes (generadas el día 1 de cada mes).   |
 | **Blog de emergencia** | Teléfonos de emergencia (911, Policía Turística +52 55 4891 1116, Protección Civil), qué hacer en caso de sismo, zonas con precaución y dónde encontrar a la Policía Turística.                   |
-| **Reservas**           | Reserva tours y experiencias con tarjeta (Stripe), efectivo o cripto. Recibe tu ticket con QR por email o descárgalo. Puedes pagar como invitado sin crear cuenta.                                |
+| **Reservas / checkout** | Infraestructura heredada de checkout, pagos y tickets; no debe describirse como oferta activa mientras el catálogo público de tours está retirado. `/tours` y `/experiences` redirigen a `/journeys`. |
 | **Mi perfil**          | Ve tus reservas, descarga tickets con QR, edita tu perfil y gestiona tu seguridad y datos (GDPR).                                                                                                 |
 | **Pagos cripto**       | Ethereum, Base y Lightning Network con verificación on-chain.                                                                                                                                     |
 
-## Cómo reservar
+## Experiencias a la medida
 
-1. Elige un tour o experiencia en `/tours`.
-2. Selecciona fecha, hora y número de personas.
-3. Agrega al carrito y pasa a `/checkout`.
-4. Paga con tarjeta (Stripe), efectivo (se paga en el punto de encuentro) o cripto.
-5. Descarga tu ticket con QR desde el checkout o desde tu perfil.
+Actualmente los Journeys, guías y mapas son contenido editorial gratuito y no se reservan. Para consultar una experiencia privada o personalizada, contacta por WhatsApp; itinerario, disponibilidad y precio se confirman directamente.
+
+
+
 
 ## Knowledge Infrastructure & AI Readiness
 
@@ -45,7 +44,7 @@ Our goal isn't to make Calpulli the only source of information about Mexico City
 
 ## Para desarrolladores
 
-El sitio usa Next.js 12, React 17, Tailwind CSS y Framer Motion. Los datos de tours y journeys viven en `data/`. Las reservas se guardan en Turso. Las noticias y local picks (8 actividades/mes) se generan el día 1 de cada mes con OpenRouter. Los reportes de socios (diarios/semanales/mensuales) se envían mediante cron diario con Brevo y su lista de distribución se gestiona desde `/profile` (solo admin).
+El sitio usa Next.js 12, React 17, Tailwind CSS y Framer Motion. Los datos de tours y journeys viven en `data/`. Las reservas se guardan en Turso. Las noticias y Local Picks usan generadores automatizados; verifica la configuración y las fuentes antes de asumir una frecuencia fija o publicar eventos como confirmados. Los reportes de socios (diarios/semanales/mensuales) se envían mediante cron diario con Brevo y su lista de distribución se gestiona desde `/profile` (solo admin).
 
 ```bash
 npm run dev      # servidor de desarrollo
