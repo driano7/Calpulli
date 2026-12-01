@@ -5,7 +5,7 @@ const siteMetadata = {
   author: 'Donovan Riaño',
   headerTitle: 'Calpulli CDMX',
   description:
-    'Calpulli CDMX — tours y experiencias premium en la Ciudad de México. Rutas gastronómicas, historia, barrios y museos con guías locales, en inglés y español.',
+    'Calpulli CDMX — rutas editoriales, guías de barrio, mapas interactivos y recomendaciones locales para explorar la Ciudad de México, en español e inglés.',
   language: 'es-419',
   theme: 'system', // system, dark or light
   siteUrl,
