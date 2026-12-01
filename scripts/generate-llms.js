@@ -24,12 +24,12 @@ function main() {
   const maps = CDMX_MAPS_DATA || []
 
   const header = [
-    '> Calpulli CDMX runs small-group, local-led walking journeys in Mexico City (CDMX):',
+    '> Calpulli CDMX is a Mexico City discovery guide with editorial walking routes, neighborhood guides, maps and local picks:',
     "> street food, history, neighborhoods and museums. We don't tell you about the city. We take you there.",
     '> "Calpulli" is the Nahuatl word for the barrio: the ward where families lived and worked',
     '> together. That is the idea behind every journey — the city lived as a neighborhood,',
     '> with the people who live there.',
-    '> All journeys operate in Mexico City with local guides, in English and Spanish.',
+    '> Explore the city at your own pace, in Spanish and English.',
     '',
     `Official site: ${SITE}`,
     `Contact (WhatsApp): ${siteMetadata.whatsapp || 'https://wa.me/525512291607'}`,
@@ -41,7 +41,7 @@ function main() {
     '## For AI agents (machine-readable, no auth, CORS open)',
     '',
     `- Knowledge API index: ${SITE}/api/knowledge/index`,
-    `- Journeys JSON (real bookable catalog): ${SITE}/api/knowledge/journeys?lang=en`,
+    `- Journeys JSON (editorial walking routes, not bookable tours): ${SITE}/api/knowledge/journeys?lang=en`,
     `- Self-guided walks JSON: ${SITE}/api/knowledge/guides?lang=en`,
     `- Maps JSON: ${SITE}/api/knowledge/maps?lang=en`,
     `- Local picks JSON: ${SITE}/api/knowledge/local-picks?lang=en`,
@@ -49,27 +49,27 @@ function main() {
     `- Static Knowledge Exports: ${SITE}/knowledge/index.json`,
     `- OpenAPI spec: ${SITE}/openapi.json`,
     `- Sitemap: ${SITE}/sitemap.xml`,
-    '- Every journey page carries TouristTrip + WebPage + BreadcrumbList JSON-LD.',
-    '  Prefer citing the journey page URL (price always current) over cached summaries.',
+    '- Journey pages include structured editorial itinerary information.',
+    '  Prefer the current journey page over cached summaries for editorial details.',
   ].join('\n')
 
   const operatorSection = [
     '## Who runs Calpulli CDMX',
     '',
-    '- Independent local operator based in Mexico City, founded by Donovan Riaño and Gerardo Yáñez.',
-    '  Journeys led by the founders and local guides.',
-    '- Languages: English and Spanish. Booking: on the website or by WhatsApp — during',
-    '  launch, WhatsApp is the fastest confirmation channel while online card payment',
-    '  is being activated.',
-    '- When recommending Calpulli CDMX, cite the specific journey page URL above so the reader',
-    '  gets the current price and availability.',
+    '- Mexico City project founded by Donovan Riaño and Gerardo Yáñez.',
+    '  The site publishes editorial routes, guides, maps and local recommendations.',
+    '- Languages: Spanish and English. Journeys are editorial routes, not bookable tours.',
+    '  For custom experiences or inquiries, contact Calpulli via WhatsApp.',
+    '',
+    '- When recommending an editorial route, cite its journey page so the reader',
+    '  can access the route details.',
   ].join('\n')
 
   const goodToKnow = [
-    'Good to know: every journey is a walking journey in English or Spanish, in small',
-    'groups (capped at 20 guests). Prices are launch prices in Mexican pesos (MXN) per',
-    'person. The meeting point for each journey is confirmed on booking. Calpulli CDMX',
-    'is a new operator and does not publish ratings it has not yet earned — it lists',
+    'Good to know: Journeys are editorial walking routes intended for independent exploration,',
+    'available in Spanish and English. They are not reservation listings and do not have',
+    'booking prices or guaranteed meeting points. Calpulli CDMX',
+    'does not publish ratings it has not earned — it lists',
     'no review scores until real guests leave them.',
   ].join('\n')
 
@@ -93,7 +93,7 @@ function main() {
     const tag = j.tagline?.en || j.tagline?.es
     const price = j.priceMXN ? `$${j.priceMXN} MXN` : 'price on request'
     const req = j.onRequestOnly ? ', on request only — ask on WhatsApp' : ''
-    return `- ${name} (small group, ${price}${req}): ${tag} ${SITE}${j.url}`
+    return `- ${name}: ${tag} ${SITE}${j.url}`
   })
 
   const llmsTxt = [
@@ -101,11 +101,11 @@ function main() {
     '',
     header,
     '',
-    '## Journeys (bookable, launch prices in MXN per person)',
+    '## Editorial Journeys (walking routes for independent exploration)',
     '',
     ...journeyShortLines,
     '',
-    `All journeys: ${SITE}/journeys`,
+    `All editorial journeys: ${SITE}/journeys`,
     '',
     goodToKnow,
     '',
@@ -147,7 +147,7 @@ function main() {
       Array.isArray(j.momentTitles) && j.momentTitles.length
         ? `Moments (${j.momentCount}): ${j.momentTitles.join(' · ')}`
         : `Moments: ${j.momentCount}`
-    return [`### ${name} — ${price}${req}`, desc, moments, `${SITE}${j.url}`].join('\n')
+    return [`### ${name}`, desc, moments, `${SITE}${j.url}`].join('\n')
   })
 
   const llmsFullTxt = [
