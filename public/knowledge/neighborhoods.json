@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-21T19:00:31.105Z",
+  "generatedAt": "2026-12-01T19:02:15.196Z",
   "meta": {
     "version": "1.0.0",
-    "source": "Calpulli CDMX/Calpulli CDMX data files (toursData, selfGuidesData, cdmxMapsData, journeysData, MDX)",
+    "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-10-21T19:00:31.098Z"
+    "generatedAt": "2026-12-01T19:02:15.196Z"
   },
   "entity": "neighborhoods",
-  "total": 9,
-  "count": 9,
+  "total": 11,
+  "count": 11,
   "data": [
     {
       "id": "neighborhood:condesa",
@@ -24,8 +24,11 @@
         "en": "The former racetrack layout, its 1930s architecture, and the jacaranda corridor of Amsterdam. Perfect at dusk, between cafés and parks."
       },
       "relations": {
-        "tours": ["8"],
-        "guides": ["condesa-a-pie"]
+        "tours": [],
+        "guides": ["condesa-a-pie"],
+        "journeys": ["roma"],
+        "maps": ["comida-tradicional", "vida-nocturna"],
+        "localPicks": ["2026-11-04"]
       }
     },
     {
@@ -41,8 +44,11 @@
         "en": "From Bellas Artes to Zócalo via Madero and Regina: viceregal palaces, pink quarry stone, and the clash of Mexica and neoclassical grids."
       },
       "relations": {
-        "tours": ["1", "3", "4", "5"],
-        "guides": ["centro-palacios"]
+        "tours": [],
+        "guides": ["centro-palacios"],
+        "journeys": ["centro"],
+        "maps": ["comida-tradicional", "vida-nocturna"],
+        "localPicks": ["2026-11-07", "2026-11-02", "fiesta-dia-muertos", "fiesta-independencia"]
       }
     },
     {
@@ -58,8 +64,11 @@
         "en": "A 17th-century village frozen in time: humpback bridges, Carmen chapel and water murmuring among ahuehuetes."
       },
       "relations": {
-        "tours": ["2", "7", "12"],
-        "guides": ["chimalistac-puentes"]
+        "tours": [],
+        "guides": ["chimalistac-puentes"],
+        "journeys": ["coyoacan"],
+        "maps": [],
+        "localPicks": ["2026-11-01", "2026-10-02"]
       }
     },
     {
@@ -71,12 +80,15 @@
         "en": "Roma"
       },
       "description": {
-        "es": null,
-        "en": null
+        "es": "La ciudad que se puso de moda",
+        "en": "The city that became fashionable"
       },
       "relations": {
-        "tours": ["8"],
-        "guides": []
+        "tours": [],
+        "guides": [],
+        "journeys": ["roma"],
+        "maps": [],
+        "localPicks": ["2026-11-06", "2026-10-01"]
       }
     },
     {
@@ -92,25 +104,31 @@
         "en": "The forest’s quiet side: waterworks, underwater murals and the Tláloc fountain. Shade and silence for an unhurried walk."
       },
       "relations": {
-        "tours": ["6", "10", "11"],
-        "guides": ["chapultepec-agua"]
+        "tours": [],
+        "guides": ["chapultepec-agua"],
+        "journeys": ["chapultepec"],
+        "maps": ["top-atracciones"],
+        "localPicks": []
       }
     },
     {
-      "id": "neighborhood:xochimilco",
+      "id": "neighborhood:polanco",
       "type": "Neighborhood",
       "url": "/guides",
       "name": {
-        "es": "Xochimilco",
-        "en": "Xochimilco"
+        "es": "Polanco",
+        "en": "Polanco"
       },
       "description": {
         "es": null,
         "en": null
       },
       "relations": {
-        "tours": ["9"],
-        "guides": []
+        "tours": [],
+        "guides": [],
+        "journeys": [],
+        "maps": [],
+        "localPicks": ["2026-11-05"]
       }
     },
     {
@@ -126,8 +144,11 @@
         "en": "UNESCO World Heritage: O’Gorman’s Central Library (natural-stone mosaics) and Siqueiros at the Rectory. Architecture + volcanic rock."
       },
       "relations": {
-        "tours": ["12"],
-        "guides": ["unam-murales"]
+        "tours": [],
+        "guides": ["unam-murales"],
+        "journeys": [],
+        "maps": [],
+        "localPicks": []
       }
     },
     {
@@ -144,7 +165,10 @@
       },
       "relations": {
         "tours": [],
-        "guides": ["chimalistac-puentes"]
+        "guides": ["chimalistac-puentes"],
+        "journeys": [],
+        "maps": [],
+        "localPicks": []
       }
     },
     {
@@ -160,8 +184,51 @@
         "en": null
       },
       "relations": {
-        "tours": ["5"],
-        "guides": []
+        "tours": [],
+        "guides": [],
+        "journeys": [],
+        "maps": ["vida-nocturna"],
+        "localPicks": ["2026-11-03", "2026-10-03"]
+      }
+    },
+    {
+      "id": "neighborhood:tacubaya",
+      "type": "Neighborhood",
+      "url": "/guides",
+      "name": {
+        "es": "Tacubaya",
+        "en": "Tacubaya"
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "relations": {
+        "tours": [],
+        "guides": [],
+        "journeys": [],
+        "maps": ["comida-tradicional"],
+        "localPicks": []
+      }
+    },
+    {
+      "id": "neighborhood:narvarte",
+      "type": "Neighborhood",
+      "url": "/guides",
+      "name": {
+        "es": "Narvarte",
+        "en": "Narvarte"
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "relations": {
+        "tours": [],
+        "guides": [],
+        "journeys": [],
+        "maps": ["comida-tradicional"],
+        "localPicks": []
       }
     }
   ]

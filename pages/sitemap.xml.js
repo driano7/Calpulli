@@ -67,10 +67,7 @@ export async function getServerSideProps({ res }) {
   // La seccion /tours se retiro: sus URLs redirigen a /journeys.
 
   // Journeys (detalle /journeys/<slug> desde el registro de journeysData).
-  // Coyoacán queda fuera a propósito: es un borrador sin decidir y no se
-  // promueve en el sitemap mientras no sea un producto confirmado.
   for (const slug of JOURNEY_SLUGS) {
-    if (slug === 'coyoacan') continue
     urls.push({ loc: `${SITE}/journeys/${slug}`, lastmod: today })
   }
 

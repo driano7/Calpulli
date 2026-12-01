@@ -141,6 +141,11 @@ module.exports = withBundleAnalyzer({
         source: '/.well-known/oauth-protected-resource/:path*',
         destination: '/api/mcp/.well-known/oauth-protected-resource',
       },
+      // OpenAPI spec alias: /api/openapi.json -> /openapi.json
+      {
+        source: '/api/openapi.json',
+        destination: '/openapi.json',
+      },
     ]
   },
   async headers() {

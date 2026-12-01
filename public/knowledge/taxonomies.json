@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-21T19:00:31.105Z",
+  "generatedAt": "2026-12-01T19:02:15.196Z",
   "meta": {
     "version": "1.0.0",
-    "source": "Calpulli CDMX/Calpulli CDMX data files (toursData, selfGuidesData, cdmxMapsData, journeysData, MDX)",
+    "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-10-21T19:00:31.098Z"
+    "generatedAt": "2026-12-01T19:02:15.196Z"
   },
   "entity": "taxonomies",
   "data": {

@@ -1,5 +1,6 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
-// Audita JSON-LD generado: IDs estables, URLs canónicas, relaciones, consistencia.
+// Audita JSON-LD generado sobre las fuentes autoritativas reales (journeysData):
+// IDs estables, URLs canónicas, relaciones, moneda MXN, sin AggregateRating ficticio.
 // Uso: npm run validate:jsonld
 // Exit 1 si encuentra errores.
 const fs = require('fs')
@@ -7,12 +8,29 @@ const path = require('path')
 
 const root = path.join(__dirname, '..')
 
-function loadLib() {
+function loadBundle() {
   const esbuild = require(path.join(root, 'node_modules', 'esbuild'))
+  const atAlias = {
+    name: 'at-alias',
+    setup(build) {
+      build.onResolve({ filter: /^@\// }, (args) => {
+        const base = path.join(root, args.path.slice(2))
+        for (const cand of [base, `${base}.js`, `${base}.ts`, path.join(base, 'index.js')]) {
+          try {
+            if (fs.statSync(cand).isFile()) return { path: cand }
+          } catch {
+            /* probar siguiente */
+          }
+        }
+        return { path: base, external: false }
+      })
+    },
+  }
   const entry = `
-export { buildTourEntity, buildItemListEntity, buildFAQPageEntity, buildBreadcrumbList, buildOrganizationEntity, buildWebSiteEntity, getSiteUrl } from ${JSON.stringify(
+export { buildJourneyEntity, buildCollectionPageEntity, buildBreadcrumbList, buildOrganizationEntity, buildWebSiteEntity, getSiteUrl } from ${JSON.stringify(
     path.join(root, 'lib/seo.js')
   )};
+export { JOURNEYS } from ${JSON.stringify(path.join(root, 'data/journeysData.js'))};
 `
   const tmp = path.join(root, `.jsonld-entry-${Date.now()}.mjs`)
   fs.writeFileSync(tmp, entry)
@@ -24,6 +42,7 @@ export { buildTourEntity, buildItemListEntity, buildFAQPageEntity, buildBreadcru
       format: 'esm',
       target: 'node18',
       write: false,
+      plugins: [atAlias],
     })
     .then((r) => {
       const tmpBundle = path.join(root, `.jsonld-bundle-${Date.now()}.mjs`)
@@ -42,95 +61,118 @@ export { buildTourEntity, buildItemListEntity, buildFAQPageEntity, buildBreadcru
     })
 }
 
-function auditTours(lib) {
-  const { tours } = require(path.join(root, 'data/toursData.js'))
+function auditJourneys(lib) {
+  const { JOURNEYS } = lib
   const errors = []
   const warnings = []
   const seenIds = new Set()
 
-  for (const tour of tours) {
-    const entity = lib.buildTourEntity(tour, 'en')
+  for (const journey of JOURNEYS) {
+    const entity = lib.buildJourneyEntity(journey, 'es')
 
     if (entity['@context'] !== 'https://schema.org') {
-      errors.push(`tour ${tour.id}: @context no es https://schema.org`)
+      errors.push(`journey ${journey.slug}: @context no es https://schema.org`)
     }
-    if (!entity.name) errors.push(`tour ${tour.id}: name vacío`)
-    if (!entity.description) errors.push(`tour ${tour.id}: description vacía`)
-    if (!entity.url) errors.push(`tour ${tour.id}: url vacía`)
-    if (entity.image === undefined) warnings.push(`tour ${tour.id}: sin image`)
-    if (!entity.offers && tour.price) errors.push(`tour ${tour.id}: price existe pero offers no`)
-    if (entity.offers && !entity.offers.price) errors.push(`tour ${tour.id}: offers sin price`)
-
-    const canonicalPath = `/tours/${tour.id}`
-    if (entity.url && !entity.url.endsWith(canonicalPath)) {
-      errors.push(`tour ${tour.id}: url no termina en ${canonicalPath}`)
+    if (entity['@type'] !== 'TouristTrip') {
+      errors.push(`journey ${journey.slug}: @type no es TouristTrip`)
     }
+    if (!entity.name) errors.push(`journey ${journey.slug}: name vacío`)
+    if (!entity.description) errors.push(`journey ${journey.slug}: description vacía`)
+    if (!entity.url) errors.push(`journey ${journey.slug}: url vacía`)
+    if (entity.image === undefined) warnings.push(`journey ${journey.slug}: sin image`)
 
-    const key = `${entity['@type']}:${entity.url}`
-    if (seenIds.has(key)) errors.push(`tour ${tour.id}: ID duplicado ${key}`)
-    else seenIds.add(key)
-
-    if (!entity.provider?.['@id']) {
-      errors.push(`tour ${tour.id}: provider sin @id`)
-    } else if (!entity.provider['@id'].endsWith('#organization')) {
-      errors.push(`tour ${tour.id}: provider @id no apunta a organization`)
+    if (entity.aggregateRating) {
+      errors.push(`journey ${journey.slug}: aggregateRating presente sin fuente verificada`)
     }
 
-    if (entity.duration && !/^PT\d+H/.test(entity.duration)) {
-      errors.push(`tour ${tour.id}: duration no es ISO 8601 (${entity.duration})`)
-    }
-
-    if (tour.faq?.length) {
-      const faq = lib.buildFAQPageEntity(tour.faq)
-      if (!faq.mainEntity?.length) errors.push(`tour ${tour.id}: faq existe pero FAQPage vacío`)
-      for (const q of faq.mainEntity) {
-        if (!q.name || !q.acceptedAnswer?.text) {
-          errors.push(`tour ${tour.id}: FAQ con pregunta o respuesta vacía`)
+    if (journey.price) {
+      if (!entity.offers) errors.push(`journey ${journey.slug}: price existe pero offers no`)
+      else {
+        if (!entity.offers.price) errors.push(`journey ${journey.slug}: offers sin price`)
+        if (entity.offers.priceCurrency !== 'MXN') {
+          errors.push(
+            `journey ${journey.slug}: priceCurrency debe ser MXN (${entity.offers.priceCurrency})`
+          )
+        }
+        if (
+          journey.slug === 'antropologia' &&
+          entity.offers.availability !== 'https://schema.org/PreOrder'
+        ) {
+          errors.push(`journey antropologia: availability debe ser PreOrder (bajo solicitud)`)
         }
       }
     }
 
+    const canonicalPath = `/journeys/${journey.slug}`
+    if (entity.url && !entity.url.endsWith(canonicalPath)) {
+      errors.push(`journey ${journey.slug}: url no termina en ${canonicalPath}`)
+    }
+
+    const key = `${entity['@type']}:${entity.url}`
+    if (seenIds.has(key)) errors.push(`journey ${journey.slug}: ID duplicado ${key}`)
+    else seenIds.add(key)
+
+    if (!entity.provider?.['@id']) {
+      errors.push(`journey ${journey.slug}: provider sin @id`)
+    } else if (!entity.provider['@id'].endsWith('#organization')) {
+      errors.push(`journey ${journey.slug}: provider @id no apunta a organization`)
+    }
+
     const bc = lib.buildBreadcrumbList([
-      { name: 'Home', path: '/' },
-      { name: 'Tours', path: '/tours' },
-      { name: tour.title, path: `/tours/${tour.id}` },
+      { name: 'Inicio', path: '/' },
+      { name: 'Journeys', path: '/journeys' },
+      { name: entity.name, path: canonicalPath },
     ])
-    if (bc.itemListElement.length !== 3)
-      errors.push(`tour ${tour.id}: breadcrumb con ${bc.itemListElement.length} items (esperado 3)`)
+    if (bc.itemListElement.length !== 3) {
+      errors.push(
+        `journey ${journey.slug}: breadcrumb con ${bc.itemListElement.length} items (esperado 3)`
+      )
+    }
     const lastItem = bc.itemListElement[2]
-    if (!lastItem.item?.endsWith(`/tours/${tour.id}`))
-      errors.push(`tour ${tour.id}: breadcrumb no apunta a la URL canónica`)
+    if (!lastItem.item?.endsWith(canonicalPath)) {
+      errors.push(`journey ${journey.slug}: breadcrumb no apunta a la URL canónica`)
+    }
   }
 
-  const listItems = tours.map((t) => ({ name: t.title, url: `/tours/${t.id}` }))
-  const itemList = lib.buildItemListEntity(listItems, 'Calpulli CDMX Tours')
-  if (itemList.itemListElement.length !== tours.length) {
-    errors.push(`ItemList tiene ${itemList.itemListElement.length} items, esperado ${tours.length}`)
+  const listItems = JOURNEYS.map((j) => ({
+    name: j.title_es || j.title_en,
+    url: `/journeys/${j.slug}`,
+  }))
+  const collection = lib.buildCollectionPageEntity({
+    title: 'Journeys guiados CDMX',
+    description: 'Siete journeys guiados en la Ciudad de México',
+    path: '/journeys',
+    items: listItems,
+  })
+  if (collection.mainEntity.itemListElement.length !== JOURNEYS.length) {
+    errors.push(
+      `CollectionPage ItemList tiene ${collection.mainEntity.itemListElement.length} items, esperado ${JOURNEYS.length}`
+    )
   }
-  const listUrls = new Set(itemList.itemListElement.map((i) => i.url))
-  if (listUrls.size !== itemList.itemListElement.length)
-    errors.push('ItemList tiene URLs duplicadas')
 
   const org = lib.buildOrganizationEntity()
   const site = lib.buildWebSiteEntity()
   if (!org['@id']) errors.push('Organization sin @id')
   if (!site['@id']) errors.push('WebSite sin @id')
-  if (!org['@id']?.endsWith('#organization'))
+  if (!org['@id']?.endsWith('#organization')) {
     errors.push('Organization @id no termina en #organization')
+  }
   if (!site['@id']?.endsWith('#website')) errors.push('WebSite @id no termina en #website')
 
   return {
     errors,
     warnings,
-    tourCount: tours.length,
-    itemListCount: itemList.itemListElement.length,
+    journeyCount: JOURNEYS.length,
+    itemListCount: collection.mainEntity.itemListElement.length,
   }
 }
 
 async function main() {
-  const lib = await loadLib()
-  const result = auditTours(lib)
-  console.log(`JSON-LD audit: ${result.tourCount} tours, ${result.itemListCount} items en ItemList`)
+  const lib = await loadBundle()
+  const result = auditJourneys(lib)
+  console.log(
+    `JSON-LD audit: ${result.journeyCount} journeys, ${result.itemListCount} items en CollectionPage`
+  )
   if (result.warnings.length) {
     console.log(`warnings (${result.warnings.length}):`)
     for (const w of result.warnings) console.log(`  - ${w}`)

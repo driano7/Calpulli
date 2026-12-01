@@ -1,261 +1,59 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-21T19:00:31.105Z",
+  "generatedAt": "2026-12-01T19:02:15.196Z",
   "meta": {
     "version": "1.0.0",
-    "source": "Calpulli CDMX/Calpulli CDMX data files (toursData, selfGuidesData, cdmxMapsData, journeysData, MDX)",
+    "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-10-21T19:00:31.098Z"
+    "generatedAt": "2026-12-01T19:02:15.196Z"
   },
   "entity": "index",
   "counts": {
-    "tours": 12,
+    "tours": 0,
+    "journeys": 7,
     "guides": 5,
     "maps": 5,
-    "localPicks": 7,
-    "neighborhoods": 9,
+    "localPicks": 16,
+    "neighborhoods": 11,
     "categories": 4,
-    "places": 17,
-    "relationships": 48
+    "places": 0,
+    "relationships": 31
   },
   "relationships": [
     {
-      "from": "tour:1",
-      "to": "category:gastronomy",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:1",
-      "to": "neighborhood:centro-historico",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:2",
-      "to": "category:gastronomy",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:2",
-      "to": "neighborhood:coyoacan",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:2",
-      "to": "guide:chimalistac-puentes",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
-    },
-    {
-      "from": "tour:3",
-      "to": "category:gastronomy",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:3",
-      "to": "neighborhood:centro-historico",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:4",
-      "to": "category:history",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:4",
-      "to": "neighborhood:centro-historico",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:5",
-      "to": "category:history",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:5",
-      "to": "neighborhood:centro-historico",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:5",
-      "to": "neighborhood:juarez",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:6",
-      "to": "category:history",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:6",
+      "from": "journey:chapultepec",
       "to": "neighborhood:chapultepec",
-      "relation": "tourLocatedInNeighborhood",
+      "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
+      "evidence": "title/subtitle match"
     },
     {
-      "from": "tour:6",
-      "to": "guide:chapultepec-agua",
-      "relation": "entityCanCombineWith",
+      "from": "journey:centro",
+      "to": "neighborhood:centro-historico",
+      "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "shared neighborhood"
+      "evidence": "title/subtitle match"
     },
     {
-      "from": "tour:7",
-      "to": "category:neighborhoods",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:7",
-      "to": "neighborhood:coyoacan",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:7",
-      "to": "guide:chimalistac-puentes",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
-    },
-    {
-      "from": "tour:8",
-      "to": "category:neighborhoods",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:8",
+      "from": "journey:roma",
       "to": "neighborhood:condesa",
-      "relation": "tourLocatedInNeighborhood",
+      "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
+      "evidence": "title/subtitle match"
     },
     {
-      "from": "tour:8",
+      "from": "journey:roma",
       "to": "neighborhood:roma",
-      "relation": "tourLocatedInNeighborhood",
+      "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
+      "evidence": "title/subtitle match"
     },
     {
-      "from": "tour:8",
-      "to": "guide:condesa-a-pie",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
-    },
-    {
-      "from": "tour:9",
-      "to": "category:neighborhoods",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:9",
-      "to": "neighborhood:xochimilco",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:10",
-      "to": "category:museums",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:10",
-      "to": "neighborhood:chapultepec",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:10",
-      "to": "guide:chapultepec-agua",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
-    },
-    {
-      "from": "tour:11",
-      "to": "category:museums",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:11",
-      "to": "neighborhood:chapultepec",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:11",
-      "to": "guide:chapultepec-agua",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
-    },
-    {
-      "from": "tour:12",
-      "to": "category:museums",
-      "relation": "tourInCategory",
-      "sourceType": "derived",
-      "evidence": "toursData.category"
-    },
-    {
-      "from": "tour:12",
+      "from": "journey:coyoacan",
       "to": "neighborhood:coyoacan",
-      "relation": "tourLocatedInNeighborhood",
+      "relation": "journeyLocatedInNeighborhood",
       "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:12",
-      "to": "neighborhood:cu-unam",
-      "relation": "tourLocatedInNeighborhood",
-      "sourceType": "derived",
-      "evidence": "location/meetingPoint match"
-    },
-    {
-      "from": "tour:12",
-      "to": "guide:chimalistac-puentes",
-      "relation": "entityCanCombineWith",
-      "sourceType": "derived",
-      "evidence": "shared neighborhood"
+      "evidence": "title/subtitle match"
     },
     {
       "from": "guide:condesa-a-pie",
@@ -354,6 +152,90 @@
       "relation": "mapCoversNeighborhood",
       "sourceType": "derived",
       "evidence": "title/highlights match"
+    },
+    {
+      "from": "localpick:2026-11-07",
+      "to": "neighborhood:centro-historico",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-06",
+      "to": "neighborhood:roma",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-05",
+      "to": "neighborhood:polanco",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-04",
+      "to": "neighborhood:condesa",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-03",
+      "to": "neighborhood:juarez",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-02",
+      "to": "neighborhood:centro-historico",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-11-01",
+      "to": "neighborhood:coyoacan",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:fiesta-dia-muertos",
+      "to": "neighborhood:centro-historico",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-10-03",
+      "to": "neighborhood:juarez",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-10-02",
+      "to": "neighborhood:coyoacan",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:2026-10-01",
+      "to": "neighborhood:roma",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
+    },
+    {
+      "from": "localpick:fiesta-independencia",
+      "to": "neighborhood:centro-historico",
+      "relation": "localPickInNeighborhood",
+      "sourceType": "derived",
+      "evidence": "localPicks.neighborhood"
     }
   ]
 }

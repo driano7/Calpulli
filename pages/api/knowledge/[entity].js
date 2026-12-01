@@ -49,7 +49,7 @@ export default function handler(req, res) {
     return res.status(200).json({
       entities: Object.keys(ENTITY_BUILDERS),
       usage: '/api/knowledge/{entity}?lang=es|en|all&category=&neighborhood=&q=&limit=&offset=',
-      openapi: '/api/openapi.json',
+      openapi: '/openapi.json',
       llms: '/llms.txt',
       meta: getGraphMeta(),
     })

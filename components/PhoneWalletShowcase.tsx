@@ -83,13 +83,13 @@ function PantallaMarco({
       className={clsx(
         'group relative rounded-[20px] shadow-[0_30px_80px_rgba(2,6,23,0.25)]',
         'transition-[background-color,color,border-color] duration-[160ms]',
-        'bg-white/85 border-black/10 text-slate-900',
-        'dark:bg-slate-950/55 dark:border-white/15 dark:text-white',
+        'border-black/10 bg-white/85 text-slate-900',
+        'dark:border-white/15 dark:bg-slate-950/55 dark:text-white',
         tone === 'accent' && 'ring-1'
       )}
       style={{ width: `${width}px` }}
     >
-      <div className="dark:bg-slate-950/55 relative overflow-hidden rounded-[22px] border border-black/10 bg-white/80 dark:border-white/10">
+      <div className="relative overflow-hidden rounded-[22px] border border-black/10 bg-white/80 dark:border-white/10 dark:bg-slate-950/55">
         <div className="flex items-center justify-between gap-2 px-3 pb-2 pt-3">
           <div className="flex items-center gap-2">
             <span
@@ -124,7 +124,7 @@ function PantallaMarco({
           {children({ setParallaxFromScrollTop, parallaxY })}
           {scrollable && (
             <div
-              className="dark:from-slate-950/80 pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white/80 to-transparent dark:from-slate-950/80"
               aria-hidden
             />
           )}
@@ -597,11 +597,11 @@ export function HeroPhoneWalletScroll({
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-4 pb-8 pt-6 md:pb-10 md:pt-7">
           <div className="space-y-6">
-            <div className="dark:border-white/15 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 transition-colors duration-[160ms] dark:bg-white/5 dark:text-white">
+            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 transition-colors duration-[160ms] dark:border-white/15 dark:bg-white/5 dark:text-white">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ac }} aria-hidden />
               Experiencias locales (demo)
             </div>
-            <h2 className="text-slate-950 text-3xl font-extrabold tracking-tight transition-colors duration-[160ms] dark:text-white md:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 transition-colors duration-[160ms] dark:text-white md:text-4xl">
               Gastronomía, Historia, Barrios y Museos — todo tu viaje en una sola vista.
             </h2>
             <p className="h-[34%] max-w-prose text-base leading-relaxed text-slate-600 transition-colors duration-[160ms] dark:text-white">
@@ -689,7 +689,7 @@ export function HeroPhoneWalletScroll({
                                               initial={{ opacity: 0 }}
                                               animate={{ opacity: 1 }}
                                               exit={{ opacity: 0 }}
-                                              className="dark:text-white/55 text-[11px] text-slate-500"
+                                              className="text-[11px] text-slate-500 dark:text-white/55"
                                             >
                                               (sin output)
                                             </motion.div>
@@ -729,8 +729,8 @@ export function HeroPhoneWalletScroll({
                         }
 
                         if (layout.id === 'top-right') {
-                          const rating = '4.9'
-                          const reviews = '1,248'
+                          const ratingLabel = 'En lanzamiento'
+                          const reviewsLabel = 'Sin reseñas aún'
                           return (
                             <PantallaMarco
                               title={layout.title}
@@ -745,18 +745,18 @@ export function HeroPhoneWalletScroll({
                                   <div className="grid grid-cols-2 gap-2">
                                     <div className="rounded-2xl border border-black/10 bg-white/70 p-2 dark:border-white/10 dark:bg-white/5">
                                       <p className="text-[10px] font-semibold text-slate-700 dark:text-white/70">
-                                        calificación
+                                        estado
                                       </p>
-                                      <p className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
-                                        {rating} ★
+                                      <p className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
+                                        {ratingLabel}
                                       </p>
                                     </div>
                                     <div className="rounded-2xl border border-black/10 bg-white/70 p-2 dark:border-white/10 dark:bg-white/5">
                                       <p className="text-[10px] font-semibold text-slate-700 dark:text-white/70">
                                         reseñas
                                       </p>
-                                      <p className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
-                                        {reviews}
+                                      <p className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
+                                        {reviewsLabel}
                                       </p>
                                     </div>
                                   </div>
@@ -842,7 +842,7 @@ export function HeroPhoneWalletScroll({
                                       <p className="text-[10px] font-semibold text-slate-700 dark:text-white/70">
                                         próximos
                                       </p>
-                                      <span className="dark:text-white/55 text-[10px] text-slate-500">
+                                      <span className="text-[10px] text-slate-500 dark:text-white/55">
                                         hoy
                                       </span>
                                     </div>
@@ -902,7 +902,7 @@ export function HeroPhoneWalletScroll({
                                       <p className="text-[10px] font-semibold text-slate-700 dark:text-white/70">
                                         próximas reservas
                                       </p>
-                                      <span className="dark:text-white/55 text-[10px] text-slate-500">
+                                      <span className="text-[10px] text-slate-500 dark:text-white/55">
                                         hoy
                                       </span>
                                     </div>
@@ -912,7 +912,7 @@ export function HeroPhoneWalletScroll({
                                           key={t.id}
                                           className="flex items-center justify-between rounded-2xl border border-black/10 bg-white/60 px-2 py-1 text-[11px] dark:border-white/10 dark:bg-white/5"
                                         >
-                                          <span className="dark:text-white/85 font-semibold text-slate-800">
+                                          <span className="font-semibold text-slate-800 dark:text-white/85">
                                             {t.id}
                                           </span>
                                           <span className="text-slate-600 dark:text-white/70">
@@ -958,7 +958,7 @@ export function HeroPhoneWalletScroll({
                                     <div className="mt-2 space-y-2">
                                       <div className="rounded-2xl border border-black/10 bg-white/60 p-2 dark:border-white/10 dark:bg-white/5">
                                         <div className="flex items-center justify-between text-[11px]">
-                                          <span className="dark:text-white/85 font-semibold text-slate-800">
+                                          <span className="font-semibold text-slate-800 dark:text-white/85">
                                             Taco Tour
                                           </span>
                                           <span className="text-slate-600 dark:text-white/70">
@@ -974,14 +974,14 @@ export function HeroPhoneWalletScroll({
                                       </div>
                                       <div className="rounded-2xl border border-black/10 bg-white/60 p-2 dark:border-white/10 dark:bg-white/5">
                                         <div className="flex items-center justify-between text-[11px]">
-                                          <span className="dark:text-white/85 font-semibold text-slate-800">
+                                          <span className="font-semibold text-slate-800 dark:text-white/85">
                                             Museo Frida
                                           </span>
                                           <span className="text-slate-600 dark:text-white/70">
                                             3 pers.
                                           </span>
                                         </div>
-                                        <p className="dark:text-white/55 mt-1 text-[10px] text-slate-500">
+                                        <p className="mt-1 text-[10px] text-slate-500 dark:text-white/55">
                                           11:30 • Confirmado
                                         </p>
                                       </div>
@@ -1022,7 +1022,7 @@ export function HeroPhoneWalletScroll({
                     'relative h-[640px] w-[300px] rounded-[50px] border',
                     'border-black/10 bg-gradient-to-b from-slate-100 to-slate-200 shadow-[0_40px_120px_rgba(2,6,23,0.35)]',
                     'transition-[background-color,color,border-color] duration-[160ms]',
-                    'dark:to-slate-950 dark:border-white/15 dark:from-slate-900'
+                    'dark:border-white/15 dark:from-slate-900 dark:to-slate-950'
                   )}
                   style={{ transformStyle: 'preserve-3d' }}
                   aria-label="iPhone mock centrado"
@@ -1032,7 +1032,7 @@ export function HeroPhoneWalletScroll({
                       'absolute inset-[12px] overflow-hidden rounded-[42px] border',
                       'border-black/10 bg-white shadow-inner',
                       'transition-[background-color,color,border-color] duration-[160ms]',
-                      'dark:bg-slate-950 dark:border-white/10'
+                      'dark:border-white/10 dark:bg-slate-950'
                     )}
                   >
                     <DynamicIsland autoPlay={autoPlayIsland} accentColor={ac} />

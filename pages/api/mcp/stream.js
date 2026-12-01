@@ -3,14 +3,12 @@
 // POST /api/mcp/stream  — JSON-RPC 2.0 sobre HTTP.
 // Compatible con ChatGPT, Claude Web, MCP Inspector remoto, etc.
 import { handleStreamableHttp } from '@/lib/mcp/handler'
-import { validateAccessToken, getProtectedResourceMetadata } from '@/lib/mcp/oauth'
+import { validateAccessToken, getProtectedResourceMetadata, mcpResource } from '@/lib/mcp/oauth'
 
 export const config = {
   runtime: 'nodejs',
   maxDuration: 60,
 }
-
-const MCP_RESOURCE = 'https://donovan-amx.vercel.app/api/mcp/stream'
 
 export default async function handler(req, res) {
   // CORS para clientes MCP remotos
@@ -49,7 +47,7 @@ export default async function handler(req, res) {
   // 1. Try OAuth Bearer token (RFC 6750 + RFC 8707)
   if (authHeader.startsWith('Bearer ')) {
     const token = authHeader.slice(7)
-    const payload = await validateAccessToken(token, MCP_RESOURCE)
+    const payload = await validateAccessToken(token, mcpResource())
     if (payload) {
       mcpUser = payload
       authenticated = true

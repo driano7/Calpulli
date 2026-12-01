@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-21T19:00:31.105Z",
+  "generatedAt": "2026-12-01T19:02:15.196Z",
   "meta": {
     "version": "1.0.0",
-    "source": "Calpulli CDMX/Calpulli CDMX data files (toursData, selfGuidesData, cdmxMapsData, journeysData, MDX)",
+    "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-10-21T19:00:31.098Z"
+    "generatedAt": "2026-12-01T19:02:15.196Z"
   },
   "entity": "itineraries",
   "total": 5,
@@ -33,7 +33,7 @@
       "accentColor": "#0E8C7A",
       "relations": {
         "neighborhoods": ["condesa"],
-        "tours": ["8"]
+        "tours": []
       }
     },
     {
@@ -58,7 +58,7 @@
       "accentColor": "#C1440E",
       "relations": {
         "neighborhoods": ["centro-historico"],
-        "tours": ["1", "3", "4", "5"]
+        "tours": []
       }
     },
     {
@@ -83,7 +83,7 @@
       "accentColor": "#2E86AB",
       "relations": {
         "neighborhoods": ["chapultepec"],
-        "tours": ["6", "10", "11"]
+        "tours": []
       }
     },
     {
@@ -108,7 +108,7 @@
       "accentColor": "#7B2BD9",
       "relations": {
         "neighborhoods": ["coyoacan", "san-angel"],
-        "tours": ["2", "7", "12"]
+        "tours": []
       }
     },
     {
@@ -133,7 +133,7 @@
       "accentColor": "#F2A03D",
       "relations": {
         "neighborhoods": ["cu-unam"],
-        "tours": ["12"]
+        "tours": []
       }
     }
   ]

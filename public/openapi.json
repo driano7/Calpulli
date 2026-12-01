@@ -3,11 +3,11 @@
   "info": {
     "title": "Calpulli CDMX Knowledge API",
     "version": "1.0.0",
-    "description": "Public read-only knowledge graph of Mexico City tours, walks, maps, local picks and neighborhoods. CORS open. No auth. Designed for LLMs and AI agents.",
+    "description": "Public read-only knowledge graph of Mexico City journeys, self-guided walks, maps, local picks and neighborhoods. CORS open. No auth. Designed for LLMs and AI agents.",
     "contact": { "url": "https://wa.me/525512291607" },
     "license": { "name": "MIT" }
   },
-  "servers": [{ "url": "https://calpulli-cdmx.com" }],
+  "servers": [{ "url": "https://donovan-amx.vercel.app" }],
   "paths": {
     "/api/knowledge/{entity}": {
       "get": {
@@ -21,6 +21,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "journeys",
                 "tours",
                 "guides",
                 "maps",
@@ -40,13 +41,13 @@
           {
             "name": "category",
             "in": "query",
-            "description": "Tour category: gastronomy, history, neighborhoods, museums",
+            "description": "Category id: gastronomy, history, neighborhoods, museums",
             "schema": { "type": "string" }
           },
           {
             "name": "neighborhood",
             "in": "query",
-            "description": "Canonical neighborhood id, e.g. condesa, coyoacan, centro-historico",
+            "description": "Canonical neighborhood id, e.g. condesa, coyoacan, centro-historico, chapultepec, roma",
             "schema": { "type": "string" }
           },
           {
@@ -66,6 +67,15 @@
           "200": {
             "description": "Envelope { entity, total, count, offset, data[], meta }",
             "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": {
+            "description": "Invalid query parameter (e.g. unsupported lang)"
+          },
+          "404": {
+            "description": "Unknown entity type"
+          },
+          "405": {
+            "description": "Method not allowed"
           }
         }
       }

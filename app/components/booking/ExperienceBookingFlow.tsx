@@ -28,56 +28,13 @@ interface Experience {
   duration: number
   maxGuests: number
   imageUrl: string
-  rating: number
+  rating: number | null
   reviewCount: number
   location: string
   highlights: string[]
 }
 
-const sampleExperiences: Experience[] = [
-  {
-    id: 'teotihuacan-pyramid',
-    title: 'Teotihuacan Sun Pyramid Experience',
-    description:
-      'Discover the ancient mystery of the Sun Pyramid with exclusive access beyond public hours. Your expert guide will reveal the secrets of this UNESCO World Heritage site.',
-    price: 250,
-    duration: 6,
-    maxGuests: 8,
-    imageUrl: 'https://images.unsplash.com/photo-1548013146-7246369b97b0',
-    rating: 4.8,
-    reviewCount: 125,
-    location: 'Teotihuacan, Mexico City',
-    highlights: ['Exclusive after-hours access', 'Expert local guide', 'Luxury transportation'],
-  },
-  {
-    id: 'chichen-itza-venus',
-    title: 'Chichen Itza Venus Temple Tour',
-    description:
-      'Witness the astronomical precision of the Venus Temple and understand the Mayan calendar system. This intimate experience offers unprecedented views.',
-    price: 320,
-    duration: 8,
-    maxGuests: 6,
-    imageUrl: 'https://images.unsplash.com/photo-1551632836-0f3a722d2dbb',
-    rating: 4.9,
-    reviewCount: 89,
-    location: 'Chichen Itza, Yucatán',
-    highlights: ['Astronomical precision', 'Mayan calendar explanation', 'Intimate access'],
-  },
-  {
-    id: 'valley-volcanoes',
-    title: 'Valley of the Volcanoes Private Expedition',
-    description:
-      'Trek through sacred volcanic landscapes with local Huichol guides. Experience ancient rituals and discover hidden waterfalls.',
-    price: 450,
-    duration: 12,
-    maxGuests: 4,
-    imageUrl: 'https://images.unsplash.com/photo-1508570052400-4715ca23347c',
-    rating: 4.7,
-    reviewCount: 67,
-    location: 'Sierra de Puebla',
-    highlights: ['Cultural immersion', 'Huichol community guide', 'hidden waterfalls'],
-  },
-]
+const sampleExperiences: Experience[] = []
 
 export function ExperienceBookingFlow() {
   const { locale } = useLocale()
@@ -245,18 +202,20 @@ export function ExperienceBookingFlow() {
                         <span className="text-gray-300">Max guests:</span>
                         <span className="text-white">{selectedExperience.maxGuests}</span>
                       </div>
-                      <div className="mb-4 flex items-center justify-between">
-                        <span className="text-gray-300">Rating:</span>
-                        <div className="flex items-center gap-1">
-                          <span className="text-orange-500">★</span>
-                          <span className="font-semibold text-white">
-                            {selectedExperience.rating}
-                          </span>
-                          <span className="text-gray-400">
-                            ({selectedExperience.reviewCount} reviews)
-                          </span>
+                      {selectedExperience.rating != null && (
+                        <div className="mb-4 flex items-center justify-between">
+                          <span className="text-gray-300">Rating:</span>
+                          <div className="flex items-center gap-1">
+                            <span className="text-orange-500">★</span>
+                            <span className="font-semibold text-white">
+                              {selectedExperience.rating}
+                            </span>
+                            <span className="text-gray-400">
+                              ({selectedExperience.reviewCount} reviews)
+                            </span>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     <motion.button

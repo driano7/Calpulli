@@ -27,15 +27,8 @@ function slugify(str) {
     '!pages/api',
   ])
 
-  // Rutas dinámicas (tour catalog desde toursData)
-  let { tours = [] } = {}
-  try {
-    const toursData = require('../data/toursData')
-    tours = toursData.tours || []
-  } catch {
-    tours = []
-  }
-  const tourRoutes = tours.map((tour) => ({ slug: String(tour.id) }))
+  // /tours fue retirado; el sitemap principal se sirve dinámicamente en pages/sitemap.xml.js
+  const tourRoutes = []
 
   // Experiencias y stories (globy de mdx en data/)
   const mdxSubRoutes = await globby(['data/experiences/**/*.mdx', 'data/stories/**/*.mdx'])

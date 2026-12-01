@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-21T19:00:31.104Z",
+  "generatedAt": "2026-12-01T19:02:15.196Z",
   "meta": {
     "version": "1.0.0",
-    "source": "Calpulli CDMX/Calpulli CDMX data files (toursData, selfGuidesData, cdmxMapsData, journeysData, MDX)",
+    "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-10-21T19:00:31.098Z"
+    "generatedAt": "2026-12-01T19:02:15.196Z"
   },
   "entity": "journeys",
-  "total": 6,
-  "count": 6,
+  "total": 7,
+  "count": 7,
   "data": [
     {
       "id": "journey:luchas",
@@ -21,19 +21,31 @@
         "en": "Luchas"
       },
       "tagline": {
-        "es": "",
-        "en": ""
+        "es": "Dos arenas, un mismo oficio",
+        "en": "Two arenas, one same trade"
       },
       "description": {
-        "es": "",
-        "en": ""
+        "es": "La lucha libre mexicana no es un deporte que se mira: es un oficio con su teatro, sus personajes y su público. Este journey ofrece dos recorridos a dos arenas de la ciudad, cada uno con su propio lugar y su propio ritmo. La entrada al recinto está incluida; la comida va antes, si el tiempo lo permite.",
+        "en": "Mexican lucha libre is not a sport you watch: it is a trade with its own theatre, its characters and its audience. This journey offers two routes to two arenas in the city, each with its own place and its own pace. Venue entry is included; food comes before, if the schedule allows."
       },
-      "priceMXN": 100,
-      "momentCount": 0,
-      "hasMoments": false,
-      "editorialStatus": "en construccion",
-      "routeStops": 0,
-      "momentTitles": [],
+      "priceMXN": 999,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
+      "momentCount": 6,
+      "hasMoments": true,
+      "editorialStatus": "publicado",
+      "routeStops": 12,
+      "momentTitles": [
+        "El umbral de Doctores",
+        "El mural",
+        "La máscara como archivo",
+        "La cartelera",
+        "Dentro",
+        "La noche"
+      ],
+      "verifiedAt": "2026-10-21",
       "relations": {
         "neighborhoods": []
       }
@@ -55,7 +67,11 @@
         "es": "Chapultepec no es un solo lugar. Es un acumulador de épocas que se leen en el mismo cerro. Este recorrido sigue seis momentos: del Metro al león de la entrada, del altar a la patria a la cueva, del bosque de los dioses al castillo de los emperadores, y de vuelta al agua.",
         "en": "Chapultepec is not a single place. It is an accumulation of eras readable on the same hill. This route follows six moments: from the Metro to the lion at the gate, from the national altar to the cave, from the forest of the gods to the castle of the emperors, and back to the water."
       },
-      "priceMXN": 100,
+      "priceMXN": 849,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
       "momentCount": 6,
       "hasMoments": true,
       "editorialStatus": "publicado",
@@ -68,6 +84,7 @@
         "De virreyes a emperadores",
         "Volver al presente"
       ],
+      "verifiedAt": null,
       "relations": {
         "neighborhoods": ["chapultepec"]
       }
@@ -82,19 +99,30 @@
         "en": "Jamaica"
       },
       "tagline": {
-        "es": "",
-        "en": ""
+        "es": "Mirar más allá de las flores",
+        "en": "Looking beyond the flowers"
       },
       "description": {
-        "es": "",
-        "en": ""
+        "es": "Todo el mundo entra a Jamaica por las flores. Casi nadie se queda por el resto. Este Journey recorre el mercado como se recorre un lugar: primero mirando, después preguntando, y al final con las manos ocupadas, porque aquí se aprende haciendo.",
+        "en": "Everyone enters Jamaica for the flowers. Almost nobody stays for the rest. This route walks the market the way you walk a place: first looking, then asking, and at the end with your hands busy, because here you learn by doing."
       },
-      "priceMXN": 100,
-      "momentCount": 0,
-      "hasMoments": false,
-      "editorialStatus": "en construccion",
-      "routeStops": 0,
-      "momentTitles": [],
+      "priceMXN": 649,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
+      "momentCount": 5,
+      "hasMoments": true,
+      "editorialStatus": "publicado",
+      "routeStops": 5,
+      "momentTitles": [
+        "Entrar en un mundo de flores",
+        "Detrás de cada flor hay un oficio",
+        "Un mercado con memoria",
+        "Las flores también hablan",
+        "La vida que ocurre alrededor"
+      ],
+      "verifiedAt": "2026-10-21",
       "relations": {
         "neighborhoods": []
       }
@@ -116,7 +144,11 @@
         "es": "Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el tender— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.",
         "en": "Mexico City does not erase: it layers. Each layer — water, stone, mural, street stall — leaves its mark on the one before without covering it completely. This route starts in the Zócalo, climbs the water corridor, goes inside the Palacio de Bellas Artes and comes out at the Alameda, to end among craft stalls and a neighbourhood bakery. It finishes where it began, which is the best way to show that a city is not a single era."
       },
-      "priceMXN": 100,
+      "priceMXN": 699,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
       "momentCount": 6,
       "hasMoments": true,
       "editorialStatus": "publicado",
@@ -129,33 +161,45 @@
         "Alameda Central: la ciudad vivida",
         "Las joyas del Centro: artesanía y vida local"
       ],
+      "verifiedAt": "2026-10-21",
       "relations": {
         "neighborhoods": ["centro-historico"]
       }
     },
     {
-      "id": "journey:roma-condesa",
+      "id": "journey:roma",
       "type": "Journey",
-      "url": "/journeys/roma-condesa",
-      "absoluteUrl": "https://donovan-amx.vercel.app/journeys/roma-condesa",
+      "url": "/journeys/roma",
+      "absoluteUrl": "https://donovan-amx.vercel.app/journeys/roma",
       "name": {
-        "es": "Roma-Condesa",
-        "en": "Roma-Condesa"
+        "es": "Roma–Condesa",
+        "en": "Roma–Condesa"
       },
       "tagline": {
-        "es": "",
-        "en": ""
+        "es": "La ciudad que se puso de moda",
+        "en": "The city that became fashionable"
       },
       "description": {
-        "es": "",
-        "en": ""
+        "es": "Roma y Condesa son dos barrios que se inventaron a principios del siglo pasado y que hoy se venden como una sola idea: la de un lugar donde vive, se come y se trabaja con gusto. Este recorrido no explica por qué se puso de moda. Explica qué se construyó aquí, quién lo habitó, qué pasó con el valor del suelo y qué preguntas deja una ciudad que se rehízo para habitarse.",
+        "en": "Roma and Condesa are two neighborhoods invented at the beginning of the last century and now sold as a single idea: a place where you live, eat and work with pleasure. This route does not explain why it became fashionable. It explains what was built here, who lived in it, what happened to the value of the land, and what questions a city leaves behind when it rebuilds itself to be lived in."
       },
-      "priceMXN": 100,
-      "momentCount": 0,
-      "hasMoments": false,
-      "editorialStatus": "en construccion",
-      "routeStops": 0,
-      "momentTitles": [],
+      "priceMXN": 649,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
+      "momentCount": 5,
+      "hasMoments": true,
+      "editorialStatus": "publicado",
+      "routeStops": 5,
+      "momentTitles": [
+        "La Romita",
+        "La ciudad que quiso ser moderna",
+        "El barrio que cambia de valor",
+        "Caminar una geometría distinta",
+        "La ciudad como espacio compartido"
+      ],
+      "verifiedAt": "2026-10-21",
       "relations": {
         "neighborhoods": ["condesa", "roma"]
       }
@@ -177,11 +221,15 @@
         "es": "El Museo Nacional de Antropología se recorre como se lee una publicación: por capas. Cada bloque separa lo que el visitante tiene delante, lo que la institución documenta y lo que todavía no se ha verificado. Este recorrido está en construcción: la estructura, el orden y el movimiento ya están; el relato, no.",
         "en": "The National Museum of Anthropology is walked like a publication is read: in layers. Each block separates what the visitor has in front of them, what the institution documents, and what is still unverified. This route is under construction: the structure, the order and the movement are done; the story is not."
       },
-      "priceMXN": 100,
+      "priceMXN": 849,
+      "priceCurrency": "MXN",
+      "onRequestOnly": true,
+      "rating": null,
+      "reviewCount": 0,
       "momentCount": 10,
       "hasMoments": true,
       "editorialStatus": "publicado",
-      "routeStops": 0,
+      "routeStops": 10,
       "momentTitles": [
         "El patio: antes de entrar",
         "Dualidad",
@@ -194,8 +242,47 @@
         "Tzompantli",
         "Xoloitzcuintle"
       ],
+      "verifiedAt": "2026-10-21",
       "relations": {
         "neighborhoods": []
+      }
+    },
+    {
+      "id": "journey:coyoacan",
+      "type": "Journey",
+      "url": "/journeys/coyoacan",
+      "absoluteUrl": "https://donovan-amx.vercel.app/journeys/coyoacan",
+      "name": {
+        "es": "Coyoacán — La casa de Frida y el pueblo dentro de la ciudad",
+        "en": "Coyoacán — Frida's House and the Village Inside the City"
+      },
+      "tagline": {
+        "es": "El pueblo que la ciudad rodeó sin tragárselo: la Casa Azul de Frida Kahlo, su parroquia del siglo XVI, su mercado y sus calles de escritores.",
+        "en": "The village the city surrounded without swallowing: Frida Kahlo's Blue House, its 16th-century parish, its market and its writers' streets."
+      },
+      "description": {
+        "es": "Coyoacán se recorre como un pueblo, no como una colonia: dos jardines que son una sala de estar, una parroquia de quinientos años, la casa más famosa de México con su boleto resuelto de antemano, un mercado que se come caminando y las calles donde se refugiaron escritores y exiliados. Cuatro horas para entender que la Ciudad de México es un archipiélago de pueblos.",
+        "en": "Coyoacán is walked like a village, not a neighbourhood: two gardens that work as a living room, a five-hundred-year-old parish, Mexico's most famous house with its ticket solved in advance, a market you eat as you walk, and the streets where writers and exiles took refuge. Four hours to understand that Mexico City is an archipelago of towns."
+      },
+      "priceMXN": 849,
+      "priceCurrency": "MXN",
+      "onRequestOnly": false,
+      "rating": null,
+      "reviewCount": 0,
+      "momentCount": 5,
+      "hasMoments": true,
+      "editorialStatus": "publicado",
+      "routeStops": 5,
+      "momentTitles": [
+        "El pueblo que la ciudad se tragó",
+        "La parroquia y el convento",
+        "La Casa Azul",
+        "El mercado y los sabores",
+        "Calles de escritores"
+      ],
+      "verifiedAt": null,
+      "relations": {
+        "neighborhoods": ["coyoacan"]
       }
     }
   ]

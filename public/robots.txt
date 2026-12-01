@@ -2,6 +2,13 @@
 # Zonas privadas fuera del índice para no gastar crawl budget
 User-agent: *
 Allow: /
+Allow: /api/knowledge/
+Allow: /api/v1/
+Allow: /api/openapi.json
+Allow: /openapi.json
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /knowledge/
 Disallow: /api/
 Disallow: /admin
 Disallow: /empleados

@@ -10,6 +10,7 @@ import {
 } from '@/lib/knowledge/taxonomy'
 import { GRAPH_SCHEMA_VERSION } from '@/lib/knowledge/provenance'
 import { envelope } from '@/lib/knowledge/service'
+import { getSiteUrl } from '@/lib/seo'
 
 export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -40,7 +41,7 @@ export default function handler(req, res) {
           'no fixed start times, live availability or real reviews: confirm via WhatsApp',
           'no restaurants/hotels/events/metro entities yet (no source data)',
         ],
-        dataPolicy: 'https://donovan-amx.vercel.app/api/knowledge/index',
+        dataPolicy: `${getSiteUrl()}/api/knowledge/index`,
       },
       {}
     )

@@ -100,7 +100,7 @@ const tools = [
     execute: (svc, args) => {
       const rawId = String(args.id)
       const id = rawId.includes(':') ? rawId : `journey:${rawId}`
-      const e = svc.getById(id) || svc.getBySlug(rawId, 'journey') || svc.getBySlug(rawId)
+      const e = svc.getById(id) || svc.getBySlug('journey', rawId)
       if (!e) return { error: 'Journey not found', missingData: [`no journey ${rawId}`] }
       return e
     },
