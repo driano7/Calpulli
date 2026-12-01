@@ -9,7 +9,7 @@ const siteMetadata = {
   language: 'es-419',
   theme: 'system', // system, dark or light
   siteUrl,
-  siteRepo: 'https://github.com/driano7/amaxing',
+  siteRepo: 'https://github.com/driano7/Calpulli',
   siteLogo: '/static/images/jaguarBaja.png',
   image: '/static/images/jaguarBaja.png',
   socialBanner: '/static/images/jaguarBaja.png',
