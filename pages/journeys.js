@@ -96,8 +96,8 @@ export default function JourneysIndex() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
             {isEs
-              ? 'Journeys guiados en grupo pequeño, creados y guiados por locales: eliges uno, reservas y la ciudad se camina acompañada.'
-              : 'Small-group guided journeys, created and led by locals: pick one, book it, and the city is walked in good company.'}
+              ? 'Recorridos editoriales para explorar la ciudad a tu ritmo, con contexto, historias y lugares que conectan cada zona.'
+              : 'Editorial walking routes to explore the city at your own pace, with context, stories and places that connect each area.'}
           </p>
         </Reveal>
       </header>
@@ -198,8 +198,8 @@ export default function JourneysIndex() {
         <Reveal delay={0.1} className="mt-14" once={false}>
           <p className="text-sm italic text-zinc-500 dark:text-zinc-400">
             {isEs
-              ? 'Así funciona: eliges un journey, reservas en línea o por WhatsApp y caminas en grupo pequeño con guías locales. El precio es por persona e incluye lo indicado en la ficha de cada journey.'
-              : 'How it works: pick a journey, book online or by WhatsApp, and walk in a small group with local guides. The price is per person and includes what each journey page specifies.'}
+              ? 'Así funciona: eliges un Journey y recorres la ruta por tu cuenta. Cada ficha reúne el contexto y los momentos para explorar la ciudad.'
+              : 'How it works: choose a Journey and explore the route independently. Each page provides the context and moments to experience the city.'}
           </p>
         </Reveal>
       </section>
