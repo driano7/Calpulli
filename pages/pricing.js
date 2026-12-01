@@ -1,110 +1,52 @@
 import { PageSEO } from '@/components/SEO'
 import siteMetadata from '@/data/siteMetadata'
-import Link from '@/components/Link'
-import {
-  Clock,
-  Users,
-  Gem,
-  Compass,
-  Star,
-  Sparkles,
-  MapPin,
-  Wine,
-  Crown,
-  ConciergeBell,
-} from 'lucide-react'
-
-const pricingTiers = [
-  {
-    name: 'Basic Experience',
-    price: '$250',
-    description: 'Perfect for short cultural encounters',
-    features: [
-      { icon: Clock, text: 'Duration: 2-3 hours' },
-      { icon: Users, text: '1-2 guests' },
-      { icon: Gem, text: 'Basic amenities' },
-      { icon: Compass, text: 'Local guide' },
-    ],
-  },
-  {
-    name: 'Premium Experience',
-    price: '$450',
-    description: 'Our most popular luxury tour option',
-    features: [
-      { icon: Clock, text: 'Duration: 4-6 hours' },
-      { icon: Users, text: 'Up to 4 guests' },
-      { icon: Star, text: 'Premium amenities' },
-      { icon: Sparkles, text: 'Expert local guide' },
-    ],
-    featured: true,
-  },
-  {
-    name: 'Private Experience',
-    price: '$850',
-    description: 'Fully customized private tour',
-    features: [
-      { icon: MapPin, text: 'Duration: Full day' },
-      { icon: Users, text: 'Up to 6 guests' },
-      { icon: Crown, text: 'VIP amenities' },
-      { icon: ConciergeBell, text: 'Personal concierge' },
-    ],
-  },
-]
+import { useLanguage } from '@/lib/hooks/useLanguage'
 
 export default function Pricing() {
+  const { currentLanguage } = useLanguage()
+  const isEs = currentLanguage === 'es'
+  const title = isEs ? 'Precios y experiencias a la medida' : 'Pricing and custom experiences'
+  const description = isEs
+    ? 'Calpulli publica rutas editoriales gratuitas. Las experiencias privadas o personalizadas se cotizan según la solicitud.'
+    : 'Calpulli publishes free editorial routes. Private or custom experiences are quoted based on your request.'
+
   return (
     <>
-      <PageSEO title={siteMetadata.title} description={siteMetadata.description} />
-      <div className="bg-white py-20 text-gray-900 dark:bg-black dark:text-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold md:text-5xl">Experience Pricing</h1>
-            <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-gray-300">
-              Curated luxury tours designed for discerning travelers. Each experience includes
-              expert guides, premium amenities, and authentic cultural immersion.
-            </p>
-          </div>
+      <PageSEO title={title} description={description} />
+      <main className="mx-auto min-h-[70vh] max-w-4xl px-6 py-24 text-gray-900 dark:text-white sm:py-32">
+        <header className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C1440E]">
+            {isEs ? 'Calpulli CDMX' : 'Calpulli CDMX'}
+          </p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
+            {isEs
+              ? 'Los Journeys, guías y mapas del sitio son recursos editoriales para explorar por tu cuenta; no tienen costo ni se reservan. Actualmente no publicamos tarifas de tours estándar.'
+              : 'Journeys, guides and maps are editorial resources for independent exploration; they are free and not bookable. We currently do not publish standard tour rates.'}
+          </p>
+        </header>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {pricingTiers.map((tier) => (
-              <div
-                key={tier.name}
-                className={`rounded-xl border transition-all duration-300 ${
-                  tier.featured
-                    ? 'border-orange-500 bg-zinc-100 shadow-xl shadow-orange-500/20 dark:bg-zinc-900'
-                    : 'border-zinc-200 bg-white hover:border-orange-500/50 dark:border-white/10 dark:bg-zinc-900'
-                }`}
-              >
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{tier.name}</h3>
-                  <div className="mt-4 text-4xl font-extrabold text-orange-500">{tier.price}</div>
-                  <p className="mt-4 text-zinc-500 dark:text-gray-400">{tier.description}</p>
-                  <ul className="mt-6 space-y-3">
-                    {tier.features.map((feature) => {
-                      const Icon = feature.icon
-                      return (
-                        <li
-                          key={feature.text}
-                          className="flex items-start gap-2 text-zinc-600 dark:text-gray-300"
-                        >
-                          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                          <span>{feature.text}</span>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                  <Link
-                    href="https://wa.me/525512291607"
-                    className="mt-6 block w-full rounded-full bg-orange-500 py-3 text-center font-medium text-white transition-colors hover:bg-orange-600"
-                  >
-                    Book Now
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+        <section className="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-white/10 dark:bg-zinc-900/60 sm:p-8">
+          <h2 className="text-2xl font-semibold">
+            {isEs ? '¿Buscas una experiencia privada?' : 'Looking for a private experience?'}
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-300">
+            {isEs
+              ? 'Podemos conversar sobre un recorrido personalizado. La disponibilidad, el itinerario y la cotización se confirman directamente; no hay paquetes ni precios automáticos publicados.'
+              : 'We can discuss a custom route. Availability, itinerary and pricing are confirmed directly; there are no automatic packages or published rates.'}
+          </p>
+          <a
+            href="https://wa.me/525512291607"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center rounded-full bg-[#C1440E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9A3207]"
+          >
+            {isEs ? 'Solicitar cotización' : 'Request a quote'}
+          </a>
+        </section>
+      </main>
     </>
   )
 }
