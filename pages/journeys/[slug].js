@@ -54,7 +54,6 @@ function JourneyDetail({ journey }) {
     return (
       <>
         <PageSEO {...journeySeo} />
-        <div className="mx-auto max-w-5xl px-6 pb-6 pt-24 sm:pt-32" />
         <AntropologiaJourney />
       </>
     )
