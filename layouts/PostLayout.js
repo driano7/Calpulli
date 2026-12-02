@@ -11,6 +11,7 @@ import SupportBanner from '@/components/SupportBanner'
 import ShareJourneyBlock from '@/components/ShareJourneyBlock'
 import ProseReveal from '@/components/ProseReveal'
 import siteMetadata from '@/data/siteMetadata'
+import { buildCanonicalUrl } from '@/lib/seo'
 
 const postDateTemplate = { year: 'numeric', month: 'long', day: 'numeric' }
 
@@ -23,7 +24,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, toc
     <div className="bg-transparent text-gray-900 dark:text-gray-100">
       <SectionContainer>
         <BlogSEO
-          url={`${siteMetadata.siteUrl}/blog/${slug}`}
+          url={buildCanonicalUrl(`/blog/${slug}`)}
           authorDetails={authorDetails}
           {...frontMatter}
         />
