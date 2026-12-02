@@ -42,7 +42,7 @@ export const PageSEO = ({
 }) => {
   const ogImageUrl = ogImage
     ? buildCanonicalUrl(ogImage)
-    : buildCanonicalUrl(siteMetadata.socialBanner
+    : buildCanonicalUrl(siteMetadata.socialBanner)
   const twImageUrl = ogImageUrl
   return (
     <>
