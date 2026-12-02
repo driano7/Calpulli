@@ -7,6 +7,8 @@ const KNOWN_HOSTS = new Set([
   'mmx.prnewswire.com',
   'gcaptain.com',
   'avatars.githubusercontent.com',
+  'thumb.wikimedia.org',
+  'upload.wikimedia.org',
 ])
 
 const isKnownHost = (src) => {
