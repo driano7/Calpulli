@@ -56,11 +56,16 @@ it has not earned — no review scores are listed until real guests leave them.
 
 ### Self-guided walks (free)
 
-- Condesa Walk — Art Deco & Jacarandas (60 min · 2.1 km · flat): https://donovan-amx.vercel.app/guides/condesa-a-pie
-- Palace District — 400 Years in 1 km (75 min · 1.4 km · cobblestone): https://donovan-amx.vercel.app/guides/centro-palacios
-- Chapultepec II — Water, Forest & Murals (80 min · 3.0 km · forest): https://donovan-amx.vercel.app/guides/chapultepec-agua
-- Chimalistac — Stone Bridges & Canals (60 min · 1.8 km · cobblestone): https://donovan-amx.vercel.app/guides/chimalistac-puentes
-- UNAM Campus — Stone Murals (70 min · 2.4 km · campus): https://donovan-amx.vercel.app/guides/unam-murales
+- Condesa Walk — Art Deco & Jacarandas (60 min · 2.1 km · flat): https://donovan-amx.vercel.app/guides/condesa-walk
+- Condesa a pie — Art Deco y jacarandas (60 min · 2.1 km · plano): https://donovan-amx.vercel.app/guides/condesa-a-pie
+- Palace District — 400 Years in 1 km (75 min · 1.4 km · cobblestone): https://donovan-amx.vercel.app/guides/historic-center-palaces
+- Centro de Palacios — 400 años en 1 km (75 min · 1.4 km · adoquín): https://donovan-amx.vercel.app/guides/centro-palacios
+- Chapultepec II — Water, Forest & Murals (flexible visit): https://donovan-amx.vercel.app/guides/chapultepec-water
+- Chapultepec II — Agua, Bosque y Murales (visita flexible): https://donovan-amx.vercel.app/guides/chapultepec-agua
+- Chimalistac — Stone Bridges & Canals (60 min · 1.8 km · cobblestone): https://donovan-amx.vercel.app/guides/chimalistac-bridges
+- Chimalistac — Puentes de Piedra y Acequias (60 min · 1.8 km · empedrado): https://donovan-amx.vercel.app/guides/chimalistac-puentes
+- UNAM Campus — Stone Murals (70 min · 2.4 km · campus): https://donovan-amx.vercel.app/guides/unam-murals
+- CU UNAM — Murales de Piedra (70 min · 2.4 km · campus): https://donovan-amx.vercel.app/guides/unam-murales
 
 All guides: https://donovan-amx.vercel.app/guides
 
@@ -80,6 +85,6 @@ All maps: https://donovan-amx.vercel.app/maps
 
 ### Travel safety essentials (free guides)
 
-- Tourist police in CDMX (where to find them, languages, WhatsApp +52 55 4891 1116): https://donovan-amx.vercel.app/blog/Info/policies
+- Tourist Police in CDMX (CAT +52 55 4891 1166, emergency 911, official Mi Policía app; multilingual support varies): https://donovan-amx.vercel.app/blog/Info/policies
 - Emergency phones in Mexico City (911, Locatel, tourist assistance): https://donovan-amx.vercel.app/blog/Info/phones
 - What to do in an earthquake (before/during/after): https://donovan-amx.vercel.app/blog/Info/earthquakes
