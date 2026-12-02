@@ -36,13 +36,18 @@ export default function GuideDetailPage({ post }) {
 
   const guidePath = `/guides/${frontMatter.slug}`
   const guideDescription = frontMatter.summary || frontMatter.description || frontMatter.title
+  const guideImages = frontMatter.images || frontMatter.image
+    ? Array.isArray(frontMatter.images || frontMatter.image)
+      ? frontMatter.images || frontMatter.image
+      : [frontMatter.images || frontMatter.image]
+    : []
   return (
     <>
       <PageSEO
-        title={`${frontMatter.title} — Guide CDMX | Calpulli CDMX`}
+        title={`${frontMatter.title} — ${isEs ? 'Guía CDMX' : 'Guide CDMX'} | Calpulli CDMX`}
         description={guideDescription}
         canonicalUrl={guidePath}
-        ogImage={Array.isArray(frontMatter.images) ? frontMatter.images[0] : frontMatter.images}
+        ogImage={guideImages[0]}
         jsonLd={[
           buildBlogPostingEntity({
             title: frontMatter.title,
@@ -50,11 +55,7 @@ export default function GuideDetailPage({ post }) {
             date: frontMatter.date || new Date().toISOString(),
             lastmod: frontMatter.lastmod || frontMatter.date || new Date().toISOString(),
             url: buildCanonicalUrl(guidePath),
-            images: Array.isArray(frontMatter.images)
-              ? frontMatter.images
-              : frontMatter.images
-              ? [frontMatter.images]
-              : [],
+            images: guideImages,
             author: frontMatter.author,
             language: isEs ? 'es-MX' : 'en',
           }),
