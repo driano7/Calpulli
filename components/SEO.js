@@ -125,6 +125,7 @@ export const BlogSEO = ({
     url: url || buildCanonicalUrl(router.asPath),
     images,
     author: authorDetails?.[0]?.name || siteMetadata.author,
+    language: isEs ? 'es-MX' : 'en',
   })
 
   const twImageUrl = featuredImages[0].url
