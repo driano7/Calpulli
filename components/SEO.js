@@ -98,7 +98,7 @@ export const BlogSEO = ({
   slug,
 }) => {
   const router = useRouter()
-  const currentPath = canonicalUrl || `/blog/${slug || router.asPath.replace(/^\\/blog\\//, '')}`
+  const currentPath = canonicalUrl || `/blog/${slug || router.asPath.replace(/^\/blog\//, '')}`
   const alternatePath = alternateSlug ? `/blog/${alternateSlug}` : null
   const isEs = lang === 'es' || (typeof lang === 'string' && lang.startsWith('es-'))
   const esPath = alternatePath ? (isEs ? currentPath : alternatePath) : null
