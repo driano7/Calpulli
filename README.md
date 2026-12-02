@@ -14,7 +14,7 @@ Proyecto de descubrimiento local para explorar la Ciudad de México: recorridos 
 | **Blog de emergencia** | Teléfonos de emergencia (911, Policía Turística +52 55 4891 1116, Protección Civil), qué hacer en caso de sismo, zonas con precaución y dónde encontrar a la Policía Turística.                   |
 | **Reservas / checkout** | Infraestructura heredada de checkout, pagos y tickets; no debe describirse como oferta activa mientras el catálogo público de tours está retirado. `/tours` y `/experiences` redirigen a `/journeys`. |
 | **Mi perfil**          | Ve tus reservas, descarga tickets con QR, edita tu perfil y gestiona tu seguridad y datos (GDPR).                                                                                                 |
-| **Pagos cripto**       | Ethereum, Base y Lightning Network con verificación on-chain.                                                                                                                                     |
+| **Pagos cripto**       | Infraestructura heredada de pagos cripto; no se ofrece checkout público mientras el catálogo comercial está retirado.                                                                                                                                       |
 
 ## Experiencias a la medida
 
