@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:40:43.887Z",
+  "generatedAt": "2026-12-01",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:40:43.887Z"
+    "generatedAt": "2026-12-01"
   },
   "entity": "itineraries",
   "total": 5,
@@ -48,7 +48,9 @@
       "image": "/static/images/polanco.jpeg",
       "accentColor": "#0E8C7A",
       "relations": {
-        "neighborhoods": ["condesa"],
+        "neighborhoods": [
+          "condesa"
+        ],
         "tours": []
       }
     },
@@ -89,7 +91,9 @@
       "image": "/static/images/bellas.jpeg",
       "accentColor": "#C1440E",
       "relations": {
-        "neighborhoods": ["centro-historico"],
+        "neighborhoods": [
+          "centro-historico"
+        ],
         "tours": []
       }
     },
@@ -97,40 +101,42 @@
       "id": "guide:chapultepec-agua",
       "type": "Itinerary",
       "url": "/guides/chapultepec-agua",
-      "alternateUrl": "/guides/chapultepec-agua",
+      "alternateUrl": "/guides/chapultepec-water",
       "absoluteUrl": "https://donovan-amx.vercel.app/guides/chapultepec-agua",
       "name": {
         "es": "Chapultepec II — Agua, Bosque y Murales",
         "en": "Chapultepec II — Water, Forest & Murals"
       },
       "summary": {
-        "es": "La parte menos visitada del bosque: hidráulica, murales bajo agua y la fuente de Tláloc. Silencio y sombra para caminar sin prisa.",
-        "en": "The forest’s quiet side: waterworks, underwater murals and the Tláloc fountain. Shade and silence for an unhurried walk."
+        "es": "La Segunda Sección reúne paisaje, infraestructura hidráulica, arte público y espacios para caminar. Elige uno o dos puntos según el tiempo que tengas.",
+        "en": "Chapultepec’s Second Section brings together landscape, water infrastructure, public art and open-air spaces. Choose one or two stops depending on your time."
       },
       "highlights": {
         "es": [
-          "Cárcamo de Dolores: mural submarino de Rivera “El agua, origen de la vida” + fuente Tláloc",
-          "Jardín Botánico & Audiorama: 5 hectáreas de sombra entre Antropología y Castillo",
-          "Calzada Flotante (Chapultepec) puente elevado entre copas de árboles"
+          "Cárcamo de Dolores: mural de Diego Rivera y Fuente de Tláloc; consulta horarios y acceso oficiales.",
+          "Paseo de los Compositores y los lagos: caminata al aire libre; verifica accesos y distancias.",
+          "Museo de Historia Natural: explora biodiversidad y naturaleza; revisa horarios."
         ],
         "en": [
-          "Cárcamo de Dolores: Rivera’s underwater mural “Water, Origin of Life” + Tláloc fountain",
-          "Botanical Garden & Audiorama: 5 hectares of shade between Anthropology and Castle",
-          "Floating Causeway: elevated bridge through the canopy"
+          "Cárcamo de Dolores: Diego Rivera’s mural and Tláloc Fountain; check official access and opening times.",
+          "Paseo de los Compositores and the lakes: outdoor walk; confirm access and distances.",
+          "Museum of Natural History: explore biodiversity and the natural world; verify hours."
         ]
       },
       "duration": {
-        "es": "80 min · 3.0 km · bosque",
-        "en": "80 min · 3.0 km · forest"
+        "es": "Visita flexible",
+        "en": "Flexible visit"
       },
       "priceMXN": 0,
       "priceCurrency": "MXN",
       "isFree": true,
       "isBookable": false,
-      "image": "/static/images/chapu.jpeg",
+      "image": "/static/images/guides/chapultepec.jpg",
       "accentColor": "#2E86AB",
       "relations": {
-        "neighborhoods": ["chapultepec"],
+        "neighborhoods": [
+          "chapultepec"
+        ],
         "tours": []
       }
     },
@@ -171,7 +177,10 @@
       "image": "/static/images/fridaYDiego/Las-dos-fridas-autorretrato.png",
       "accentColor": "#7B2BD9",
       "relations": {
-        "neighborhoods": ["coyoacan", "san-angel"],
+        "neighborhoods": [
+          "coyoacan",
+          "san-angel"
+        ],
         "tours": []
       }
     },
@@ -212,7 +221,9 @@
       "image": "/static/images/BestMuseums2/muacc.jpg",
       "accentColor": "#F2A03D",
       "relations": {
-        "neighborhoods": ["cu-unam"],
+        "neighborhoods": [
+          "cu-unam"
+        ],
         "tours": []
       }
     }
