@@ -1,5 +1,6 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
 import Link from '@/components/Link'
+import Head from 'next/head'
 import { PageSEO } from '@/components/SEO'
 import {
   buildBlogPostingEntity,
@@ -68,6 +69,25 @@ export default function GuideDetailPage({ post }) {
           ]),
         ]}
       />
+      {altSlug && switchHref && (
+        <Head>
+          <link
+            rel="alternate"
+            hrefLang="es-MX"
+            href={buildCanonicalUrl(isEs ? guidePath : switchHref)}
+          />
+          <link
+            rel="alternate"
+            hrefLang="en"
+            href={buildCanonicalUrl(isEs ? switchHref : guidePath)}
+          />
+          <link
+            rel="alternate"
+            hrefLang="x-default"
+            href={buildCanonicalUrl(isEs ? switchHref : guidePath)}
+          />
+        </Head>
+      )}
       {/* Language switch floating */}
       {switchHref && (
         <div className="sticky top-20 z-20 mx-auto flex max-w-3xl justify-end px-4 pt-4">
