@@ -28,7 +28,6 @@ const siteMetadata = {
     ethereum: '0xfc10B4f288Dfcc996EB819021934536095a7Ce90',
     // CLABE real verificada: Santander LikeU de Donovan (2026-11-28).
     // SupportBanner la muestra automáticamente como método bancario.
-    bank: '014180140549984738',
   },
   locale: 'en-US',
   analytics: {
