@@ -56,6 +56,7 @@ export default function GuideDetailPage({ post }) {
               ? [frontMatter.images]
               : [],
             author: frontMatter.author,
+            language: isEs ? 'es-MX' : 'en',
           }),
           buildWebPageEntity({
             title: frontMatter.title,
@@ -64,7 +65,7 @@ export default function GuideDetailPage({ post }) {
           }),
           buildBreadcrumbList([
             { name: isEs ? 'Inicio' : 'Home', path: '/' },
-            { name: 'Guides', path: '/guides' },
+            { name: isEs ? 'Guías' : 'Guides', path: '/guides' },
             { name: frontMatter.title, path: guidePath },
           ]),
         ]}
