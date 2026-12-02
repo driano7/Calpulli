@@ -3,7 +3,7 @@
 // The tracker preserves the referral; the CTA is the real WhatsApp flow.
 import { PageSEO } from '@/components/SEO'
 import PartnerBanner from '@/components/partners/PartnerBanner'
-import { getWhatsAppUrl } from '@/lib/contact'
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
 export default function CustomJourneyPage() {
   return (
@@ -21,7 +21,7 @@ export default function CustomJourneyPage() {
           Podemos conversar sobre un recorrido personalizado: barrio, ritmo, duración y horarios. La disponibilidad y cotización se confirman directamente.
         </p>
         <a
-          href={getWhatsAppUrl("Hola Calpulli CDMX, quiero un Journey a la medida.")}
+          href={buildWhatsAppUrl("Hola Calpulli CDMX, quiero un Journey a la medida.")}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-[#9F0E7F] shadow-lg"
