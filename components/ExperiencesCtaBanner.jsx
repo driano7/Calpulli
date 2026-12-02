@@ -4,6 +4,7 @@
 import Link from '@/components/Link'
 import { useLanguage } from '@/lib/hooks/useLanguage'
 import { ArrowRight, Compass, Phone, Sparkles } from 'lucide-react'
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
 export default function ExperiencesCtaBanner() {
   const { currentLanguage } = useLanguage()
@@ -19,8 +20,7 @@ export default function ExperiencesCtaBanner() {
       cta: 'Explorar Journeys →',
       ctaHref: '/journeys',
       whatsapp: 'Preguntas, acércate a nosotros',
-      whatsappHref:
-        'https://wa.me/525512291607?text=Hola%20Calpulli%20CDMX%2C%20tengo%20preguntas%20sobre%20sus%20tours',
+
     },
     en: {
       badge: 'Tours & Experiences',
@@ -30,10 +30,15 @@ export default function ExperiencesCtaBanner() {
       cta: 'Explore Journeys →',
       ctaHref: '/journeys',
       whatsapp: 'Questions, get in touch with us',
-      whatsappHref:
-        'https://wa.me/525512291607?text=Hello%20Calpulli%20CDMX%2C%20I%20have%20questions%20about%20your%20tours',
+
     },
   }[lang]
+
+  const whatsappHref = buildWhatsAppUrl(
+    isEn
+      ? 'Hello Calpulli CDMX, I have questions about your tours.'
+      : 'Hola Calpulli CDMX, tengo preguntas sobre sus tours.'
+  )
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4">
@@ -156,7 +161,7 @@ export default function ExperiencesCtaBanner() {
               <ArrowRight className="h-4 w-4 font-bold text-black" />
             </Link>
             <a
-              href={content.whatsappHref}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#1eb253] hover:shadow-xl active:scale-95 sm:mt-0"
