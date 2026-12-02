@@ -16,7 +16,7 @@ const siteMetadata = {
   email: 'dnvn@duck.com',
   github: 'https://github.com/driano7',
   instagram: 'https://www.instagram.com/donovan_amx/',
-  instagramCalpulli: 'https://www.instagram.com/calpullicdmx/',
+  instagramCalpulli: 'https://www.instagram.com/calpulli_cdmx/',
   youtube: 'https://www.youtube.com/channel/UC1e6px1jwLN_0alayCCgd7A',
   tiktok: 'https://www.tiktok.com/@donovan_amx',
   twitter: 'https://twitter.com/Donovan_amx',
@@ -38,7 +38,7 @@ const siteMetadata = {
     // pageviews: los agregados quedan en dos proveedores. Apaga el que no
     // quieras vaciando su bandera (no hay que tocar codigo). La analitica
     // first-party del sitio no se activa desde aqui.
-    plausibleDataDomain: 'donovan-amx.vercel.app', // e.g. tailwind-nextjs-starter-blog.vercel.app
+    plausibleDataDomain: new URL(siteUrl).hostname, // derives from canonical site URL
     simpleAnalytics: false, // true or false
     umamiWebsiteId: '', // e.g. 123e4567-e89b-12d3-a456-426614174000
     googleAnalyticsId: 'G-6XT6EFY1BL', // e.g. UA-000000-2 or G-XXXXXXX
