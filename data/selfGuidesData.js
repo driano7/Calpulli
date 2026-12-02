@@ -43,7 +43,7 @@ export const SELF_GUIDES_DATA = [
     ],
     accentColor: '#0E8C7A',
     dockIcon: 'racetrack',
-    image: '/static/images/polanco.jpeg',
+    image: '/static/images/guides/condesa.jpg',
   },
   {
     id: 'centro-palacios',
@@ -133,7 +133,7 @@ export const SELF_GUIDES_DATA = [
     ],
     accentColor: '#7B2BD9',
     dockIcon: 'bridge',
-    image: '/static/images/fridaYDiego/Las-dos-fridas-autorretrato.png',
+    image: '/static/images/guides/chimalistac.jpg',
   },
   {
     id: 'unam-murals',
@@ -163,6 +163,6 @@ export const SELF_GUIDES_DATA = [
     ],
     accentColor: '#F2A03D',
     dockIcon: 'university',
-    image: '/static/images/BestMuseums2/muacc.jpg',
+    image: '/static/images/guides/unam.jpg',
   },
 ]
