@@ -5,7 +5,6 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import siteMetadata from '@/data/siteMetadata'
 import { JOURNEY_SLUGS } from '@/data/journeysData'
 import { getAllLocalPickSlugs } from '@/lib/localPicks'
 import { getSiteUrl } from '@/lib/seo'
