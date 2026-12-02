@@ -70,7 +70,7 @@ export default function App({ Component, pageProps }) {
   const getLayout = Component.getLayout || ((page) => <LayoutWrapper>{page}</LayoutWrapper>)
   return (
     <ThemeProvider attribute="class" defaultTheme={siteMetadata.theme}>
-      <LanguageProvider fallbackLanguage="en">
+      <LanguageProvider fallbackLanguage="es">
         <AuthProvider>
           <AnalyticsProvider
             options={{
