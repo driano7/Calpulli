@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Bitcoin, Landmark, Check, Copy, HeartHandshake } from 'lucide-react'
+import { Bitcoin, Check, Copy, HeartHandshake } from 'lucide-react'
 import siteMetadata from '@/data/siteMetadata'
 import { useLanguage } from '@/lib/hooks/useLanguage'
 
@@ -12,18 +12,14 @@ const DONATION_METHODS = [
     label: 'Bitcoin',
     value: siteMetadata.donations?.bitcoin,
     accent: '#f7931a',
+    network: 'Bitcoin Mainnet',
   },
   {
     id: 'ethereum',
     label: 'Ethereum',
     value: siteMetadata.donations?.ethereum,
     accent: '#627eea',
-  },
-  {
-    id: 'bank',
-    label: null,
-    value: siteMetadata.donations?.bank,
-    accent: '#E4007C',
+    network: 'Ethereum Mainnet',
   },
 ].filter((entry) => Boolean(entry.value))
 
@@ -38,7 +34,7 @@ function EthereumIcon({ className, style }) {
 function MethodIcon({ id, className, style }) {
   if (id === 'bitcoin') return <Bitcoin className={className} style={style} aria-hidden />
   if (id === 'ethereum') return <EthereumIcon className={className} style={style} />
-  return <Landmark className={className} style={style} aria-hidden />
+  return null
 }
 
 function DonationQR({ value, size = 92 }) {
@@ -228,10 +224,11 @@ export default function SupportBanner() {
                 <MethodIcon id={method.id} className="h-5 w-5" style={{ color: method.accent }} />
               </span>
               <span className="text-sm font-semibold uppercase tracking-[0.25em] text-white/80">
-                {method.label ?? (method.id === 'bank' ? st('bank', 'Bank account') : method.label)}
+                {method.label}
               </span>
             </div>
 
+            <span className="text-xs text-white/70">{method.network}</span>
             <DonationQR value={method.value} size={104} />
 
             <div className="flex w-full flex-col gap-2">
