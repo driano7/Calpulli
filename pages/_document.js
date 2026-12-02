@@ -3,7 +3,7 @@ class MyDocument extends Document {
   //Aquí se cambian los logos de la tab en la parte de favicons
   render() {
     return (
-      <Html lang="en" className="scroll-smooth">
+      <Html lang="es" className="scroll-smooth">
         <Head>
           <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png" />
           <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/jaguarBaja.png" />
