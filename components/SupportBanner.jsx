@@ -124,7 +124,7 @@ function useStepReveal(itemCount) {
 
 export default function SupportBanner() {
   const [copied, setCopied] = useState(null)
-  const { t } = useLanguage()
+  const { t, currentLanguage } = useLanguage()
   const totalSteps = 1 + DONATION_METHODS.length + 1
   const { registerRef, visibleCount } = useStepReveal(totalSteps)
 
@@ -202,6 +202,11 @@ export default function SupportBanner() {
               'note',
               'Your contribution goes directly to the team to fund experience improvements.'
             )}
+          </p>
+          <p className="max-w-lg text-xs leading-relaxed text-white/70">
+            {currentLanguage === 'es'
+              ? 'Las direcciones cripto son públicas. Verifica la red y la dirección antes de enviar; las transferencias no se pueden revertir.'
+              : 'Crypto addresses are public. Verify the network and address before sending; transfers cannot be reversed.'}
           </p>
         </div>
 
