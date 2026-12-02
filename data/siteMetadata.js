@@ -16,6 +16,7 @@ const siteMetadata = {
   email: 'dnvn@duck.com',
   github: 'https://github.com/driano7',
   instagram: 'https://www.instagram.com/donovan_amx/',
+  instagramCalpulli: 'https://www.instagram.com/calpullicdmx/',
   youtube: 'https://www.youtube.com/channel/UC1e6px1jwLN_0alayCCgd7A',
   tiktok: 'https://www.tiktok.com/@donovan_amx',
   twitter: 'https://twitter.com/Donovan_amx',
