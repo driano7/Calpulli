@@ -1,14 +1,15 @@
 // MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
 // Brand constants for Calpulli CDMX
+import contactMetadata from '@/data/contactMetadata'
 
 export const BRAND = {
   name: 'Calpulli CDMX',
   shortName: 'Calpulli',
   domain: 'calpulli-cdmx.com',
   email: 'hola@calpulli-cdmx.com',
-  whatsapp: '+52 55 1229 1607',
-  instagram: 'https://www.instagram.com/calpulli_cdmx/',
-  whatsappUrl: 'https://wa.me/525512291607',
+  whatsapp: contactMetadata.whatsappPhone,
+  instagram: contactMetadata.instagramUrl,
+  whatsappUrl: contactMetadata.whatsappUrl,
   description: 'Tours y experiencias auténticas en Ciudad de México',
   descriptionShort: 'Tours auténticos en CDMX',
   tagline: 'El abrazo de la ciudad que amamos',
@@ -19,8 +20,8 @@ export const BRAND = {
     gradientHover: 'from-orange-500 to-orange-600',
   },
   social: {
-    instagram: 'https://www.instagram.com/calpulli_cdmx/',
-    whatsapp: 'https://wa.me/525512291607',
+    instagram: contactMetadata.instagramUrl,
+    whatsapp: contactMetadata.whatsappUrl,
     email: 'mailto:hola@calpulli-cdmx.com',
   },
   seo: {
