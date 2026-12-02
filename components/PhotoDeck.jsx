@@ -27,6 +27,7 @@ const PAIRS = {
   revolucion: {
     id: 'revolucion',
     name: 'Monumento a la Revolución',
+    nameEn: 'Revolution Monument',
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Monumento_a_la_revoluci%C3%B3n2017.jpg/960px-Monumento_a_la_revoluci%C3%B3n2017.jpg',
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Toma_a%C3%A9rea_nocturna_del_Monumento_a_la_Revoluci%C3%B3n_4.jpg/960px-Toma_a%C3%A9rea_nocturna_del_Monumento_a_la_Revoluci%C3%B3n_4.jpg',
@@ -36,6 +37,7 @@ const PAIRS = {
   angel: {
     id: 'angel',
     name: 'Ángel de la Independencia',
+    nameEn: 'Angel of Independence',
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Angel_de_la_independencia170409.jpg/960px-Angel_de_la_independencia170409.jpg',
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Angel_de_la_idependencia.jpg/960px-Angel_de_la_idependencia.jpg',
@@ -45,6 +47,7 @@ const PAIRS = {
   unam: {
     id: 'unam',
     name: 'Biblioteca Central · UNAM',
+    nameEn: 'UNAM Central Library',
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Im%C3%A1genes_a%C3%A9reas_de_la_Biblioteca_Central_de_la_UNAM_1.jpg/960px-Im%C3%A1genes_a%C3%A9reas_de_la_Biblioteca_Central_de_la_UNAM_1.jpg',
     night:
       'https://upload.wikimedia.org/wikipedia/commons/e/eb/Biblioteca_Central_UNAM_de_noche.jpg',
@@ -54,6 +57,7 @@ const PAIRS = {
   bellas: {
     id: 'bellas',
     name: 'Palacio de Bellas Artes',
+    nameEn: 'Palace of Fine Arts',
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Palacio_de_Bellas_Artes%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-13%2C_DD_40.jpg/960px-Palacio_de_Bellas_Artes%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-13%2C_DD_40.jpg',
     night: '/static/images/bellas.jpeg',
     dur: '0.95s',
@@ -72,6 +76,7 @@ const PAIRS = {
   latino: {
     id: 'latino',
     name: 'Torre Latinoamericana',
+    nameEn: 'Latin American Tower',
     day: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Torre_Latinoamericana_from_Alameda_Central_promenade.jpg/960px-Torre_Latinoamericana_from_Alameda_Central_promenade.jpg',
     night:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/8_horas_5_minutos_en_la_torre_latinoamericana%2C_D.F..jpg/960px-8_horas_5_minutos_en_la_torre_latinoamericana%2C_D.F..jpg',
