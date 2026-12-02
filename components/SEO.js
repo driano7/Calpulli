@@ -93,8 +93,16 @@ export const BlogSEO = ({
   url,
   images = [],
   canonicalUrl,
+  alternateSlug,
+  lang,
+  slug,
 }) => {
   const router = useRouter()
+  const currentPath = canonicalUrl || `/blog/${slug || router.asPath.replace(/^\\/blog\\//, '')}`
+  const alternatePath = alternateSlug ? `/blog/${alternateSlug}` : null
+  const isEs = lang === 'es' || (typeof lang === 'string' && lang.startsWith('es-'))
+  const esPath = alternatePath ? (isEs ? currentPath : alternatePath) : null
+  const enPath = alternatePath ? (isEs ? alternatePath : currentPath) : null
   let imagesArr =
     images.length === 0
       ? [siteMetadata.socialBanner]
@@ -132,6 +140,13 @@ export const BlogSEO = ({
         canonicalUrl={canonicalUrl}
       />
       <Head>
+        {alternatePath && esPath && enPath && (
+          <>
+            <link rel="alternate" hrefLang="es-MX" href={buildCanonicalUrl(esPath)} />
+            <link rel="alternate" hrefLang="en" href={buildCanonicalUrl(enPath)} />
+            <link rel="alternate" hrefLang="x-default" href={buildCanonicalUrl(enPath)} />
+          </>
+        )}
         {date && <meta property="article:published_time" content={new Date(date).toISOString()} />}
         {lastmod && (
           <meta property="article:modified_time" content={new Date(lastmod).toISOString()} />
