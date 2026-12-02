@@ -45,7 +45,7 @@
       "priceCurrency": "MXN",
       "isFree": true,
       "isBookable": false,
-      "image": "/static/images/polanco.jpeg",
+      "image": "/static/images/guides/condesa.jpg",
       "accentColor": "#0E8C7A",
       "relations": {
         "neighborhoods": [
@@ -174,7 +174,7 @@
       "priceCurrency": "MXN",
       "isFree": true,
       "isBookable": false,
-      "image": "/static/images/fridaYDiego/Las-dos-fridas-autorretrato.png",
+      "image": "/static/images/guides/chimalistac.jpg",
       "accentColor": "#7B2BD9",
       "relations": {
         "neighborhoods": [
@@ -218,7 +218,7 @@
       "priceCurrency": "MXN",
       "isFree": true,
       "isBookable": false,
-      "image": "/static/images/BestMuseums2/muacc.jpg",
+      "image": "/static/images/guides/unam.jpg",
       "accentColor": "#F2A03D",
       "relations": {
         "neighborhoods": [
