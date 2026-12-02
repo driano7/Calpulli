@@ -8,8 +8,9 @@ import matter from 'gray-matter'
 import siteMetadata from '@/data/siteMetadata'
 import { JOURNEY_SLUGS } from '@/data/journeysData'
 import { getAllLocalPickSlugs } from '@/lib/localPicks'
+import { getSiteUrl } from '@/lib/seo'
 
-const SITE = (siteMetadata.siteUrl || 'https://donovan-amx.vercel.app').replace(/\/+$/, '')
+const SITE = getSiteUrl()
 
 function listFilesRecursive(dir, exts = ['.mdx', '.md']) {
   const out = []
@@ -26,6 +27,7 @@ function lastmodOf(file) {
   try {
     const { data } = matter(fs.readFileSync(file, 'utf8'))
     if (data?.draft === true) return null
+    if (data?.lastmod) return new Date(data.lastmod).toISOString().slice(0, 10)
     if (data?.date) return new Date(data.date).toISOString().slice(0, 10)
     return fs.statSync(file).mtime.toISOString().slice(0, 10)
   } catch {
@@ -46,7 +48,6 @@ export default function Sitemap() {
 
 export async function getServerSideProps({ res }) {
   const root = process.cwd()
-  const today = new Date().toISOString().slice(0, 10)
   const urls = []
 
   // Rutas estáticas canónicas (sin redirects ni zonas privadas)
@@ -61,14 +62,14 @@ export async function getServerSideProps({ res }) {
     '/about',
     '/pricing',
   ]) {
-    urls.push({ loc: `${SITE}${route === '/' ? '' : route}`, lastmod: today })
+    urls.push({ loc: `${SITE}${route === '/' ? '' : route}` })
   }
 
   // La seccion /tours se retiro: sus URLs redirigen a /journeys.
 
   // Journeys (detalle /journeys/<slug> desde el registro de journeysData).
   for (const slug of JOURNEY_SLUGS) {
-    urls.push({ loc: `${SITE}/journeys/${slug}`, lastmod: today })
+    urls.push({ loc: `${SITE}/journeys/${slug}` })
   }
 
   // Guides (data/guides/*.mdx, sin drafts)
@@ -81,19 +82,22 @@ export async function getServerSideProps({ res }) {
 
   // Maps (content/maps/*.mdx: base + .en — el slug es la base sin sufijo de idioma)
   const mapsDir = path.join(root, 'content', 'maps')
-  const mapSlugs = new Set()
+  const mapLastmod = new Map()
   for (const file of listFilesRecursive(mapsDir)) {
     const raw = slugFromFile(mapsDir, file).replace(/\.(en|es)$/, '')
-    if (lastmodOf(file)) mapSlugs.add(raw)
+    const lastmod = lastmodOf(file)
+    if (!lastmod) continue
+    const previous = mapLastmod.get(raw)
+    if (!previous || lastmod > previous) mapLastmod.set(raw, lastmod)
   }
-  for (const slug of mapSlugs) {
-    urls.push({ loc: `${SITE}/maps/${slug}`, lastmod: today })
+  for (const [slug, lastmod] of mapLastmod) {
+    urls.push({ loc: `${SITE}/maps/${slug}`, lastmod })
   }
 
   // Local picks (slugs vía lib/localPicks, hyphen-aware)
   try {
     for (const slug of getAllLocalPickSlugs()) {
-      urls.push({ loc: `${SITE}/local/${slug}`, lastmod: today })
+      urls.push({ loc: `${SITE}/local/${slug}` })
     }
   } catch {
     /* sin picks: se omite sin romper el sitemap */
@@ -110,7 +114,7 @@ export async function getServerSideProps({ res }) {
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n') +
+    urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n') +
     `\n</urlset>`
 
   res.setHeader('Content-Type', 'text/xml')
