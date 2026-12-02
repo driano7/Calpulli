@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Bitcoin, Check, Copy, HeartHandshake } from 'lucide-react'
 import siteMetadata from '@/data/siteMetadata'
 import { useLanguage } from '@/lib/hooks/useLanguage'
+import { getWhatsAppUrl } from '@/lib/contact'
 
 const DONATION_METHODS = [
   {
@@ -279,7 +280,7 @@ export default function SupportBanner() {
             )}
           </span>
           <a
-            href="https://wa.me/525512291607"
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold text-white underline underline-offset-2 transition hover:text-white/80"
