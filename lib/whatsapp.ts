@@ -65,20 +65,20 @@ export function getWhatsAppMessage(pathname: string, lang: WhatsAppLang | string
 
     if (slug === 'luchas') {
       return t(
-        'Hola, quiero información del Journey de Luchas (Arena México / Arena Coliseo): funciones, horarios, punto de encuentro y cómo reservar.',
-        'Hi, I would like information about the Luchas Journey (Arena Mexico / Arena Coliseo): shows, schedules, meeting point and how to book.',
-        'Bonjour, je voudrais des informations sur le Journey de Luchas (Arena Mexico / Arena Coliseo): spectacles, horaires, point de rendez-vous et comment réserver.',
-        "Ciao, vorrei informazioni sul Journey di Luchas (Arena Mexico / Arena Coliseo): spettacoli, orari, punto d'incontro e come prenotare.",
-        'Olá, gostaria de informações sobre o Journey de Luchas (Arena México / Arena Coliseo): funções, horários, ponto de encontro e como reservar.'
+        'Hola, quiero información de la ruta editorial de Luchas (Arena México / Arena Coliseo) y cómo explorarla por mi cuenta.',
+        'Hi, I would like information about the Luchas editorial route (Arena Mexico / Arena Coliseo) and how to explore it independently.',
+        'Bonjour, je voudrais des informations sur l’itinéraire éditorial de Luchas (Arena Mexico / Arena Coliseo) et comment le découvrir par moi-même.',
+        "Ciao, vorrei informazioni sul percorso editoriale di Luchas (Arena Mexico / Arena Coliseo) e su come esplorarlo autonomamente.",
+        'Olá, gostaria de informações sobre a rota editorial de Luchas (Arena México / Arena Coliseo) e como explorá-la por conta própria.'
       )
     }
     if (journey) {
       return t(
-        `Hola, quiero información del Journey "${journey.es}": qué incluye, horarios y cómo reservar.`,
-        `Hi, I would like information about the "${journey.en}" Journey: what it includes, schedules and how to book.`,
-        `Bonjour, je voudrais des informations sur le Journey "${journey.fr}": quoi inclut-il, horaires et comment réserver.`,
-        `Ciao, vorrei informazioni sul Journey "${journey.it}": cosa include, orari e come prenotare.`,
-        `Olá, gostaria de informações sobre o Journey "${journey.pt}": o que inclui, horários e como reservar.`
+        `Hola, quiero información de la ruta editorial "${journey.es}" y sugerencias para recorrerla por mi cuenta.`,
+        `Hi, I would like information about the "${journey.en}" editorial route and tips for exploring it independently.`,
+        `Bonjour, je voudrais des informations sur l’itinéraire éditorial "${journey.fr}" et des conseils pour le découvrir.`,
+        `Ciao, vorrei informazioni sul percorso editoriale "${journey.it}" e suggerimenti per esplorarlo.`,
+        `Olá, gostaria de informações sobre a rota editorial "${journey.pt}" e dicas para explorá-la.`
       )
     }
     return t(
