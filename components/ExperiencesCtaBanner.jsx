@@ -13,31 +13,31 @@ export default function ExperiencesCtaBanner() {
 
   const content = {
     es: {
-      badge: 'Tours & Experiencias',
-      title: '¿Listo para vivir la ciudad en persona?',
+      badge: 'Explora CDMX',
+      title: '¿Quieres vivir la ciudad en persona?',
       description:
-        'Explora nuestras experiencias inmersivas, rutas gastronómicas de barrio y tours privados guiados en la CDMX.',
+        'Explora rutas editoriales o pregunta por una experiencia privada a la medida. Disponibilidad y precio se confirman directamente.',
       cta: 'Explorar Journeys →',
       ctaHref: '/journeys',
-      whatsapp: 'Preguntas, acércate a nosotros',
+      whatsapp: 'Experiencias a la medida',
 
     },
     en: {
-      badge: 'Tours & Experiences',
-      title: 'Ready to experience the city in person?',
+      badge: 'Explore CDMX',
+      title: 'Want to experience the city in person?',
       description:
-        'Explore our immersive experiences, neighborhood food routes and private guided tours in CDMX.',
+        'Explore editorial routes or ask about a custom private experience. Availability and pricing are confirmed directly.',
       cta: 'Explore Journeys →',
       ctaHref: '/journeys',
-      whatsapp: 'Questions, get in touch with us',
+      whatsapp: 'Custom experiences',
 
     },
   }[lang]
 
   const whatsappHref = buildWhatsAppUrl(
     isEn
-      ? 'Hello Calpulli CDMX, I have questions about your tours.'
-      : 'Hola Calpulli CDMX, tengo preguntas sobre sus tours.'
+      ? 'Hello Calpulli CDMX, I have questions about a custom experience.'
+      : 'Hola Calpulli CDMX, tengo preguntas sobre una experiencia a la medida.'
   )
 
   return (
