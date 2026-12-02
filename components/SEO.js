@@ -41,10 +41,8 @@ export const PageSEO = ({
   ogType = 'website',
 }) => {
   const ogImageUrl = ogImage
-    ? ogImage.startsWith('http')
-      ? ogImage
-      : siteMetadata.siteUrl + ogImage
-    : siteMetadata.siteUrl + siteMetadata.socialBanner
+    ? buildCanonicalUrl(ogImage)
+    : buildCanonicalUrl(siteMetadata.socialBanner
   const twImageUrl = ogImageUrl
   return (
     <>
@@ -62,8 +60,8 @@ export const PageSEO = ({
 }
 
 export const TagSEO = ({ title, description }) => {
-  const ogImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
-  const twImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
+  const ogImageUrl = buildCanonicalUrl(siteMetadata.socialBanner)
+  const twImageUrl = ogImageUrl
   const router = useRouter()
   return (
     <>
@@ -79,7 +77,7 @@ export const TagSEO = ({ title, description }) => {
           rel="alternate"
           type="application/rss+xml"
           title={`${description} - RSS feed`}
-          href={`${siteMetadata.siteUrl}${router.asPath}/feed.xml`}
+          href={buildCanonicalUrl(`${router.asPath}/feed.xml`)}
         />
       </Head>
     </>
@@ -107,7 +105,7 @@ export const BlogSEO = ({
   const featuredImages = imagesArr.map((img) => {
     return {
       '@type': 'ImageObject',
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
+      url: buildCanonicalUrl(img),
     }
   })
 
