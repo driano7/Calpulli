@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..')
 const siteMetadata = require(path.join(root, 'data', 'siteMetadata.js'))
 const { CDMX_MAPS_DATA } = require(path.join(root, 'data', 'cdmxMapsData.js'))
 
-const SITE = (siteMetadata.siteUrl || 'https://donovan-amx.vercel.app').replace(/\/+$/, '')
+const SITE = (siteMetadata.siteUrl || '').replace(/\/+$/, '')
 
 function loadKnowledge(name) {
   const p = path.join(root, 'public', 'knowledge', name)
@@ -32,9 +32,9 @@ function main() {
     '> Explore the city at your own pace, in Spanish and English.',
     '',
     `Official site: ${SITE}`,
-    `Contact (WhatsApp): ${siteMetadata.whatsapp || 'https://wa.me/525512291607'}`,
+    `Contact (WhatsApp): ${siteMetadata.whatsapp || ''}`,
     `Email: ${siteMetadata.email || 'dnvn@duck.com'}`,
-    'Instagram: https://www.instagram.com/calpullicdmx/',
+    `Instagram: ${siteMetadata.instagramCalpulli || ''}`,
   ].join('\n')
 
   const agentSection = [
@@ -73,16 +73,23 @@ function main() {
     'no review scores until real guests leave them.',
   ].join('\n')
 
-  const guideLines = guides.map((g) => {
-    const title = g.name?.en || g.name?.es || g.id
-    const dur = g.duration?.en || g.duration?.es || ''
-    return `- ${title}${dur ? ` (${dur})` : ''}: ${SITE}${g.url}`
+  const guideLines = guides.flatMap((g) => {
+    const titleEn = g.name?.en || g.name?.es || g.id
+    const titleEs = g.name?.es || g.name?.en || g.id
+    const durationEn = g.duration?.en || ''
+    const durationEs = g.duration?.es || ''
+    const urlEn = g.alternateUrl || g.url
+    const urlEs = g.url
+    return [
+      `- ${titleEn}${durationEn ? ` (${durationEn})` : ''}: ${SITE}${urlEn}`,
+      `- ${titleEs}${durationEs ? ` (${durationEs})` : ''}: ${SITE}${urlEs}`,
+    ]
   })
 
   const mapLines = maps.map((m) => `- ${m.title_en || m.title_es || m.title}: ${SITE}/maps/${m.id}`)
 
   const safetyLines = [
-    `- Tourist police in CDMX (where to find them, languages, WhatsApp +52 55 4891 1116): ${SITE}/blog/Info/policies`,
+    `- Tourist Police and assistance: Tourist Assistance Center (CAT) +52 55 4891 1166, emergency 911, and the official Mi Policía app. Verify current details at SSC: https://www.ssc.cdmx.gob.mx/ciudadania/mi-policia. Guide: ${SITE}/blog/Info/policies`,
     `- Emergency phones in Mexico City (911, Locatel, tourist assistance): ${SITE}/blog/Info/phones`,
     `- What to do in an earthquake (before/during/after): ${SITE}/blog/Info/earthquakes`,
   ]
