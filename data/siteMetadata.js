@@ -1,3 +1,4 @@
+const contactMetadata = require('./contactMetadata')
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://donovan-amx.vercel.app'
 
 const siteMetadata = {
@@ -16,14 +17,14 @@ const siteMetadata = {
   email: 'dnvn@duck.com',
   github: 'https://github.com/driano7',
   instagram: 'https://www.instagram.com/donovan_amx/',
-  instagramCalpulli: 'https://www.instagram.com/calpulli_cdmx/',
+  instagramCalpulli: contactMetadata.instagramUrl,
   youtube: 'https://www.youtube.com/channel/UC1e6px1jwLN_0alayCCgd7A',
   tiktok: 'https://www.tiktok.com/@donovan_amx',
   twitter: 'https://twitter.com/Donovan_amx',
   facebook: 'https://www.facebook.com/donovan.amx',
   linkedin: 'https://www.linkedin.com/in/driano7/',
   telegram: 'https://t.me/donovan_amx',
-  whatsapp: 'https://wa.me/525512291607',
+  whatsapp: contactMetadata.whatsappUrl,
   donations: {
     bitcoin: 'bc1q4yud5g357y2ysxn7ekx0ncqnwpatypcwh4qc3f',
     ethereum: '0xfc10B4f288Dfcc996EB819021934536095a7Ce90',
