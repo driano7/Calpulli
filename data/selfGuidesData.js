@@ -4,13 +4,13 @@ export const GUIDES_PAGE_HEADER = {
     badge: '5 Journeys de Cultura Fácil',
     title: 'Recorre la CDMX a tu ritmo: cultura fácil, sin guía',
     description:
-      'Cinco recorridos autoguiados para curiosos de 60 a 90 minutos. Contexto ligero, datos que se cuentan, y ruta clara para caminar solo con tu celular.',
+      'Cinco recorridos autoguiados para curiosos. Contexto ligero, datos que se cuentan y rutas claras para explorar con tu celular.',
   },
   en: {
     badge: '5 Easy Culture Journeys',
     title: 'Explore CDMX at your pace: easy culture, no guide needed',
     description:
-      'Five self-guided walks (60–90 min) for the curious. Light context, story-worthy facts, and a clear step-by-step route you can follow with just your phone.',
+      'Five self-guided walks for curious travelers. Light context, story-worthy facts and routes you can follow with your phone.',
   },
 }
 
