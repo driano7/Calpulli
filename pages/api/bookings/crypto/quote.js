@@ -13,6 +13,7 @@ import { WALLETS } from '@/lib/crypto/addresses'
 import { isCryptoAsset } from '@/lib/crypto/tokens'
 import { getMxnRate, quoteAmount } from '@/lib/crypto/rates'
 import { createQuote, computeFiatTotal, fingerprintItems } from '@/lib/crypto/quotes'
+import { getEditorialJourneyItems, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 import { fetchLnurlPayParams, requestLnInvoice } from '@/lib/crypto/lightning'
 import { resolvePartnerForRequest } from '@/lib/partners'
 
@@ -51,6 +52,10 @@ export default async function handler(req, res) {
   }
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: en ? 'Empty cart' : 'No hay reservas por cotizar' })
+  }
+
+  if (getEditorialJourneyItems(items).length > 0) {
+    return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[en ? 'en' : 'es'] })
   }
 
   const wallet = WALLETS.find((w) => w.network === network)
