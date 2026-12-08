@@ -421,9 +421,7 @@ export function CentroJourney() {
       </div>
       <DetailToggle
         accent={TALAVERA}
-        price={journey.price}
         isEs={isEs}
-        journeySlug={journey.slug}
       />
     </JourneyDetailProvider>
   )
