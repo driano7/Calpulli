@@ -15,14 +15,9 @@ const getBaseUrl = (req) => {
   return process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 }
 
-// Precios servidor-side a partir de data/journeysData.js (MXN). El cliente
-// puede mandar su propio price, pero el cobro se calcula contra esta fuente
-// de verdad: el precio se calcula aqui, en el servidor; el cliente no puede
-// mandarlo.
-// SELLADO (auditoría 2026-11-09): este endpoint ya NO resuelve precios del
-// catálogo mock data/toursData.js (tours ficticios con precios USD y ratings
-// inventados). Un id de ese catálogo cae en la validación de "precio no
-// encontrado" (400). Solo se cobran journeys reales.
+// Endpoint heredado de checkout. Los Journeys editoriales se rechazan
+// explícitamente en el handler: ya no son productos reservables ni tienen precio.
+
 const priceFor = (experienceId) => {
   const journey = JOURNEYS.find((j) => j.experience === String(experienceId))
   return journey?.price ?? 0
