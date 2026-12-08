@@ -37,6 +37,7 @@ const corruptedSpanish = [
   ['Arabic text residue', /الأسئلة/],
   ['English fragment "ducts"', /\bducts\b/i],
   ['English fragment "thicken"', /\bthicken\b/i],
+  ['English phrase "mashed-ups"', /mashed-ups/i],
   ['English fragment "metabolite"', /\bmetabolite\b/i],
   ['English fragment "por gravity"', /por\s+gravity/i],
   ['Malformed "fontbrería"', /fontbrería/i],
@@ -74,6 +75,9 @@ if (/Reserva por|Book for|checkout\?journey|journeySlug|price\s*\??:/.test(toggl
 const knowledgePath = path.join(root, 'public', 'knowledge', 'journeys.json')
 if (fs.existsSync(knowledgePath)) {
   const knowledge = JSON.parse(fs.readFileSync(knowledgePath, 'utf8'))
+  if (/el\s+tender\b/i.test(JSON.stringify(knowledge))) {
+    fail('journeys.json: English word tender remains in Spanish Journey content')
+  }
   for (const journey of knowledge.data || []) {
     if (journey.isBookable !== false) {
       fail(`journeys.json:${journey.id}: editorial Journey must have isBookable=false`)
