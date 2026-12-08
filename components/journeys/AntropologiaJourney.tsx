@@ -276,9 +276,7 @@ export function AntropologiaJourney() {
       </div>
       <DetailToggle
         accent={TALAVERA}
-        price={journey.price}
         isEs={isEs}
-        journeySlug={journey.slug}
       />
     </JourneyDetailProvider>
   )
