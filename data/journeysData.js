@@ -11,7 +11,7 @@
  *
  * ---------------------------------------------------------------------------
  * ESTADO: SÓLO BASE TÉCNICA.
- * Los seis Journeys existen como identidad y estructura, pero el contenido
+ * Los siete Journeys existen como identidad y estructura, pero el contenido
  * narrativo, los Moments, los Steps, las fotografías y la asignación de colores
  * están PENDIENTES. No se ha inventado nada.
  * ---------------------------------------------------------------------------
@@ -60,7 +60,7 @@
  */
 
 /**
- * Los seis Journeys editoriales. `moments: []` y `accents: []` a propósito:
+ * Los siete Journeys editoriales. `moments: []` y `accents: []` a propósito:
  * el contenido llega en fases posteriores, no se completa con material inventado.
  */
 import { CHAPULTEPEC_JOURNEY } from './journeys/chapultepec'
