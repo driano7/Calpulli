@@ -32,13 +32,12 @@ import { captureAcquisitionChannel, getAcquisitionChannel } from '@/lib/booking/
 import { GuestPeopleField, MAX_GUESTS } from '@/components/checkout/GuestPeopleField'
 import { CountrySearchSelect } from '@/components/checkout/CountrySearchSelect'
 import { JourneyDateTimePicker } from '@/components/checkout/JourneyDateTimePicker'
-import { JOURNEYS } from '@/data/journeysData'
+import { isEditorialJourneyId, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 import PartnerBanner from '@/components/partners/PartnerBanner'
 import PartnerPrice from '@/components/partners/PartnerPrice'
 import { usePartnerReferral } from '@/lib/partners/usePartnerReferral'
 import { clearStoredReferral, saveReferral, getDiscountedPrice } from '@/lib/partners/client'
 
-const EDITORIAL_JOURNEY_IDS = new Set(JOURNEYS.map((journey) => journey.id))
 
 /** Resta horas a un string HH:MM (para calcular 2h antes de una función). */
 function subtractHours(time, hours) {
@@ -53,12 +52,9 @@ export default function CheckoutPage() {
   const { user, token, isLoading } = useAuth()
   const { t, currentLanguage } = useLanguage()
   const locale = currentLanguage === 'es' ? 'es' : 'en'
-  const editorialJourneyCartMessage =
-    locale === 'es'
-      ? 'Los Journeys son rutas editoriales y no se pueden reservar. Los quitamos del carrito.'
-      : 'Journeys are editorial routes and cannot be booked. We removed them from your cart.'
+  const editorialJourneyCartMessage = EDITORIAL_JOURNEY_MESSAGE[locale]
   const hasEditorialJourneyInCart = items.some((item) =>
-    EDITORIAL_JOURNEY_IDS.has(item.experienceId)
+    isEditorialJourneyId(item.experienceId)
   )
   const isGuest = !isLoading && !user
   const partnerReferral = usePartnerReferral()
@@ -146,9 +142,7 @@ export default function CheckoutPage() {
 
   // Retirar del carrito cualquier Journey editorial heredado de una sesión anterior.
   useEffect(() => {
-    const staleEditorialItems = items.filter((item) =>
-      EDITORIAL_JOURNEY_IDS.has(item.experienceId)
-    )
+    const staleEditorialItems = items.filter((item) => isEditorialJourneyId(item.experienceId))
     if (staleEditorialItems.length === 0) return
 
     staleEditorialItems.forEach((item) => removeItem(item.lineId))
