@@ -99,7 +99,7 @@ export function CentroJourney() {
 
           <div className="mx-auto w-full max-w-5xl px-6 pb-20 pt-32">
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]"
@@ -108,7 +108,7 @@ export function CentroJourney() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 26 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduced ? 0 : 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-3xl font-serif text-4xl font-black leading-[1.05] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl"
@@ -117,7 +117,7 @@ export function CentroJourney() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduced ? 0 : 0.8, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 max-w-2xl text-lg leading-relaxed text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.6)]"
@@ -126,7 +126,7 @@ export function CentroJourney() {
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: reduced ? 0 : 0.8, delay: 0.36 }}
               className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]"
