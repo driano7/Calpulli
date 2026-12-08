@@ -54,7 +54,6 @@ export function JourneyStep({
   pending,
   pending_en,
   isEs = true,
-  pending_en,
   progressiveObserve = false,
   accent = 'var(--j1)',
   emphasisAccent = 'var(--j2)',
