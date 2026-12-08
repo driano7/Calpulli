@@ -38,6 +38,7 @@ import {
   attributionMetaFromRequest,
 } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
+import { getEditorialJourneyItems, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 
 export const config = { runtime: 'nodejs' }
 
@@ -84,6 +85,10 @@ export default async function handler(req, res) {
   }
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'No hay reservas por confirmar' })
+  }
+
+  if (getEditorialJourneyItems(items).length > 0) {
+    return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
   }
 
   const wallet = WALLETS.find((w) => w.network === network)
