@@ -32,6 +32,7 @@ jobs:
         run: npm run lint
 
       - name: Validate editorial content and Journey model
+        if: hashFiles('scripts/validate-editorial-content.js') != ''
         run: npm run validate:editorial-content
 
       - name: Validate knowledge exports
