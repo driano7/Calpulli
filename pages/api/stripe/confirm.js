@@ -19,6 +19,7 @@ import {
   attributionMetaFromRequest,
 } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
+import { getEditorialJourneyItems, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 
 function bearerToken(req) {
   const header = req.headers.authorization
@@ -224,6 +225,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Falta session_id' })
   }
 
+  if (getEditorialJourneyItems(items).length > 0) {
+    return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
+  }
+
   // Límite de fecha Lucha (server-side)
   if (Array.isArray(items)) {
     for (const item of items) {
@@ -360,6 +365,10 @@ export default async function handler(req, res) {
     }
     if (parsedItems.length === 0) {
       return res.status(400).json({ error: 'No hay items en la sesión' })
+    }
+
+    if (getEditorialJourneyItems(parsedItems).length > 0) {
+      return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
     }
 
     const customerEmail =
