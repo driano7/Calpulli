@@ -4,7 +4,6 @@
 // ?ref=hostal-mx links with guest discount + partner commission.
 import { turso } from '../turso'
 import { tours } from '../../data/toursData'
-import { JOURNEYS } from '../../data/journeysData'
 import { MXN_PER_USD } from '../currency'
 import {
   normalizeSlug,
@@ -155,15 +154,14 @@ export function ensurePartnerSchema(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Price source of truth (mirrors pages/api/stripe/checkout.js priceFor)
+// Price source of truth for the legacy commercial tours catalog. Editorial Journeys are not products.
 // ---------------------------------------------------------------------------
 
 export function priceForExperience(experienceId: unknown): number {
   const id = String(experienceId ?? '')
   const tour = (tours as any[]).find((t) => t.id === id)
   if (tour) return Math.round(Number(tour.price || 0) * MXN_PER_USD)
-  const journey = (JOURNEYS as any[]).find((j) => String(j.experience) === id || j.id === id)
-  return Number(journey?.price ?? 0) || 0
+  return 0
 }
 
 // ---------------------------------------------------------------------------
