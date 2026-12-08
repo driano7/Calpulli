@@ -15,10 +15,11 @@ interface JourneyStepProps {
   /** Acostumbra a abrirse el primero para no mostrar una página vacía. */
   defaultOpen?: boolean
   /**
-   * Recurso que falta y hay que documentar (por ejemplo, un par de fotos
-   * históricas verificadas). Se muestra dentro del Step, no oculta nada.
+   * Nota editorial para información que todavía se está contrastando.
    */
   pending?: string
+  pending_en?: string
+  isEs?: boolean
   /** Los "que observar" entran uno a uno al abrirse el Step. */
   progressiveObserve?: boolean
   /**
@@ -52,6 +53,7 @@ export function JourneyStep({
   defaultOpen = false,
   pending,
   pending_en,
+  isEs = true,
   progressiveObserve = false,
   accent = 'var(--j1)',
   emphasisAccent = 'var(--j2)',
@@ -146,8 +148,8 @@ export function JourneyStep({
 
           {pending && (
             <p className="mt-4 rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-500 dark:border-white/15 dark:bg-zinc-900/40 dark:text-zinc-400">
-              <span className="font-semibold">Recurso pendiente: </span>
-              {pending}
+              <span className="font-semibold">{isEs ? 'Nota editorial: ' : 'Editorial note: '}</span>
+              {(isEs ? pending : pending_en) || pending}
             </p>
           )}
 

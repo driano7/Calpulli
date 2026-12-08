@@ -259,9 +259,7 @@ export function JamaicaJourney() {
 
         <DetailToggle
           accent={TALAVERA}
-          price={journey.price}
           isEs={isEs}
-          journeySlug={journey.slug}
         />
       </div>
     </JourneyDetailProvider>

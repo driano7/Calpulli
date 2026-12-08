@@ -383,9 +383,7 @@ export function LuchasJourney() {
 
         <DetailToggle
           accent={TERRACOTA}
-          price={journey.price}
           isEs={isEs}
-          journeySlug={journey.slug}
         />
       </div>
     </JourneyDetailProvider>

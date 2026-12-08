@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from '@/lib/utils/useSyncExternalStoreCompat'
+import { isEditorialJourneyId } from '@/lib/journeys/editorialPolicy'
 
 export interface CartTourItem {
   lineId: string
@@ -49,13 +50,9 @@ const STORAGE_VERSION_KEY = 'calpulli_cart_version'
 const STORAGE_VERSION = '2'
 
 /**
- * El carrito guarda SIEMPRE pesos mexicanos.
- *
- * Los tours guardan su precio en dolares (data/toursData.js es la fuente) y
- * los journeys ya estan en pesos. Si se mezclaran, el mismo formateador
- * tendria que suponer una moneda para cada linea, y fue justo lo que paso:
- * un journey de 100 pesos se mostraba como 1,750 al multiplicar por la tasa.
- * Aqui se normaliza una sola vez, al entrar al carrito.
+ * El carrito guarda SIEMPRE pesos mexicanos. Solo admite productos comerciales
+ * del catálogo heredado; los Journeys editoriales no son artículos reservables.
+ * Los precios en USD se convierten a MXN una sola vez al entrar al carrito.
  */
 const MXN_PER_USD = 17.5
 
@@ -88,7 +85,9 @@ function loadFromStorage(): CartTourItem[] {
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
     // Carritos guardados antes de la normalizacion: se corrigen al leer.
-    return parsed.map((item) => normalizeItem(item as CartTourItem))
+    return parsed
+      .filter((item) => !isEditorialJourneyId(item?.experienceId))
+      .map((item) => normalizeItem(item as CartTourItem))
   } catch {
     return []
   }
@@ -144,6 +143,7 @@ const matchesCartItem = (item: CartTourItem, payload: CartPayload) => {
 }
 
 const addItem = (payload: CartPayload) => {
+  if (isEditorialJourneyId(payload.experienceId)) return
   setState((prev) => {
     const matchIndex = prev.findIndex((item) => matchesCartItem(item, payload))
     if (matchIndex >= 0) {
@@ -166,9 +166,7 @@ const addItem = (payload: CartPayload) => {
         ...payload,
         lineId: createLineId(),
         peopleCount: 1,
-        // La fecha y la hora vienen en el payload (un journey trae la del dia
-        // y la hora de inicio). Antes se pisaban con null y la reserva se
-        // quedaba sin fecha: el pago no dejaba avanzar.
+        // La fecha y la hora vienen en el payload; se preservan si ya fueron elegidas.
         date: payload.date ?? null,
         time: payload.time ?? null,
       }),

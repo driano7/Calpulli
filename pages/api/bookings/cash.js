@@ -20,6 +20,7 @@ import {
   attributionMetaFromRequest,
 } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
+import { getEditorialJourneyItems, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 
 export const config = { runtime: 'nodejs' }
 
@@ -50,6 +51,10 @@ export default async function handler(req, res) {
 
   if (items.length === 0) {
     return res.status(400).json({ error: 'No hay nada que reservar' })
+  }
+
+  if (getEditorialJourneyItems(items).length > 0) {
+    return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale] })
   }
   // El WhatsApp es obligatorio: sin el, la reserva no se puede confirmar.
   if (customerPhone.replace(/\D/g, '').length < 10) {
