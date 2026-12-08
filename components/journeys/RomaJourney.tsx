@@ -317,9 +317,7 @@ export function RomaJourney() {
 
         <DetailToggle
           accent={TERRACOTA}
-          price={journey.price}
           isEs={isEs}
-          journeySlug={journey.slug}
         />
       </div>
     </JourneyDetailProvider>
