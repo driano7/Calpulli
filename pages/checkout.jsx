@@ -52,7 +52,9 @@ export default function CheckoutPage() {
   const { user, token, isLoading } = useAuth()
   const { t, currentLanguage } = useLanguage()
   const locale = currentLanguage === 'es' ? 'es' : 'en'
-  const editorialJourneyCartMessage = EDITORIAL_JOURNEY_MESSAGE[locale]
+  const editorialJourneyCartMessage = `${EDITORIAL_JOURNEY_MESSAGE[locale]} ${
+    locale === 'es' ? 'Se retiraron del carrito.' : 'They were removed from your cart.'
+  }`
   const hasEditorialJourneyInCart = items.some((item) =>
     isEditorialJourneyId(item.experienceId)
   )
@@ -1150,6 +1152,11 @@ export default function CheckoutPage() {
           <p className="mb-6 text-zinc-500 dark:text-gray-400">
             {t('cart.emptySubtitle', 'Agrega experiencias antes de hacer checkout.')}
           </p>
+          {error && (
+            <p className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+              {error}
+            </p>
+          )}
           <Link
             href="/journeys"
             className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white transition-colors hover:bg-orange-600"
