@@ -15,7 +15,6 @@ import {
   Users,
   Mail,
   Trash2,
-  Plus,
   X,
   Calendar,
   Banknote,
@@ -33,11 +32,12 @@ import { captureAcquisitionChannel, getAcquisitionChannel } from '@/lib/booking/
 import { GuestPeopleField, MAX_GUESTS } from '@/components/checkout/GuestPeopleField'
 import { CountrySearchSelect } from '@/components/checkout/CountrySearchSelect'
 import { JourneyDateTimePicker } from '@/components/checkout/JourneyDateTimePicker'
-import { JOURNEYS, pickLocalized } from '@/data/journeysData'
+import { isEditorialJourneyId, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 import PartnerBanner from '@/components/partners/PartnerBanner'
 import PartnerPrice from '@/components/partners/PartnerPrice'
 import { usePartnerReferral } from '@/lib/partners/usePartnerReferral'
 import { clearStoredReferral, saveReferral, getDiscountedPrice } from '@/lib/partners/client'
+
 
 /** Resta horas a un string HH:MM (para calcular 2h antes de una función). */
 function subtractHours(time, hours) {
@@ -48,10 +48,16 @@ function subtractHours(time, hours) {
 }
 
 export default function CheckoutPage() {
-  const { items, subtotal, itemCount, clearCart, updateItem, removeItem, addItem } = useCartStore()
+  const { items, subtotal, itemCount, clearCart, updateItem, removeItem } = useCartStore()
   const { user, token, isLoading } = useAuth()
   const { t, currentLanguage } = useLanguage()
   const locale = currentLanguage === 'es' ? 'es' : 'en'
+  const editorialJourneyCartMessage = `${EDITORIAL_JOURNEY_MESSAGE[locale]} ${
+    locale === 'es' ? 'Se retiraron del carrito.' : 'They were removed from your cart.'
+  }`
+  const hasEditorialJourneyInCart = items.some((item) =>
+    isEditorialJourneyId(item.experienceId)
+  )
   const isGuest = !isLoading && !user
   const partnerReferral = usePartnerReferral()
   const partnerRef = partnerReferral?.ref || ''
@@ -136,53 +142,14 @@ export default function CheckoutPage() {
   const [cryptoFlip, setCryptoFlip] = useState(0)
   const [showCryptoModal, setShowCryptoModal] = useState(false)
 
-  // ── Agregar más journeys desde el summary del checkout ────────────────
-  const [showAddMoreModal, setShowAddMoreModal] = useState(false)
-  // experienceId -> peopleCount para los journeys marcados en el modal
-  const [selectedJourneys, setSelectedJourneys] = useState({})
+  // Retirar del carrito cualquier Journey editorial heredado de una sesión anterior.
+  useEffect(() => {
+    const staleEditorialItems = items.filter((item) => isEditorialJourneyId(item.experienceId))
+    if (staleEditorialItems.length === 0) return
 
-  const cartIds = new Set(items.map((it) => it.experienceId))
-
-  const toggleJourney = (experienceId, people) => {
-    setSelectedJourneys((prev) => {
-      const next = { ...prev }
-      if (next[experienceId]) {
-        delete next[experienceId]
-      } else {
-        next[experienceId] = people
-      }
-      return next
-    })
-  }
-
-  const addSelectedJourneys = () => {
-    const isEs = currentLanguage === 'es'
-    let added = 0
-    for (const journey of JOURNEYS) {
-      const people = selectedJourneys[journey.id]
-      if (!people || people < 1) continue
-      // No duplicar un journey que ya está en el carrito
-      if (cartIds.has(journey.id)) continue
-      addItem({
-        experienceId: journey.id,
-        title: pickLocalized(journey.title_es, journey.title_en, isEs),
-        imageUrl: journey.heroImage,
-        price: journey.price,
-        currency: 'MXN',
-        location: 'Ciudad de México',
-        date: null,
-        time: null,
-        peopleCount: people,
-        maxGuests: 20,
-      })
-      added++
-    }
-    setSelectedJourneys({})
-    setShowAddMoreModal(false)
-    if (added > 0) {
-      setError(null)
-    }
-  }
+    staleEditorialItems.forEach((item) => removeItem(item.lineId))
+    setError(editorialJourneyCartMessage)
+  }, [items, locale, removeItem, editorialJourneyCartMessage])
 
   // Capturar canal de adquisición (first-touch UTM) para CAC por canal
   useEffect(() => {
@@ -553,6 +520,10 @@ export default function CheckoutPage() {
   }, [error])
 
   const createCheckoutSession = async () => {
+    if (hasEditorialJourneyInCart) {
+      setError(editorialJourneyCartMessage)
+      return
+    }
     const invalidItems = items.filter((item) => !item.date || !item.time)
     if (invalidItems.length > 0) {
       setError(
@@ -876,11 +847,15 @@ export default function CheckoutPage() {
       return data
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [token, buildCryptoItems, partnerRef, partnerPlacement, partnerCampaign, partnerSessionId, partnerExpiresAt, locale]
+    [token, buildCryptoItems, partnerRef, partnerPlacement, partnerCampaign, partnerSessionId, partnerExpiresAt, locale, hasEditorialJourneyInCart, editorialJourneyCartMessage]
   )
 
   const confirmCryptoPayment = useCallback(
     async (reference, network, quoteId) => {
+      if (hasEditorialJourneyInCart) {
+        setError(editorialJourneyCartMessage)
+        return
+      }
       setIsSubmitting(true)
       setError(null)
       try {
@@ -1155,128 +1130,6 @@ export default function CheckoutPage() {
           <VirtualTicket ticket={selectedTicket} onClose={() => setSelectedTicket(null)} />
         )}
 
-        {/* Modal: agregar más journeys desde el summary */}
-        <AnimatePresence>
-          {showAddMoreModal && (
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-6"
-              role="dialog"
-              aria-modal="true"
-              aria-label={locale === 'es' ? 'Agregar más journeys' : 'Add more journeys'}
-              onClick={(e) => {
-                if (e.target === e.currentTarget) setShowAddMoreModal(false)
-              }}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ duration: 0.2 }}
-                className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900"
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-                    {locale === 'es' ? 'Seleccionar journeys' : 'Select journeys'}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setShowAddMoreModal(false)}
-                    className="rounded-lg p-2 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-100"
-                    aria-label={t('checkout.close', 'Cerrar')}
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <p className="mb-4 text-sm text-zinc-600 dark:text-gray-400">
-                  {locale === 'es'
-                    ? 'Elige los journeys que quieres agregar y cuántas personas irán a cada uno.'
-                    : 'Choose the journeys you want to add and how many people will go to each one.'}
-                </p>
-
-                <div className="space-y-3">
-                  {JOURNEYS.map((journey) => {
-                    const already = cartIds.has(journey.id)
-                    const people = selectedJourneys[journey.id] || 1
-                    const title = pickLocalized(
-                      journey.title_es,
-                      journey.title_en,
-                      currentLanguage === 'es'
-                    )
-                    return (
-                      <div
-                        key={journey.id}
-                        className="group relative flex items-center justify-between gap-3 rounded-xl border p-3 transition-colors hover:bg-orange-50/50 dark:hover:bg-orange-900/10"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
-                            {title}
-                          </p>
-                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                            {formatPriceMXN(journey.price, locale)}
-                          </p>
-                          {already && (
-                            <p className="mt-1 text-[11px] font-semibold text-orange-600 dark:text-orange-400">
-                              {t('checkout.alreadyInCart', 'Ya está en tu carrito')}
-                            </p>
-                          )}
-                        </div>
-
-                        {already ? (
-                          <span className="text-[11px] text-zinc-500 dark:text-zinc-500/50">
-                            {t('checkout.alreadyInCart', 'Ya está en tu carrito')}
-                          </span>
-                        ) : (
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => toggleJourney(journey.id, Math.max(1, people - 1))}
-                              disabled={people <= 1}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-300 bg-white text-sm font-bold text-gray-900 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-white/10 dark:bg-zinc-950 dark:text-white dark:hover:bg-zinc-900"
-                              aria-label={locale === 'es' ? 'Menos personas' : 'Fewer people'}
-                            >
-                              −
-                            </button>
-                            <span className="w-8 text-center text-sm font-medium text-gray-900 dark:text-white">
-                              {people}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleJourney(journey.id, people + 1)}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-300 bg-white text-sm font-bold text-gray-900 transition-colors hover:bg-zinc-100 dark:border-white/10 dark:bg-zinc-950 dark:text-white dark:hover:bg-zinc-900"
-                              aria-label={locale === 'es' ? 'Más personas' : 'More people'}
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-
-                <div className="mt-6 flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddMoreModal(false)}
-                    className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                  >
-                    {t('checkout.close', 'Close')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={addSelectedJourneys}
-                    disabled={Object.keys(selectedJourneys).length === 0}
-                    className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {t('checkout.addToCart', 'Add to cart')}
-                  </button>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-
         <CryptoPayment
           open={showCryptoModal}
           amount={displaySubtotal}
@@ -1299,6 +1152,11 @@ export default function CheckoutPage() {
           <p className="mb-6 text-zinc-500 dark:text-gray-400">
             {t('cart.emptySubtitle', 'Agrega experiencias antes de hacer checkout.')}
           </p>
+          {error && (
+            <p className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+              {error}
+            </p>
+          )}
           <Link
             href="/journeys"
             className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white transition-colors hover:bg-orange-600"
@@ -1719,17 +1577,6 @@ export default function CheckoutPage() {
                   </svg>
                   {locale === 'es' ? 'Vaciar carrito' : 'Clear cart'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedJourneys({})
-                    setShowAddMoreModal(true)
-                  }}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-orange-500/20 bg-orange-500/5 px-3 py-2 text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-500/10 dark:border-orange-500/20 dark:bg-orange-900/10 dark:text-orange-400 dark:hover:bg-orange-900/30"
-                >
-                  <Plus className="h-3 w-3" />
-                  {locale === 'es' ? 'Agregar más journeys' : 'Add more journeys'}
-                </button>
               </div>
             </div>
 
@@ -1942,6 +1789,10 @@ export default function CheckoutPage() {
                       // CMLL, la fecha debe ser una función válida. Si la
                       // tabla está vacía (sin semilla), no bloqueamos (fecha
                       // libre) para no dejar el checkout muerto.
+                      if (hasEditorialJourneyInCart) {
+                        setError(editorialJourneyCartMessage)
+                        return
+                      }
                       const hasLuchaEvents = Object.keys(luchaDateTimeMap).length > 0
                       const luchaInvalid = items.some(
                         (it) =>
@@ -2146,7 +1997,7 @@ export default function CheckoutPage() {
 
                   <button
                     onClick={() => void createCheckoutSession()}
-                    disabled={isSubmitting || !canPayCard}
+                    disabled={isSubmitting || !canPayCard || hasEditorialJourneyInCart}
                     className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-4 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting ? (
