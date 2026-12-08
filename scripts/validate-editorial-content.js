@@ -31,6 +31,15 @@ for (const file of journeyFiles) {
   }
 }
 
+const journeyRegistry = fs.readFileSync(path.join(root, 'data', 'journeysData.js'), 'utf8')
+if (/^\s*price\s*:/m.test(journeyRegistry)) {
+  fail('journeysData.js: editorial Journey registry must not define prices')
+}
+const editorialPolicy = fs.readFileSync(path.join(root, 'lib', 'journeys', 'editorialPolicy.js'), 'utf8')
+if (!editorialPolicy.includes('EDITORIAL_JOURNEY_IDS')) {
+  fail('editorialPolicy.js: central non-bookable Journey policy is missing')
+}
+
 const centroPath = path.join(root, 'data', 'journeys', 'centro.js')
 const centro = fs.readFileSync(centroPath, 'utf8')
 const corruptedSpanish = [
