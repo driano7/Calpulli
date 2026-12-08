@@ -13,6 +13,8 @@ jobs:
   quality:
     name: Lint, editorial validation and production build
     runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --openssl-legacy-provider
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
