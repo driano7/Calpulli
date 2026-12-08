@@ -147,7 +147,7 @@ export default function CheckoutPage() {
 
     staleEditorialItems.forEach((item) => removeItem(item.lineId))
     setError(editorialJourneyCartMessage)
-  }, [items, locale, removeItem])
+  }, [items, locale, removeItem, editorialJourneyCartMessage])
 
   // Capturar canal de adquisición (first-touch UTM) para CAC por canal
   useEffect(() => {
