@@ -95,6 +95,15 @@ for (const relative of guardedBookingApis) {
   }
 }
 
+const cartStorePath = path.join(root, 'lib', 'store', 'useCartStore.ts')
+const cartStore = fs.readFileSync(cartStorePath, 'utf8')
+if (!cartStore.includes('isEditorialJourneyId(payload.experienceId)')) {
+  fail('useCartStore.ts: editorial Journeys must not be addable to the cart')
+}
+if (!cartStore.includes('!isEditorialJourneyId(item?.experienceId)')) {
+  fail('useCartStore.ts: persisted editorial Journey cart items must be filtered')
+}
+
 const pricingSource = fs.readFileSync(path.join(root, 'lib', 'partners', 'index.ts'), 'utf8')
 if (pricingSource.includes("from '../../data/journeysData'") || /journey\?\.price/.test(pricingSource)) {
   fail('lib/partners/index.ts: editorial Journeys must not have a commercial price source')
