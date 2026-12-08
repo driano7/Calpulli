@@ -38,7 +38,7 @@ const IMG = '/static/images/journeys/antropologia'
  *
  * `null` en una foto significa que no hay imagen verificada de esa pieza: el
  * sistema muestra el tratamiento de reserva y la pieza queda documentada como
- * recurso pendiente.
+ * elementos que requieren verificación.
  */
 export const ANTROPOLOGIA_PHOTOS = {
   patio: {
@@ -561,7 +561,7 @@ export const ANTROPOLOGIA_MOMENTS = [
 /** Notas operativas. */
 export const ANTROPOLOGIA_NOTES = [
   'El orden de las salas de arqueología de planta baja está pendiente de verificación física: los montajes pueden reordenarse. La planta alta de etnografía es una extensión opcional.',
-  'Las piezas de Dualidad, el Códice Boturini tallado, la fuente, la representación del juego de pelota, el tzompantli y el xoloitzcuintle están señaladas como recurso pendiente: no se publica nada sobre ellas sin fuente.',
+  'Algunas piezas requieren contrastar su identificación, ubicación y datación con las fuentes del museo. No se presentan como datos confirmados mientras esa revisión no concluya.',
   'El Museo Nacional de Antropología cierra los lunes. Confirma el horario y el acceso el día de la visita.',
 ]
 
@@ -595,8 +595,6 @@ export const ANTROPOLOGIA_JOURNEY = {
     'Ten moments. The ground-floor archaeology route is the base; the upper-floor ethnography wing is an optional extension.',
   meta: ['Planta baja · arqueología', 'Diez momentos', 'Contenido editorial en construcción'],
   accents: ['talavera', 'cempasuchil'],
-  // Precio de referencia, en pesos. Se muestra siempre en el detalle.
-  price: 849,
   heroImage: `${IMG}/patio-exterior-1974.jpg`,
   // Calificacion: null mientras el journey no tenga reseñas.
   rating: null,
