@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01T19:40:43.887Z",
+  "generatedAt": "2026-12-08T16:04:00.000Z",
   "meta": {
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01T19:40:43.887Z"
+    "generatedAt": "2026-12-08T16:04:00.000Z"
   },
   "entity": "journeys",
   "total": 7,
@@ -161,7 +161,7 @@
         "en": "Six layers in one afternoon: the water that sank the city, the stones that stayed on top, and the two murals that painted the future inside a building on Eje Central."
       },
       "description": {
-        "es": "Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el tender— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.",
+        "es": "Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el puesto callejero— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.",
         "en": "Mexico City does not erase: it layers. Each layer — water, stone, mural, street stall — leaves its mark on the one before without covering it completely. This route starts in the Zócalo, climbs the water corridor, goes inside the Palacio de Bellas Artes and comes out at the Alameda, to end among craft stalls and a neighbourhood bakery. It finishes where it began, which is the best way to show that a city is not a single era."
       },
       "priceMXN": null,
