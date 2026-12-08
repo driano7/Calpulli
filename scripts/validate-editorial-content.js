@@ -1,0 +1,93 @@
+// MIT License - Copyright (c) 2024-2026 Donovan Riaño / Calpulli CDMX - See LICENSE
+// Validación editorial para evitar regresiones de contenido, placeholders y venta accidental de Journeys.
+// Uso: node scripts/validate-editorial-content.js
+
+const fs = require('fs')
+const path = require('path')
+
+const root = path.join(__dirname, '..')
+const errors = []
+const note = (message) => console.log(`ok: ${message}`)
+const fail = (message) => errors.push(message)
+
+function walk(dir) {
+  if (!fs.existsSync(dir)) return []
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name)
+    return entry.isDirectory() ? walk(full) : [full]
+  })
+}
+
+const journeyFiles = walk(path.join(root, 'data', 'journeys')).filter((file) =>
+  /\.(js|ts|tsx)$/.test(file)
+)
+
+for (const file of journeyFiles) {
+  const source = fs.readFileSync(file, 'utf8')
+  const relative = path.relative(root, file)
+
+  if (/^\s*price\s*:\s*(?!null\b)\d+/m.test(source)) {
+    fail(`${relative}: editorial Journey must not define a commercial price`)
+  }
+}
+
+const centroPath = path.join(root, 'data', 'journeys', 'centro.js')
+const centro = fs.readFileSync(centroPath, 'utf8')
+const corruptedSpanish = [
+  ['Arabic text residue', /الأسئلة/],
+  ['English fragment "ducts"', /\bducts\b/i],
+  ['English fragment "thicken"', /\bthicken\b/i],
+  ['English fragment "metabolite"', /\bmetabolite\b/i],
+  ['English fragment "por gravity"', /por\s+gravity/i],
+  ['Malformed "fontbrería"', /fontbrería/i],
+  ['Malformed archaeological phrase', /elems museums borde/i],
+  ['Malformed "seciplina"', /seciplina/i],
+  ['Malformed "rexglas"', /rexglas/i],
+  ['Mixed "cerámica de fired"', /cerámica\s+de\s+fired/i],
+  ['Malformed "realístic"', /realístic/i],
+  ['Malformed "seresponsible"', /seresponsible/i],
+  ['Accidental pipe in "Marcaron"', /\|Marcaron/],
+  ['English "tender" in Spanish intro', /el\s+tender\b/i],
+]
+for (const [label, pattern] of corruptedSpanish) {
+  if (pattern.test(centro)) fail(`data/journeys/centro.js: ${label}`)
+}
+note('Centro Spanish source has no known corruption markers')
+
+const journeyComponents = walk(path.join(root, 'components', 'journeys')).filter((file) =>
+  /\.(tsx|jsx|js)$/.test(file)
+)
+for (const file of journeyComponents) {
+  const source = fs.readFileSync(file, 'utf8')
+  const relative = path.relative(root, file)
+  if (/Recurso pendiente\s*:|Imagen pendiente de verificar/i.test(source)) {
+    fail(`${relative}: internal placeholder label is exposed in public UI`)
+  }
+}
+
+const togglePath = path.join(root, 'components', 'journeys', 'DetailToggle.tsx')
+const toggle = fs.readFileSync(togglePath, 'utf8')
+if (/Reserva por|Book for|checkout\?journey|journeySlug|price\s*\??:/.test(toggle)) {
+  fail('DetailToggle.tsx: editorial Journey control must not contain booking or pricing behavior')
+}
+
+const knowledgePath = path.join(root, 'public', 'knowledge', 'journeys.json')
+if (fs.existsSync(knowledgePath)) {
+  const knowledge = JSON.parse(fs.readFileSync(knowledgePath, 'utf8'))
+  for (const journey of knowledge.data || []) {
+    if (journey.isBookable !== false) {
+      fail(`journeys.json:${journey.id}: editorial Journey must have isBookable=false`)
+    }
+    if (journey.priceMXN != null) {
+      fail(`journeys.json:${journey.id}: editorial Journey must not expose priceMXN`)
+    }
+  }
+}
+note('Knowledge export marks all Journeys as non-bookable and without prices')
+
+if (errors.length) {
+  console.error(`validate-editorial-content: ${errors.length} error(s)`)
+  for (const error of errors) console.error(` - ${error}`)
+  process.exit(1)
+}
+console.log('validate-editorial-content: OK')
