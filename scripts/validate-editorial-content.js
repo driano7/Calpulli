@@ -39,6 +39,15 @@ const editorialPolicy = fs.readFileSync(path.join(root, 'lib', 'journeys', 'edit
 if (!editorialPolicy.includes('EDITORIAL_JOURNEY_IDS')) {
   fail('editorialPolicy.js: central non-bookable Journey policy is missing')
 }
+const editorialIdRegistry = fs.readFileSync(path.join(root, 'data', 'editorialJourneyIds.js'), 'utf8')
+for (const id of ['luchas', 'chapultepec', 'jamaica', 'centro', 'roma', 'antropologia', 'coyoacan']) {
+  if (!editorialIdRegistry.includes(`'${id}'`)) {
+    fail(`editorialJourneyIds.js: missing editorial Journey id ${id}`)
+  }
+}
+if (editorialPolicy.includes('@/data/journeysData')) {
+  fail('editorialPolicy.js: cart policy must not import the full Journey content bundle')
+}
 
 const centroPath = path.join(root, 'data', 'journeys', 'centro.js')
 const centro = fs.readFileSync(centroPath, 'utf8')
