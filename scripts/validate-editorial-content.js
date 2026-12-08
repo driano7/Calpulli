@@ -72,6 +72,34 @@ if (/Reserva por|Book for|checkout\?journey|journeySlug|price\s*\??:/.test(toggl
   fail('DetailToggle.tsx: editorial Journey control must not contain booking or pricing behavior')
 }
 
+const checkoutPath = path.join(root, 'pages', 'checkout.jsx')
+const checkout = fs.readFileSync(checkoutPath, 'utf8')
+if (/Agregar más journeys|Add more journeys|journey\.price|pickLocalized/.test(checkout)) {
+  fail('checkout.jsx: editorial Journeys must not be offered for purchase')
+}
+if (!checkout.includes('hasEditorialJourneyInCart') || !checkout.includes('isEditorialJourneyId')) {
+  fail('checkout.jsx: stale editorial Journey cart items must be blocked')
+}
+
+const guardedBookingApis = [
+  'pages/api/stripe/checkout.js',
+  'pages/api/stripe/confirm.js',
+  'pages/api/bookings/cash.js',
+  'pages/api/bookings/crypto.js',
+  'pages/api/bookings/crypto/quote.js',
+]
+for (const relative of guardedBookingApis) {
+  const source = fs.readFileSync(path.join(root, relative), 'utf8')
+  if (!source.includes('getEditorialJourneyItems')) {
+    fail(`${relative}: server must reject editorial Journey bookings`)
+  }
+}
+
+const pricingSource = fs.readFileSync(path.join(root, 'lib', 'partners', 'index.ts'), 'utf8')
+if (pricingSource.includes("from '../../data/journeysData'") || /journey\?\.price/.test(pricingSource)) {
+  fail('lib/partners/index.ts: editorial Journeys must not have a commercial price source')
+}
+
 const knowledgePath = path.join(root, 'public', 'knowledge', 'journeys.json')
 if (fs.existsSync(knowledgePath)) {
   const knowledge = JSON.parse(fs.readFileSync(knowledgePath, 'utf8'))
