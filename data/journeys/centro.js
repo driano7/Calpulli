@@ -377,7 +377,7 @@ export const CENTRO_MOMENTS = [
         title: 'El balcón que se llama La Aguilita',
         title_en: 'The balcony called La Aguilita',
 
-        body: 'El balcón principal del Palacio Nacional, en la fachada que da a la plaza, se conoce oficialmente como La Aguilita. Desde ahí se cuenta la historia del encuentro entre dos sociedades que se cuenta en el Zócalo, y de las cuales la ciudad conserva muy poco más que la posición. Si buscas el motivo del águila y la serpiente en esta zona, no está en la calle de al lado: la ciudad lo puso en la fachada de su propio edificio de gobierno.',
+        body: 'El balcón principal del Palacio Nacional, en la fachada que da a la plaza, se conoce oficialmente como La Aguilita. Desde ese balcón se ha contado la historia del encuentro entre dos sociedades. Si buscas el motivo del águila y la serpiente en esta zona, no está en la calle de al lado: la ciudad lo puso en la fachada de su propio edificio de gobierno.',
         body_en:
           "The main balcony of the National Palace carries a name that has nothing to do with the building: La Aguilita, the little eagle. It is the balcony from which the city was addressed, and it is the place where the encounter between two societies is told in the city's own version. Watch the stonework up close: the coat of arms is there, and it is a nineteenth-century carving.",
         observe: [
@@ -476,7 +476,7 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Donde el agua llegaba',
         title_en: 'Where the water arrived',
-        body: 'La fuente del Salto del Agua está donde terminaba el acueducto que traía el agua de Chapultepec a la ciudad: una de las grandes obras de abastecimiento de agua del periodo virreinal, construido después de que los españoles destruyeran el sistema anterior. La fuente original, de 1779, se conserva en Tepotzotlán, en el Estado de México; en la ciudad se conserva una versión. Es un recordatorio físico de algo que no se ve: el agua llegaba desde el oeste, por gravedad, con un desnivel.',
+        body: 'La fuente del Salto del Agua está donde terminaba el acueducto que traía el agua de Chapultepec a la ciudad: una de las grandes obras de abastecimiento de agua del periodo virreinal, construida después de que los españoles destruyeran el sistema anterior. La fuente original, de 1779, se conserva en Tepotzotlán, en el Estado de México; en la ciudad se conserva una versión. Es un recordatorio físico de algo que no se ve: el agua llegaba desde el oeste, por gravedad, con un desnivel.',
         body_en:
           'The Salto del Agua fountain stands where the aqueduct that brought water from Chapultepec to the city ended: the great domestic work of the viceregal period, built after the Spanish destroyed the previous system. The original fountain, from 1779, is kept in Tepotzotlán, in the State of Mexico; what stands in the city is a version of it. It is a physical reminder of something you cannot see: the water arrived from the west, by gravity, with a drop.',
         observe: [
@@ -491,7 +491,7 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Un río que se volvió avenida',
         title_en: 'A river that became an avenue',
-        body: 'En 1938 se cerró el último canal que atravesaba la ciudad, el de La Viga, y fue sustituido por una avenida. Entre 1954 y 1957, los ríos Churubusco, Remedios, Consulado y La Piedad fueron igualmente cubiertas. El mapa actual del Centro no muestra agua, pero el suelo sí la recuerda: son arterias que ya no llevan sangre, y que siguen bajando hacia el sur por donde el agua siempre se fue.',
+        body: 'En 1938 se cerró el último canal que atravesaba la ciudad, el de La Viga, y fue sustituido por una avenida. Entre 1954 y 1957, también se cubrieron los ríos Churubusco, Remedios, Consulado y La Piedad. El mapa actual del Centro no muestra agua, pero el suelo sí la recuerda: son arterias que ya no llevan sangre, y que siguen bajando hacia el sur por donde el agua siempre se fue.',
         body_en:
           'In 1938 the last canal crossing the city, La Viga, was closed and replaced by an avenue. Between 1954 and 1957 the Churubusco, Remedios, Consulado and La Piedad rivers were covered over in the same way. The map of the Centro today shows no water, but the ground remembers it: these are arteries that no longer carry blood, and that still run downhill to the south where the water always went.',
         observe: [
@@ -506,12 +506,12 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Madero: la calle que se inventó',
         title_en: 'Madero: the street that was invented',
-        body: 'El corredor peatonal de Francisco I. Madero no es una calle antigua: es una decisión administrativa reciente que cubrió el tráfico para devolverle el centro a la gente. Por eso funciona como un observatorio: en dos cuadras se ven el barroco de los portales, las mashed-ups decimonónicas, las fachadas Art déco y los escaparates, todo en la misma línea de fuga. Y por eso, al llegar a Casa de los Azulejos, el material de la fachada —talavera poblana, verde y azul— funciona como una respuesta: aquí, la ciudad se decora con cerámica.',
+        body: 'El corredor peatonal de Francisco I. Madero no es una calle antigua: es una decisión administrativa reciente que cubrió el tráfico para devolverle el centro a la gente. Por eso funciona como un observatorio: en dos cuadras se ven el barroco de los portales, las fachadas decimonónicas, las fachadas Art déco y los escaparates, todo en la misma línea de fuga. Y por eso, al llegar a Casa de los Azulejos, el material de la fachada —talavera poblana, verde y azul— funciona como una respuesta: aquí, la ciudad se decora con cerámica.',
         body_en:
           'The Madero pedestrian corridor is not an old street: it is a recent administrative decision that closed the traffic to give the centre back to people. That is why it works as a viewpoint: in two blocks you see the Baroque of the portales, the nineteenth-century façades, the Art Deco and the shopfronts, all on the same line of sight. And that is why, on reaching Casa de los Azulejos, the glazed façade answers back: here the city decorates itself with ceramic.',
         observe: [
           'La secuencia de estilos en una sola cuadra: barroco, neoclásico, art déco',
-          'La azuleja de la fachada de los Azulejos: no es pintura, es cerámica cocida al horno',
+          'Los azulejos de la fachada de la Casa de los Azulejos: no es pintura, es cerámica cocida al horno',
           'La diferencia de altura entre los portales y las fachadas de los siglos posteriores',
         ],
         observe_en: [
