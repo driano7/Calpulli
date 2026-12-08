@@ -1,5 +1,6 @@
 import { getStripeClient, resolveStripeSecretKey, isStripeTestKey } from '@/lib/stripe'
 import { JOURNEYS } from '@/data/journeysData'
+import { getEditorialJourneyItems, EDITORIAL_JOURNEY_MESSAGE } from '@/lib/journeys/editorialPolicy'
 import { resolvePartnerForRequest, recordPartnerEvent } from '@/lib/partners'
 import { applyDiscount } from '@/lib/partners/pricing'
 import { isLuchaDateValid } from '@/lib/db/schema'
@@ -142,6 +143,10 @@ export default async function handler(req, res) {
 
     if (items.length === 0) {
       return res.status(400).json({ error: 'Tu carrito está vacío' })
+    }
+
+    if (getEditorialJourneyItems(items).length > 0) {
+      return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale] })
     }
 
     // Límite de fecha Lucha (server-side, antes de crear sesión)
