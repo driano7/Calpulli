@@ -509,6 +509,12 @@ export default function CheckoutPage() {
 
   // El carrito guarda SIEMPRE pesos (ver useCartStore): aqui no se convierte nada.
   const formatPrice = (price) => formatPriceMXN(price, locale)
+  const displayPrice =
+    displaySubtotal > 0
+      ? formatPrice(displaySubtotal)
+      : locale === 'es'
+        ? 'No disponible para reserva'
+        : 'Not available to book'
 
   // Al volver de Stripe con status=success + session_id, confirmar y crear bookings
   // Funciona tanto para guest como para auth (sin token requerido)
@@ -859,7 +865,7 @@ export default function CheckoutPage() {
         headers,
         body: JSON.stringify({
           network,
-          asset: 'ETH',
+          asset: 'USDC',
           items: buildCryptoItems(),
           referralCode: partnerRef || undefined,
           placement: partnerPlacement || undefined,
@@ -1279,7 +1285,7 @@ export default function CheckoutPage() {
 
         <CryptoPayment
           open={showCryptoModal}
-          amount={displaySubtotal}
+          amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
           currency={locale === 'es' ? 'MXN' : 'USD'}
           onClose={() => setShowCryptoModal(false)}
           onConfirmed={confirmCryptoPayment}
@@ -1651,7 +1657,7 @@ export default function CheckoutPage() {
                     )
                   </span>
                   <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                    {formatPrice(displaySubtotal)}
+                    {displayPrice}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-zinc-500 dark:text-gray-500">
@@ -2071,7 +2077,7 @@ export default function CheckoutPage() {
                         {locale === 'es'
                           ? 'Confirmar reserva en efectivo'
                           : 'Confirm cash reservation'}{' '}
-                        {formatPrice(displaySubtotal)}
+                        {displayPrice}
                       </>
                     )}
                   </button>
@@ -2158,12 +2164,12 @@ export default function CheckoutPage() {
                       <>
                         <Lock className="h-5 w-5" />
                         {locale === 'es' ? 'Pagar como invitado' : 'Pay as guest'}{' '}
-                        {formatPrice(displaySubtotal)}
+                        {displayPrice}
                       </>
                     ) : (
                       <>
                         <Lock className="h-5 w-5" />
-                        {t('checkout.payNow', 'Pagar ahora')} {formatPrice(displaySubtotal)}
+                        {t('checkout.payNow', 'Pagar ahora')} {displayPrice}
                       </>
                     )}
                   </button>
@@ -2234,7 +2240,7 @@ export default function CheckoutPage() {
                       : locale === 'es'
                       ? 'Pagar con cripto'
                       : 'Pay with crypto'}{' '}
-                    {formatPrice(displaySubtotal)}
+                    {displayPrice}
                   </button>
                   {isGuest && (
                     <Link
@@ -2259,7 +2265,7 @@ export default function CheckoutPage() {
       </div>
       <CryptoPayment
         open={showCryptoModal}
-        amount={displaySubtotal}
+        amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
         currency={locale === 'es' ? 'MXN' : 'USD'}
         onClose={() => setShowCryptoModal(false)}
         onConfirmed={confirmCryptoPayment}

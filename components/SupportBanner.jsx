@@ -20,7 +20,7 @@ const DONATION_METHODS = [
     label: 'Ethereum',
     value: siteMetadata.donations?.ethereum,
     accent: '#627eea',
-    network: 'Ethereum Mainnet',
+    network: 'EVM · Ethereum, Base, Arbitrum y Optimism',
   },
 ].filter((entry) => Boolean(entry.value))
 

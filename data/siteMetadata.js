@@ -27,7 +27,7 @@ const siteMetadata = {
   whatsapp: contactMetadata.whatsappUrl,
   donations: {
     bitcoin: 'bc1q4yud5g357y2ysxn7ekx0ncqnwpatypcwh4qc3f',
-    ethereum: '0xfc10B4f288Dfcc996EB819021934536095a7Ce90',
+    ethereum: '0xD717D02a2434f8506b14143F60d998337D6F5649',
   },
   locale: 'en-US',
   analytics: {

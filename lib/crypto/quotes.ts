@@ -107,6 +107,9 @@ export function computeFiatTotal(
   items: QuoteItem[],
   partner: { guestDiscountPct: number } | null
 ): number {
+  // QA temporal: cualquier carrito de testnet cuesta $10 MXN en total,
+  // independientemente del número de personas. Mainnet conserva precios reales.
+  if (process.env.NEXT_PUBLIC_CHAIN_MODE !== 'MAINNET') return 10
   let total = 0
   for (const item of items) {
     const people = Math.max(1, Number(item.peopleCount) || 1)
