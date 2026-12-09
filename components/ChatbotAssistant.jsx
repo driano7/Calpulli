@@ -38,6 +38,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/hooks/useLanguage'
 import { useAuth } from '@/lib/hooks/useAuth'
+import { useCartStore } from '@/lib/store/useCartStore'
 
 const WELCOME_ES =
   'Hola, soy Ocelote AI 🤖, tu guía de Calpulli. Te ayudo con journeys, qué hacer en CDMX, comida, museos y rutas. ¿Qué te gustaría conocer?'
@@ -406,6 +407,8 @@ function moneyFmt(n) {
  * /api/bookings/cash (efectivo) — sin Stripe en este flujo.
  */
 function QuoteCard({ action, isEs, onBooked }) {
+  const router = useRouter()
+  const { addItem } = useCartStore()
   const [stage, setStage] = useState('idle') // idle | form | sending | done
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -467,6 +470,22 @@ function QuoteCard({ action, isEs, onBooked }) {
       )
       setStage('form')
     }
+  }
+
+  const continueToCheckout = () => {
+    addItem({
+      experienceId: action.experienceId,
+      title: action.title,
+      imageUrl: action.imageUrl || null,
+      price: action.unitPrice,
+      currency: action.currency || 'MXN',
+      location: action.location || 'Ciudad de México',
+      maxGuests: action.maxGuests || 20,
+      peopleCount: action.guests,
+      date: action.date || null,
+      time: null,
+    })
+    void router.push('/checkout')
   }
 
   const inputCls =
@@ -584,6 +603,15 @@ function QuoteCard({ action, isEs, onBooked }) {
               </p>
             </div>
           )}
+          <button
+            type="button"
+            onClick={continueToCheckout}
+            className="mt-2 w-full rounded-full border border-[#E4007C]/40 bg-[#E4007C]/10 px-4 py-2 text-[13px] font-bold text-[#C9006D] transition-colors hover:bg-[#E4007C]/15 dark:text-pink-300"
+          >
+            {isEs
+              ? 'Completar en checkout · tarjeta, efectivo o cripto'
+              : 'Continue to checkout · card, cash or crypto'}
+          </button>
           {action.whatsappUrl && (
             <a
               href={action.whatsappUrl}
