@@ -3,11 +3,31 @@
   "info": {
     "title": "Calpulli CDMX Knowledge API",
     "version": "1.0.0",
-    "description": "Public read-only knowledge graph of Mexico City journeys, self-guided walks, maps, local picks and neighborhoods. CORS open. No auth. Designed for LLMs and AI agents.",
-    "contact": { "url": "https://wa.me/525512291607" },
-    "license": { "name": "MIT" }
+    "description": "Public read-only knowledge graph and discovery API for Mexico City journeys, commercial tours, self-guided walks, maps, local picks and neighborhoods. CORS open. Designed for LLMs and AI agents. MCP Streamable HTTP endpoint: /api/mcp (read-only tools).",
+    "contact": {
+      "url": "https://wa.me/525512291607"
+    },
+    "license": {
+      "name": "MIT"
+    },
+    "x-mcp-server": {
+      "transport": "streamable-http",
+      "endpoint": "/api/mcp",
+      "protocolVersion": "2025-03-26",
+      "tools": [
+        "search_calpulli",
+        "list_calpulli_knowledge",
+        "get_calpulli_agent_policy"
+      ],
+      "mode": "read-only",
+      "bookingToolsEnabled": false
+    }
   },
-  "servers": [{ "url": "https://donovan-amx.vercel.app" }],
+  "servers": [
+    {
+      "url": "https://donovan-amx.vercel.app"
+    }
+  ],
   "paths": {
     "/api/knowledge/{entity}": {
       "get": {
@@ -36,37 +56,68 @@
           {
             "name": "lang",
             "in": "query",
-            "schema": { "type": "string", "enum": ["es", "en", "all"], "default": "all" }
+            "schema": {
+              "type": "string",
+              "enum": [
+                "es",
+                "en",
+                "all"
+              ],
+              "default": "all"
+            }
           },
           {
             "name": "category",
             "in": "query",
             "description": "Category id: gastronomy, history, neighborhoods, museums",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "neighborhood",
             "in": "query",
             "description": "Canonical neighborhood id, e.g. condesa, coyoacan, centro-historico, chapultepec, roma",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "q",
             "in": "query",
             "description": "Full-text search across names, taglines and descriptions (accent-insensitive)",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "limit",
             "in": "query",
-            "schema": { "type": "integer", "default": 50, "maximum": 100 }
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100
+            }
           },
-          { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          }
         ],
         "responses": {
           "200": {
             "description": "Envelope { entity, total, count, offset, data[], meta }",
-            "content": { "application/json": { "schema": { "type": "object" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid query parameter (e.g. unsupported lang)"
