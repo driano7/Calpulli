@@ -38,6 +38,13 @@ interface JourneyDateTimePickerProps {
 // Horarios provisionales (3 opciones) en lo que Donovan define los definitivos.
 const TIME_SLOTS = ['09:00', '12:00', '17:00']
 
+function toLocalISODate(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 export function JourneyDateTimePicker({
   item,
   onChange,
@@ -70,7 +77,7 @@ export function JourneyDateTimePicker({
 
   const isDateAllowed = (d: Date): boolean => {
     if (!allowedDatesSet) return true
-    const iso = d.toISOString().slice(0, 10)
+    const iso = toLocalISODate(d)
     return allowedDatesSet.has(iso)
   }
 
@@ -87,7 +94,7 @@ export function JourneyDateTimePicker({
 
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return
-    const iso = date.toISOString().slice(0, 10)
+    const iso = toLocalISODate(date)
     setSelectedDate(date)
     const time = dateTimeMap?.[iso] || selectedTime
     setSelectedTime(time)
@@ -329,7 +336,7 @@ export function JourneyDateTimePicker({
               <button
                 type="button"
                 onClick={() => {
-                  const iso = selectedDate!.toISOString().slice(0, 10)
+                  const iso = toLocalISODate(selectedDate!)
                   onChange(item.lineId, iso, selectedTime)
                   setOpen(false)
                 }}
