@@ -158,10 +158,7 @@ const addItem = (payload: CartPayload) => {
               peopleCount:
                 payload.peopleCount !== undefined
                   ? Math.min(requestedPeople, Math.max(1, Number(item.maxGuests) || 20))
-                  : Math.min(
-                      item.peopleCount + 1,
-                      Math.max(item.maxGuests, item.peopleCount + 1)
-                    ),
+                  : Math.min(item.peopleCount + 1, Math.max(item.maxGuests, item.peopleCount + 1)),
               date: payload.date !== undefined ? payload.date : item.date,
               time: payload.time !== undefined ? payload.time : item.time,
             }
