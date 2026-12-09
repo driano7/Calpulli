@@ -129,7 +129,7 @@ function runTool(name, args = {}) {
       neighborhood: Array.isArray(args.neighborhood)
         ? args.neighborhood.filter((item) => typeof item === 'string').slice(0, 10)
         : null,
-      language: VALID_LANGUAGES.has(args.language) ? args.language : null,
+      language: args.language === 'es' || args.language === 'en' ? args.language : null,
       interests: Array.isArray(args.interests)
         ? args.interests.filter((item) => typeof item === 'string').slice(0, 10)
         : [],
