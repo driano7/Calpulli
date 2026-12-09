@@ -25,7 +25,7 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
           'Puedes ayudarme a completar los pasos de navegación, pero no envíes formularios, confirmes una reserva ni autorices un pago sin pedirme aprobación explícita.',
           'No solicites ni compartas contraseñas, códigos de seguridad ni datos completos de tarjetas. Yo introduciré personalmente los datos sensibles y revisaré el resumen antes de pagar.',
           'Si no puedes navegar o interactuar con el sitio, dame instrucciones claras para completar el proceso manualmente.',
-        ].join('\\n\\n')
+        ].join('\n\n')
       : [
           'Act as my travel and booking assistant for Calpulli CDMX.',
           `Open and review this official website: ${target}`,
@@ -37,7 +37,7 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
           'You may help with navigation, but do not submit forms, confirm a booking, or authorize payment without my explicit approval.',
           'Do not request or share passwords, security codes, or full card details. I will enter sensitive information myself and review the order summary before paying.',
           'If you cannot browse or interact with the website, give me clear instructions to complete the process manually.',
-        ].join('\\n\\n')
+        ].join('\n\n')
 
     try {
       if (navigator.clipboard?.writeText) {
