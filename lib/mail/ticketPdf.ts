@@ -112,9 +112,14 @@ export async function buildTicketPdfBase64(input: TicketPdfInput): Promise<strin
       // Pie
       doc.setFontSize(8.5)
       doc.setTextColor(120, 113, 108)
-      doc.text(`Reserva ${input.bookingReference} · Presenta este código al llegar`, pageW / 2, 200, {
-        align: 'center',
-      })
+      doc.text(
+        `Reserva ${input.bookingReference} · Presenta este código al llegar`,
+        pageW / 2,
+        200,
+        {
+          align: 'center',
+        }
+      )
     }
 
     const buf = doc.output('arraybuffer')

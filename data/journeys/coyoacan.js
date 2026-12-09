@@ -103,7 +103,7 @@ const COYOACAN_MOMENTS = [
     intro_es:
       'En la calle de Londres 247 está la casa donde Frida Kahlo nació, vivió con Diego Rivera y murió. No es un museo montado en una casa: es una casa que se quedó detenida, con sus camas, su cocina de talavera y su jardín. La visita se hace por cuenta propia; nuestro trabajo es llegar con los boletos resueltos y saber qué buscar adentro.',
     intro_en:
-      "At Londres 247 stands the house where Frida Kahlo was born, lived with Diego Rivera and died. It is not a museum installed in a house: it is a house that stopped in time, with its beds, its Talavera-tiled kitchen and its garden. The visit is self-paced; our job is to arrive with the tickets solved and to know what to look for inside.",
+      'At Londres 247 stands the house where Frida Kahlo was born, lived with Diego Rivera and died. It is not a museum installed in a house: it is a house that stopped in time, with its beds, its Talavera-tiled kitchen and its garden. The visit is self-paced; our job is to arrive with the tickets solved and to know what to look for inside.',
     image: null,
     steps: [
       {
@@ -148,7 +148,7 @@ const COYOACAN_MOMENTS = [
         body_es:
           'El barrio guardaba a otro exiliado famoso. León Trotsky vivió primero en la Casa Azul y luego en su casa-fortaleza de la calle Viena, donde fue asesinado en 1940. Si el tiempo y el grupo lo piden, el Museo Casa de León Trotsky queda a unas calles y completa el mapa de la Coyoacán refugio de exilios.',
         body_en:
-          "The neighbourhood sheltered another famous exile. Leon Trotsky lived first at the Blue House and later in his fortress-house on Viena street, where he was murdered in 1940. If time and the group allow, the Leon Trotsky House Museum is a few streets away and completes the map of Coyoacán as a refuge for exiles.",
+          'The neighbourhood sheltered another famous exile. Leon Trotsky lived first at the Blue House and later in his fortress-house on Viena street, where he was murdered in 1940. If time and the group allow, the Leon Trotsky House Museum is a few streets away and completes the map of Coyoacán as a refuge for exiles.',
         observe_es: ['Las marcas del atentado en los muros de la casa de Viena'],
         observe_en: ['The bullet marks on the walls of the Viena house'],
         image: null,
@@ -190,9 +190,9 @@ const COYOACAN_MOMENTS = [
         body_es:
           'El cierre dulce es en el jardín: churros recién hechos con chocolate y una banca para ver pasar el pueblo. Si el grupo es de café, El Jarocho sirve desde 1953 a estudiantes, escritores y vecinos en la misma esquina. Coyoacán se despide como se presentó: sentado en su sala de estar.',
         body_en:
-          "The sweet close is in the garden: fresh churros with chocolate and a bench to watch the town go by. If the group runs on coffee, El Jarocho has served students, writers and neighbours on the same corner since 1953. Coyoacán says goodbye as it introduced itself: sitting in its living room.",
+          'The sweet close is in the garden: fresh churros with chocolate and a bench to watch the town go by. If the group runs on coffee, El Jarocho has served students, writers and neighbours on the same corner since 1953. Coyoacán says goodbye as it introduced itself: sitting in its living room.',
         observe_es: ['El ritual de la banca: nadie tiene prisa en Coyoacán'],
-        observe_en: ["The bench ritual: nobody is in a hurry in Coyoacán"],
+        observe_en: ['The bench ritual: nobody is in a hurry in Coyoacán'],
         image: null,
       },
     ],
@@ -220,7 +220,7 @@ const COYOACAN_MOMENTS = [
         ],
         observe_en: [
           'The coat of arms and plaque that feed the myth',
-          'The gap between the building\'s date and the legend\'s date',
+          "The gap between the building's date and the legend's date",
         ],
         image: null,
       },

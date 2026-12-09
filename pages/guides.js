@@ -20,7 +20,9 @@ const GUIDES = [
 export default function GuidesPage() {
   const { currentLanguage } = useLanguage()
   const isEs = currentLanguage === 'es'
-  const title = isEs ? 'Guías para recorrer CDMX por tu cuenta | Calpulli' : 'Self-guided walks in Mexico City | Calpulli'
+  const title = isEs
+    ? 'Guías para recorrer CDMX por tu cuenta | Calpulli'
+    : 'Self-guided walks in Mexico City | Calpulli'
   const description = isEs
     ? 'Cinco rutas autoguiadas para explorar Condesa, Centro, Chapultepec II, Chimalistac y Ciudad Universitaria a tu ritmo.'
     : 'Five self-guided routes through Condesa, the Historic Center, Chapultepec II, Chimalistac and UNAM. Explore at your own pace.'
@@ -36,7 +38,10 @@ export default function GuidesPage() {
             title,
             description,
             path: '/guides',
-            items: localizedGuides.map((guide) => ({ name: guide.name, url: `/guides/${guide.slug}` })),
+            items: localizedGuides.map((guide) => ({
+              name: guide.name,
+              url: `/guides/${guide.slug}`,
+            })),
           }),
           buildWebPageEntity({ title, description, path: '/guides' }),
           buildBreadcrumbList([

@@ -44,8 +44,6 @@ export function quoteAmount(fiatMxn: number, asset: CryptoAsset, rateMxn: number
   const baseUnits = BigInt(Math.ceil(raw * factor)).toString()
   // En BTC el monto que el cliente paga se expresa en sats (la unidad base).
   const cryptoAmount =
-    asset === 'BTC'
-      ? baseUnits
-      : (Number(baseUnits) / factor).toFixed(asset === 'ETH' ? 8 : 6)
+    asset === 'BTC' ? baseUnits : (Number(baseUnits) / factor).toFixed(asset === 'ETH' ? 8 : 6)
   return { rateMxn, cryptoAmount, baseUnits, decimals }
 }

@@ -36,11 +36,12 @@ export default function GuideDetailPage({ post }) {
 
   const guidePath = `/guides/${frontMatter.slug}`
   const guideDescription = frontMatter.summary || frontMatter.description || frontMatter.title
-  const guideImages = frontMatter.images || frontMatter.image
-    ? Array.isArray(frontMatter.images || frontMatter.image)
-      ? frontMatter.images || frontMatter.image
-      : [frontMatter.images || frontMatter.image]
-    : []
+  const guideImages =
+    frontMatter.images || frontMatter.image
+      ? Array.isArray(frontMatter.images || frontMatter.image)
+        ? frontMatter.images || frontMatter.image
+        : [frontMatter.images || frontMatter.image]
+      : []
   return (
     <>
       <PageSEO

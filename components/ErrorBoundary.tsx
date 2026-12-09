@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback
       return (
-        <div className="dark:bg-red-950/30 rounded-2xl border border-red-200 bg-red-50 p-8 text-center dark:border-red-800/50">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center dark:border-red-800/50 dark:bg-red-950/30">
           <p className="text-sm font-bold text-red-600 dark:text-red-400">
             Algo salió mal al cargar esta sección
           </p>

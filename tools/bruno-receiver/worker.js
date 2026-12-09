@@ -85,9 +85,7 @@ async function appendLine(env, line) {
   if (!getRes.ok) throw new Error(`GitHub GET respondió ${getRes.status}`)
   const file = await getRes.json()
 
-  const current = file.content
-    ? new TextDecoder().decode(base64ToBytes(file.content))
-    : ''
+  const current = file.content ? new TextDecoder().decode(base64ToBytes(file.content)) : ''
   const prefix = current && !current.endsWith('\n') ? `${current}\n` : current
   const next = `${prefix}${line}\n`
 

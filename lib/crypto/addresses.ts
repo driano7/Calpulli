@@ -4,13 +4,7 @@
  * Graceful fallbacks for demo mode.
  */
 
-export type NetworkKey =
-  | 'ETHEREUM'
-  | 'BASE'
-  | 'ARBITRUM'
-  | 'OPTIMISM'
-  | 'LIGHTNING'
-  | 'BITCOIN'
+export type NetworkKey = 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM' | 'LIGHTNING' | 'BITCOIN'
 
 export interface WalletConfig {
   network: NetworkKey
@@ -22,10 +16,8 @@ export interface WalletConfig {
 }
 
 const TESTNET_MODE = process.env.NEXT_PUBLIC_CHAIN_MODE !== 'MAINNET'
-const EVM_WALLET =
-  process.env.CRYPTO_WALLET_EVM || '0xD717D02a2434f8506b14143F60d998337D6F5649'
-const LIGHTNING_WALLET =
-  process.env.CRYPTO_WALLET_LIGHTNING || 'calpulli@walletofsatoshi.com'
+const EVM_WALLET = process.env.CRYPTO_WALLET_EVM || '0xD717D02a2434f8506b14143F60d998337D6F5649'
+const LIGHTNING_WALLET = process.env.CRYPTO_WALLET_LIGHTNING || 'calpulli@walletofsatoshi.com'
 // Sin fallback a propósito: una dirección BTC inventada podría ser de
 // alguien más. La red solo aparece cuando la variable está configurada.
 const BTC_WALLET = process.env.CRYPTO_WALLET_BTC || ''
@@ -36,28 +28,36 @@ export const WALLETS: WalletConfig[] = [
     label: TESTNET_MODE ? 'Ethereum Sepolia' : 'Ethereum (EVM)',
     address: EVM_WALLET,
     icon: '⟠',
-    hint: TESTNET_MODE ? 'ETH de prueba y USDC de Circle (Sepolia).' : 'ETH y stablecoins USDT / USDC (ERC-20) en mainnet',
+    hint: TESTNET_MODE
+      ? 'ETH de prueba y USDC de Circle (Sepolia).'
+      : 'ETH y stablecoins USDT / USDC (ERC-20) en mainnet',
   },
   {
     network: 'BASE',
     label: TESTNET_MODE ? 'Base Sepolia' : 'Base',
     address: EVM_WALLET,
     icon: '🔵',
-    hint: TESTNET_MODE ? 'ETH de prueba y USDC de Circle (Base Sepolia).' : 'Comisiones mínimas, ideal para montos pequeños. USDT / USDC soportados.',
+    hint: TESTNET_MODE
+      ? 'ETH de prueba y USDC de Circle (Base Sepolia).'
+      : 'Comisiones mínimas, ideal para montos pequeños. USDT / USDC soportados.',
   },
   {
     network: 'ARBITRUM',
     label: TESTNET_MODE ? 'Arbitrum Sepolia' : 'Arbitrum',
     address: EVM_WALLET,
     icon: '🔷',
-    hint: TESTNET_MODE ? 'ETH de prueba y USDC de Circle (Arbitrum Sepolia).' : 'ETH y stablecoins USDT / USDC en Arbitrum One',
+    hint: TESTNET_MODE
+      ? 'ETH de prueba y USDC de Circle (Arbitrum Sepolia).'
+      : 'ETH y stablecoins USDT / USDC en Arbitrum One',
   },
   {
     network: 'OPTIMISM',
     label: TESTNET_MODE ? 'Optimism Sepolia' : 'Optimism',
     address: EVM_WALLET,
     icon: '🔴',
-    hint: TESTNET_MODE ? 'ETH de prueba y USDC de Circle (OP Sepolia).' : 'ETH y stablecoins USDT / USDC en Optimism',
+    hint: TESTNET_MODE
+      ? 'ETH de prueba y USDC de Circle (OP Sepolia).'
+      : 'ETH y stablecoins USDT / USDC en Optimism',
   },
   {
     network: 'LIGHTNING',

@@ -256,7 +256,6 @@ export function JamaicaJourney() {
           </Reveal>
         </section>
 
-
         <DetailToggle
           accent={TALAVERA}
           price={journey.price}

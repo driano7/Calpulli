@@ -114,9 +114,7 @@ export function computeFiatTotal(
   for (const item of items) {
     const people = Math.max(1, Number(item.peopleCount) || 1)
     const unit = priceForExperience(item.experienceId)
-    const finalUnit = partner
-      ? applyDiscount(unit, partner.guestDiscountPct).finalAmount
-      : unit
+    const finalUnit = partner ? applyDiscount(unit, partner.guestDiscountPct).finalAmount : unit
     total += finalUnit * people
   }
   return Math.round(total * 100) / 100

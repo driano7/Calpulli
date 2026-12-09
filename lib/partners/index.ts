@@ -237,7 +237,16 @@ export async function ensureDemoPartnerIfEnabled(ref: unknown): Promise<void> {
     await turso.execute({
       sql: `INSERT OR IGNORE INTO partners (slug, referral_code, name, type, status, guest_discount_pct, commission_pct, attribution_days)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: ['hostal-calpulli-demo', 'hostalcalpulli', 'Hostal Calpulli', 'HOSTEL', 'ACTIVE', 0.1, 0.1, 30],
+      args: [
+        'hostal-calpulli-demo',
+        'hostalcalpulli',
+        'Hostal Calpulli',
+        'HOSTEL',
+        'ACTIVE',
+        0.1,
+        0.1,
+        30,
+      ],
     })
   } catch {
     // best effort

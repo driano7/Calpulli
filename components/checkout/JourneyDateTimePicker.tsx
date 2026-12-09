@@ -38,6 +38,13 @@ interface JourneyDateTimePickerProps {
 // Horarios provisionales (3 opciones) en lo que Donovan define los definitivos.
 const TIME_SLOTS = ['09:00', '12:00', '17:00']
 
+function toLocalISODate(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 export function JourneyDateTimePicker({
   item,
   onChange,
@@ -70,7 +77,7 @@ export function JourneyDateTimePicker({
 
   const isDateAllowed = (d: Date): boolean => {
     if (!allowedDatesSet) return true
-    const iso = d.toISOString().slice(0, 10)
+    const iso = toLocalISODate(d)
     return allowedDatesSet.has(iso)
   }
 
@@ -87,7 +94,7 @@ export function JourneyDateTimePicker({
 
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return
-    const iso = date.toISOString().slice(0, 10)
+    const iso = toLocalISODate(date)
     setSelectedDate(date)
     const time = dateTimeMap?.[iso] || selectedTime
     setSelectedTime(time)
@@ -123,7 +130,7 @@ export function JourneyDateTimePicker({
   const isLuchaMode = Boolean(dateTimeMap)
 
   return (
-    <div className="relative w-full">
+    <div className="relative z-40 w-full">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -161,7 +168,7 @@ export function JourneyDateTimePicker({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.97 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:border-orange-500/35 dark:bg-zinc-900/95 dark:ring-white/10"
+          className="dark:border-orange-500/35 mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:bg-zinc-900/95 dark:ring-white/10"
         >
           <div className="flex flex-col gap-6 lg:flex-row">
             {/* Izquierda: Calendario */}
@@ -200,32 +207,47 @@ export function JourneyDateTimePicker({
                 locale={dateLocale}
                 weekStartsOn={1}
                 classNames={{
-                  root: 'space-y-2',
-                  month: 'space-y-2',
+                  root: 'w-full max-w-full',
+                  months: 'w-full',
+                  month: 'w-full space-y-2',
                   caption: 'flex items-center justify-between px-2 py-1.5',
                   caption_label:
-                    'text-sm font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight',
+                    'text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100',
+                  nav: 'flex items-center gap-1',
                   nav_button:
-                    'p-1.5 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-900/30 transition-colors duration-200',
-                  nav_button_previous: 'ml-auto',
-                  nav_button_next: 'mr-auto',
-                  weekdays:
-                    'flex justify-center text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1',
-                  day: 'h-10 w-10 flex items-center justify-center text-sm rounded-xl transition-colors duration-200',
-                  day_button:
-                    'h-10 w-10 flex items-center justify-center text-sm rounded-xl transition-colors duration-200',
-                  selected: 'bg-orange-500 text-white shadow-sm shadow-orange-500/40',
-                  today: 'ring-2 ring-orange-500 dark:ring-orange-400',
-                  disabled:
-                    'cursor-not-allowed bg-[linear-gradient(to_top_right,transparent_47%,rgba(150,150,150,0.55)_47%,rgba(150,150,150,0.55)_53%,transparent_53%)] text-zinc-400 opacity-60 dark:text-zinc-500',
-                  outside: 'opacity-25 text-zinc-400',
+                    'rounded-xl p-1.5 transition-colors duration-200 hover:bg-pink-50 dark:hover:bg-pink-900/30',
+                  nav_button_previous: 'order-1',
+                  nav_button_next: 'order-2',
+                  table: 'w-full table-fixed border-collapse',
+                  head_row: 'grid grid-cols-7',
+                  head_cell:
+                    'py-2 text-center text-xs font-semibold text-zinc-500 dark:text-zinc-400',
+                  row: 'grid grid-cols-7',
+                  cell: 'flex items-center justify-center p-0.5',
+                  day: 'flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-[#E4007C] transition-colors duration-200 hover:bg-pink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 dark:text-[#FF63B4] dark:hover:bg-pink-900/40',
+                  day_selected:
+                    'bg-[#E4007C] text-zinc-950 shadow-sm shadow-pink-500/40 hover:bg-[#E4007C] hover:text-zinc-950 dark:bg-[#E4007C] dark:text-white dark:hover:bg-[#E4007C] dark:hover:text-white',
+                  day_today: 'ring-2 ring-[#E4007C] ring-offset-2 dark:ring-offset-zinc-900',
+                  day_disabled:
+                    'cursor-not-allowed bg-transparent text-zinc-400 opacity-100 hover:bg-transparent dark:text-zinc-600',
+                  day_outside: 'text-zinc-300 opacity-40 dark:text-zinc-700',
                 }}
               />
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 px-2 text-[11px] text-zinc-600 dark:text-zinc-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#E4007C]" aria-hidden />
+                  {isEs ? 'Disponible' : 'Available'}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600" aria-hidden />
+                  {isEs ? 'No disponible' : 'Unavailable'}
+                </span>
+              </div>
               <p className="mt-3 px-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                 {isEs ? (
                   <>
-                    Las reservas se hacen con <strong>1 día de anticipación</strong>. ¿Quieres
-                    venir hoy? Revisa la disponibilidad por{' '}
+                    Las reservas se hacen con <strong>1 día de anticipación</strong>. ¿Quieres venir
+                    hoy? Revisa la disponibilidad por{' '}
                     <a
                       href={BRAND.whatsappUrl}
                       target="_blank"
@@ -238,8 +260,8 @@ export function JourneyDateTimePicker({
                   </>
                 ) : (
                   <>
-                    Bookings are made with <strong>1 day in advance</strong>. Want to come
-                    today? Check availability on{' '}
+                    Bookings are made with <strong>1 day in advance</strong>. Want to come today?
+                    Check availability on{' '}
                     <a
                       href={BRAND.whatsappUrl}
                       target="_blank"
@@ -289,9 +311,7 @@ export function JourneyDateTimePicker({
                     disabled={!selectedDate}
                     className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-zinc-900 dark:text-white"
                   >
-                    <option value="">
-                      {isEs ? 'Selecciona un horario' : 'Select a time'}
-                    </option>
+                    <option value="">{isEs ? 'Selecciona un horario' : 'Select a time'}</option>
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
                         {slot}
@@ -326,7 +346,7 @@ export function JourneyDateTimePicker({
               <button
                 type="button"
                 onClick={() => {
-                  const iso = selectedDate!.toISOString().slice(0, 10)
+                  const iso = toLocalISODate(selectedDate!)
                   onChange(item.lineId, iso, selectedTime)
                   setOpen(false)
                 }}

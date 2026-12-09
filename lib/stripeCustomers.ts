@@ -45,9 +45,7 @@ export async function getStripeCustomerId(userId: string): Promise<string | null
  * Devuelve el Stripe Customer del usuario, creándolo si no existe (o si el
  * guardado ya no existe en Stripe). Devuelve null ante cualquier error.
  */
-export async function getOrCreateStripeCustomer(
-  user: StripeCustomerUser
-): Promise<string | null> {
+export async function getOrCreateStripeCustomer(user: StripeCustomerUser): Promise<string | null> {
   try {
     const stripe = getStripeClient()
     const existing = await getStripeCustomerId(user.id)

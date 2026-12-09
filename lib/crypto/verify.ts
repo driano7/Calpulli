@@ -43,9 +43,7 @@ interface ExplorerCfg {
   chainId: number | null
 }
 
-function explorerConfig(
-  network: 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM'
-): ExplorerCfg {
+function explorerConfig(network: 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM'): ExplorerCfg {
   const mainnet = NETWORK_MODE === 'MAINNET'
   // La key puede vivir con el nombre público (la usa también el polling del
   // navegador) o solo del lado del servidor con el nombre que Donovan ya
@@ -101,9 +99,7 @@ function explorerParams(cfg: ExplorerCfg, entries: Record<string, string>): URLS
 }
 
 const MEMPOOL_BASE =
-  NETWORK_MODE === 'MAINNET'
-    ? 'https://mempool.space/api'
-    : 'https://mempool.space/testnet/api'
+  NETWORK_MODE === 'MAINNET' ? 'https://mempool.space/api' : 'https://mempool.space/testnet/api'
 
 /**
  * Poll once: check current on-chain status.
@@ -162,7 +158,9 @@ const statusCache = new Map<
 export async function pollPaymentStatus(
   config: VerifyConfig
 ): Promise<{ status: PaymentStatus; message: string }> {
-  const key = `${config.network}|${config.txHash || ''}|${config.address || ''}|${config.invoice || ''}`
+  const key = `${config.network}|${config.txHash || ''}|${config.address || ''}|${
+    config.invoice || ''
+  }`
   const hit = statusCache.get(key)
   const ttl = hit?.result.status === 'CONFIRMED' ? 300_000 : 20_000
   if (hit && Date.now() - hit.at < ttl) return hit.result
@@ -175,9 +173,7 @@ export async function pollPaymentStatus(
 async function verifyEvm(
   config: VerifyConfig
 ): Promise<{ status: PaymentStatus; message: string }> {
-  const cfg = explorerConfig(
-    config.network as 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM'
-  )
+  const cfg = explorerConfig(config.network as 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM')
   if (!cfg.baseUrl) {
     return { status: 'ERROR', message: 'Red no configurada.' }
   }
@@ -341,8 +337,7 @@ async function fetchTransfersForHash(
             to: String(tx.to || ''),
             value: String(tx.value || '0'),
             timeStamp: Number(tx.timeStamp) || 0,
-            receiptStatus:
-              tx.txreceipt_status != null ? String(tx.txreceipt_status) : null,
+            receiptStatus: tx.txreceipt_status != null ? String(tx.txreceipt_status) : null,
           }
         } else {
           out.tokens.push({
@@ -488,9 +483,7 @@ export async function verifyPaymentForServer(config: VerifyConfig): Promise<{
     }
   }
 
-  const cfg = explorerConfig(
-    config.network as 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM'
-  )
+  const cfg = explorerConfig(config.network as 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM')
 
   try {
     const transfers = await fetchTransfersForHash(cfg, config.address, config.txHash)

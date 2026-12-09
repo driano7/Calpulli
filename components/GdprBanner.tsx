@@ -50,7 +50,7 @@ export function GdprBanner({ className = '' }: GdprBannerProps) {
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
               {t('gdpr.badge')}
-              <span className="bg-emerald-500/15 rounded-full px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                 GDPR
               </span>
             </p>

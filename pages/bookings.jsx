@@ -119,10 +119,7 @@ export default function BookingsPage() {
             : [],
       })
       const seenRefs = new Set()
-      const guestBookings = [
-        ...readStored('calpulli_bookings'),
-        ...readStored('amaxing_bookings'),
-      ]
+      const guestBookings = [...readStored('calpulli_bookings'), ...readStored('amaxing_bookings')]
         .map(normalizeStored)
         .filter((b) => {
           const key = b.bookingReference || b.id
@@ -911,8 +908,14 @@ export default function BookingsPage() {
                       {booking.partner ? (
                         <p className="mb-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                           {isEs
-                            ? `Vía ${booking.partner.name} · ${formatPriceMXN(booking.partner.originalAmount || 0, 'es')} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`
-                            : `Via ${booking.partner.name} · ${formatPriceMXN(booking.partner.originalAmount || 0, 'es')} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`}
+                            ? `Vía ${booking.partner.name} · ${formatPriceMXN(
+                                booking.partner.originalAmount || 0,
+                                'es'
+                              )} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`
+                            : `Via ${booking.partner.name} · ${formatPriceMXN(
+                                booking.partner.originalAmount || 0,
+                                'es'
+                              )} → ${formatPriceMXN(booking.partner.finalAmount || 0, 'es')}`}
                         </p>
                       ) : null}
                       <div className="mt-auto flex items-center justify-between border-t border-zinc-200 pt-3 dark:border-white/10">

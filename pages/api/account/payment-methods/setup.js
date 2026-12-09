@@ -30,8 +30,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'No se pudo preparar el registro de tu tarjeta' })
     }
 
-    const origin =
-      req.headers.origin || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+    const origin = req.headers.origin || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
     const stripe = getStripeClient()
     const session = await stripe.checkout.sessions.create({
       mode: 'setup',

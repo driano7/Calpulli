@@ -173,9 +173,8 @@ export function PaymentLinkGenerator({ partner, partnerId }) {
       <div>
         <h3 className="text-sm font-bold">Liga de pago para una venta nueva</h3>
         <p className="mt-1 text-xs text-zinc-500">
-          El precio se calcula con tu descuento de invitado (
-          {partner?.guestDiscountPct ?? 0}%). Al pagarse, la reserva se crea sola con tu
-          atribución.
+          El precio se calcula con tu descuento de invitado ({partner?.guestDiscountPct ?? 0}%). Al
+          pagarse, la reserva se crea sola con tu atribución.
         </p>
       </div>
       <form onSubmit={generate} className="grid gap-3 sm:grid-cols-2">

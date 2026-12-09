@@ -24,7 +24,9 @@ const hits = new Map()
 
 function lightLimit(req) {
   const ip =
-    String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+    String(req.headers['x-forwarded-for'] || '')
+      .split(',')[0]
+      .trim() ||
     req.socket?.remoteAddress ||
     'unknown'
   const now = Date.now()
@@ -44,9 +46,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
   if (!lightLimit(req)) {
-    return res
-      .status(429)
-      .json({ error: 'Demasiadas consultas. Espera un momento.' })
+    return res.status(429).json({ error: 'Demasiadas consultas. Espera un momento.' })
   }
 
   const network = String(req.query.network || '').toUpperCase()

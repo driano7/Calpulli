@@ -46,7 +46,6 @@ const pageTranslations = {
   },
 }
 
-
 export async function getStaticProps() {
   // Los fijados (3 festividades) + los que rotan (6). El orden lo decide
   // getFeaturedLocalPicks, no el orden del archivo.
@@ -269,7 +268,6 @@ export default function LocalPicksPage({ picksEs, picksEn }) {
               </div>
             </section>
           )}
-
 
           {guides.length > 0 && (
             <section className="mb-16">

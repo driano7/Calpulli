@@ -294,8 +294,8 @@ export default async function handler(req, res) {
             payment_intent_data: { setup_future_usage: 'off_session' },
           }
         : customerEmail
-          ? { customer_email: customerEmail }
-          : {}),
+        ? { customer_email: customerEmail }
+        : {}),
       locale: locale === 'es' ? 'es-419' : 'auto',
       metadata,
       success_url: `${baseUrl}/checkout?status=success&session_id={CHECKOUT_SESSION_ID}`,

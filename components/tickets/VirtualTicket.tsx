@@ -84,9 +84,7 @@ export function VirtualTicket({
   const [canShareTicket, setCanShareTicket] = useState(false)
 
   useEffect(() => {
-    setCanShareTicket(
-      typeof navigator !== 'undefined' && typeof navigator.share === 'function'
-    )
+    setCanShareTicket(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
   }, [])
 
   const [qrValue, setQrValue] = useState<string>(() => {

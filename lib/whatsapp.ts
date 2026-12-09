@@ -68,7 +68,7 @@ export function getWhatsAppMessage(pathname: string, lang: WhatsAppLang | string
         'Hola, quiero información de la ruta editorial de Luchas (Arena México / Arena Coliseo) y cómo explorarla por mi cuenta.',
         'Hi, I would like information about the Luchas editorial route (Arena Mexico / Arena Coliseo) and how to explore it independently.',
         'Bonjour, je voudrais des informations sur l’itinéraire éditorial de Luchas (Arena Mexico / Arena Coliseo) et comment le découvrir par moi-même.',
-        "Ciao, vorrei informazioni sul percorso editoriale di Luchas (Arena Mexico / Arena Coliseo) e su come esplorarlo autonomamente.",
+        'Ciao, vorrei informazioni sul percorso editoriale di Luchas (Arena Mexico / Arena Coliseo) e su come esplorarlo autonomamente.',
         'Olá, gostaria de informações sobre a rota editorial de Luchas (Arena México / Arena Coliseo) e como explorá-la por conta própria.'
       )
     }

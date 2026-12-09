@@ -111,7 +111,7 @@ export default function Stories() {
                   <div className="p-6">
                     <div className="mb-3 flex items-center gap-2 text-sm text-zinc-500">
                       {story.icon && (
-                        <span className="bg-orange-500/15 flex h-6 w-6 items-center justify-center rounded-full text-orange-500">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500/15 text-orange-500">
                           <story.icon className="h-3.5 w-3.5" />
                         </span>
                       )}

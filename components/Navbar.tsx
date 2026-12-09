@@ -203,7 +203,7 @@ export function Navbar() {
             // los círculos se quitaron el 2026-11-14 y Donovan pidió
             // restaurarlos el 2026-11-20).
             atTop
-              ? 'max-w-[1100px] gap-4 px-5 py-3 border-black/5 bg-white/80 text-zinc-900 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-black/60 dark:text-white'
+              ? 'max-w-[1100px] gap-4 border-black/5 bg-white/80 px-5 py-3 text-zinc-900 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-black/60 dark:text-white'
               : 'max-w-md gap-1.5 border-transparent bg-transparent px-3 py-1.5 text-zinc-900 shadow-none backdrop-blur-none dark:text-white'
           )}
         >
@@ -211,7 +211,9 @@ export function Navbar() {
             <Link href="/" className="group flex items-center" aria-label="Calpulli CDMX">
               <motion.div
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0 }}
@@ -221,11 +223,11 @@ export function Navbar() {
                     'flex h-10 w-10 items-center justify-center overflow-hidden rounded-full transition-transform group-hover:rotate-6',
                     atTop ? '' : 'shadow-lg ring-1 ring-black/10 dark:ring-white/20'
                   )}
-                style={{
-                  background:
-                    'linear-gradient(135deg, #E4007C 0%, #BE1588 25%, #9F0E7F 50%, #7B2BD9 75%, #6A0568 100%)',
-                }}
-              >
+                  style={{
+                    background:
+                      'linear-gradient(135deg, #E4007C 0%, #BE1588 25%, #9F0E7F 50%, #7B2BD9 75%, #6A0568 100%)',
+                  }}
+                >
                   <Image
                     src="/static/images/jaguarBaja.png"
                     alt="Calpulli CDMX"
@@ -249,7 +251,10 @@ export function Navbar() {
 
           <div className="flex flex-1 items-center justify-end gap-4">
             <nav
-              className={classNames('items-center gap-1 lg:gap-2', atTop ? 'hidden sm:flex' : 'hidden')}
+              className={classNames(
+                'items-center gap-1 lg:gap-2',
+                atTop ? 'hidden sm:flex' : 'hidden'
+              )}
             >
               {navItems.map((item, index) => (
                 <Link
@@ -353,40 +358,48 @@ export function Navbar() {
               {/* Language Toggle */}
               <motion.div
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0.09 }}
               >
                 <button
-                type="button"
-                onClick={() => setLanguage(currentLanguage === 'es' ? 'en' : 'es')}
-                disabled={isChanging}
-                aria-label={
-                  currentLanguage === 'es'
-                    ? 'Change language to English'
-                    : 'Cambiar idioma a Español'
-                }
-                className={classNames(
-                  'flex h-10 items-center justify-center gap-2 rounded-full text-xs font-black uppercase transition-all',
-                  atTop
-                    ? 'bg-transparent px-3.5 text-gray-800 hover:bg-black/5 dark:text-gray-100 dark:hover:bg-white/10'
-                    : 'w-10 border border-black/5 bg-white/70 px-0 text-gray-800 shadow-lg backdrop-blur-md hover:bg-white/90 dark:border-white/10 dark:bg-zinc-900/60 dark:text-gray-100 dark:hover:bg-zinc-900/80',
-                  isChanging ? 'pointer-events-none opacity-60' : ''
-                )}
-              >
-                <span className="text-base leading-none">{currentLanguage === 'es' ? '🇲🇽' : '🇺🇸'}</span>
-                <span
-                  className={atTop ? 'text-[0.8rem] font-black uppercase tracking-[0.25em]' : 'hidden'}
+                  type="button"
+                  onClick={() => setLanguage(currentLanguage === 'es' ? 'en' : 'es')}
+                  disabled={isChanging}
+                  aria-label={
+                    currentLanguage === 'es'
+                      ? 'Change language to English'
+                      : 'Cambiar idioma a Español'
+                  }
+                  className={classNames(
+                    'flex h-10 items-center justify-center gap-2 rounded-full text-xs font-black uppercase transition-all',
+                    atTop
+                      ? 'bg-transparent px-3.5 text-gray-800 hover:bg-black/5 dark:text-gray-100 dark:hover:bg-white/10'
+                      : 'w-10 border border-black/5 bg-white/70 px-0 text-gray-800 shadow-lg backdrop-blur-md hover:bg-white/90 dark:border-white/10 dark:bg-zinc-900/60 dark:text-gray-100 dark:hover:bg-zinc-900/80',
+                    isChanging ? 'pointer-events-none opacity-60' : ''
+                  )}
                 >
-                  {currentLanguage === 'es' ? 'ES' : 'EN'}
-                </span>
+                  <span className="text-base leading-none">
+                    {currentLanguage === 'es' ? '🇲🇽' : '🇺🇸'}
+                  </span>
+                  <span
+                    className={
+                      atTop ? 'text-[0.8rem] font-black uppercase tracking-[0.25em]' : 'hidden'
+                    }
+                  >
+                    {currentLanguage === 'es' ? 'ES' : 'EN'}
+                  </span>
                 </button>
               </motion.div>
 
               <motion.div
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0.18 }}
@@ -399,7 +412,9 @@ export function Navbar() {
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0.27 }}
@@ -415,8 +430,8 @@ export function Navbar() {
                     bookingsActive
                       ? 'bg-[#C1440E] text-white shadow-[0_0_0_3px_rgba(193,68,14,0.18)]'
                       : atTop
-                        ? 'text-zinc-500 hover:bg-[#C1440E]/10 hover:text-[#C1440E] dark:text-zinc-400 dark:hover:bg-[#C1440E]/15 dark:hover:text-[#E06A38]'
-                        : 'border border-black/5 bg-white/70 text-zinc-500 shadow-lg backdrop-blur-md hover:bg-white/90 hover:text-[#C1440E] dark:border-white/10 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:bg-zinc-900/80'
+                      ? 'text-zinc-500 hover:bg-[#C1440E]/10 hover:text-[#C1440E] dark:text-zinc-400 dark:hover:bg-[#C1440E]/15 dark:hover:text-[#E06A38]'
+                      : 'border border-black/5 bg-white/70 text-zinc-500 shadow-lg backdrop-blur-md hover:bg-white/90 hover:text-[#C1440E] dark:border-white/10 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:bg-zinc-900/80'
                   )}
                 >
                   <motion.span
@@ -443,7 +458,9 @@ export function Navbar() {
               {user && !authLoading && (
                 <motion.div
                   initial={
-                    shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                   }
                   animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                   transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0.36 }}
@@ -460,7 +477,9 @@ export function Navbar() {
               {/* Theme Toggle — rightmost icon */}
               <motion.div
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.8, filter: 'blur(6px)' }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26, delay: 0.45 }}
