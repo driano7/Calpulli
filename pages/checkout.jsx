@@ -859,7 +859,7 @@ export default function CheckoutPage() {
         headers,
         body: JSON.stringify({
           network,
-          asset: 'ETH',
+          asset: 'USDC',
           items: buildCryptoItems(),
           referralCode: partnerRef || undefined,
           placement: partnerPlacement || undefined,
@@ -1279,7 +1279,7 @@ export default function CheckoutPage() {
 
         <CryptoPayment
           open={showCryptoModal}
-          amount={displaySubtotal}
+          amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
           currency={locale === 'es' ? 'MXN' : 'USD'}
           onClose={() => setShowCryptoModal(false)}
           onConfirmed={confirmCryptoPayment}
