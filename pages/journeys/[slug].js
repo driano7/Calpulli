@@ -20,6 +20,7 @@ import { RomaJourney } from '@/components/journeys/RomaJourney'
 import { JamaicaJourney } from '@/components/journeys/JamaicaJourney'
 import { Reveal } from '@/components/journeys/Reveal'
 import ShareJourneyButton from '@/components/ShareJourneyButton'
+import AICheckoutPrompt from '@/components/AICheckoutPrompt'
 
 function JourneyDetail({ journey }) {
   const { currentLanguage } = useLanguage()
@@ -191,6 +192,10 @@ export default function JourneyDetailPage({ journey }) {
   return (
     <>
       <JourneyDetail journey={journey} />
+      <AICheckoutPrompt
+        journeyTitle={journeyTitle}
+        journeyPath={`/journeys/${journey.slug}`}
+      />
       <ShareJourneyButton
         lang={isEs ? 'es' : 'en'}
         title={journeyTitle}
