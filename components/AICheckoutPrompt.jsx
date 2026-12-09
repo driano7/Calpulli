@@ -36,7 +36,7 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
           'Do not add the Journey to a cart or send me to checkout. If I want a guided or private experience, direct me to contact Calpulli on WhatsApp for a proposal; do not claim it is available or reserved.',
           'Do not request or share passwords, security codes or card details. Do not submit forms or make bookings on my behalf.',
           'If you cannot browse, give me clear instructions to explore the information manually.',
-        ].join('\\n\\n')
+        ].join('\n\n')
 
     try {
       if (navigator.clipboard?.writeText) {
