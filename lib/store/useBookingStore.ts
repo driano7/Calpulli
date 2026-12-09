@@ -1,7 +1,6 @@
 'use client'
 
 import { create } from 'zustand'
-import type { DayPicker } from 'react-day-picker'
 
 interface BookingStore {
   experienceId: string | null
@@ -24,10 +23,10 @@ export const useBookingStore = create<BookingStore>((set) => ({
   totalPrice: 0,
   participantNames: [],
   setExperienceId: (id) => set({ experienceId: id }),
-  setDate: (date) => set({ date, totalPrice: date ? 250 * (date ? 1 : 1) : 0 }),
+  setDate: (date) => set({ date, totalPrice: date ? 250 : 0 }),
   setGuestsCount: (count) => set({ guestsCount: Math.min(count, 20) }),
   setParticipantName: (name) =>
-    set({ participantNames: [...(get()?.participantNames || []), name] }),
+    set((state) => ({ participantNames: [...state.participantNames, name] })),
   setTotalPrice: (price) => set({ totalPrice: price }),
   resetBooking: () =>
     set({ experienceId: null, date: null, guestsCount: 1, totalPrice: 0, participantNames: [] }),
