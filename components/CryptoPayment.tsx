@@ -503,6 +503,11 @@ export function CryptoPayment({
                 <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
                   ${amount.toLocaleString()} MXN
                 </h3>
+                {process.env.NEXT_PUBLIC_CHAIN_MODE !== 'MAINNET' && (
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                    {isEs ? 'TESTNET · importe fijo de prueba' : 'TESTNET · fixed test amount'}
+                  </p>
+                )}
                 {selectedWallet && quote && (
                   <p className="mt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                     {isEs ? 'Paga' : 'Pay'}{' '}
