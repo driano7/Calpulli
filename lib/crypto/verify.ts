@@ -80,11 +80,17 @@ function explorerConfig(
       chainId: mainnet ? 42161 : 421614,
     }
   }
-  return {
-    baseUrl: 'https://api.etherscan.io/v2/api',
-    apiKey: etherscanKey,
-    chainId: mainnet ? 1 : 11155111,
-  }
+  return mainnet
+    ? {
+        baseUrl: 'https://api.etherscan.io/v2/api',
+        apiKey: etherscanKey,
+        chainId: 1,
+      }
+    : {
+        baseUrl: 'https://eth-sepolia.blockscout.com/api',
+        apiKey: null,
+        chainId: null,
+      }
 }
 
 function explorerParams(cfg: ExplorerCfg, entries: Record<string, string>): URLSearchParams {
