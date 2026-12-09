@@ -106,8 +106,8 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
                 ? '¡Instrucciones copiadas!'
                 : 'Instructions copied!'
               : isEs
-                ? 'Copiar instrucciones'
-                : 'Copy instructions'}
+              ? 'Copiar instrucciones'
+              : 'Copy instructions'}
           </button>
           <p className="mt-2 text-center text-[11px] text-zinc-500 dark:text-zinc-400">
             {isEs ? 'Pega el texto en tu asistente de IA' : 'Paste the text into your AI assistant'}
