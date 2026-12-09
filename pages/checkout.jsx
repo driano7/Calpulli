@@ -2259,7 +2259,7 @@ export default function CheckoutPage() {
       </div>
       <CryptoPayment
         open={showCryptoModal}
-        amount={displaySubtotal}
+        amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
         currency={locale === 'es' ? 'MXN' : 'USD'}
         onClose={() => setShowCryptoModal(false)}
         onConfirmed={confirmCryptoPayment}
