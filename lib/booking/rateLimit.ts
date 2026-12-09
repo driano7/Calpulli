@@ -11,22 +11,19 @@
 // En producción serverless (Vercel con múltiples instancias), Redis es
 // obligatorio para compartir el contador entre instancias.
 
-const MAX_REQUESTS = 50            // Máximo de reservas permitidas
-const WINDOW_MS = 10 * 60 * 1000   // Ventana de 10 minutos
-const BLOCK_MS = 60 * 60 * 1000    // Bloqueo de 1 hora si se excede
+const MAX_REQUESTS = 50
+const WINDOW_MS = 10 * 60 * 1000
+const BLOCK_MS = 60 * 60 * 1000
 
-// IP -> { timestamps: number[], blockedUntil: number }  (fallback memoria)
+// IP -> { timestamps: number[], blockedUntil: number } (fallback memoria)
 const ipRecords = new Map()
 
 function getClientIP(req) {
   const forwarded = req.headers['x-forwarded-for']
-  if (forwarded) {
-    return String(forwarded).split(',')[0].trim()
-  }
+  if (forwarded) return String(forwarded).split(',')[0].trim()
   return req.socket?.remoteAddress || 'unknown'
 }
 
-/* ─── Redis / Vercel KV client ─── */
 let redisClient: any = null
 let redisReady = false
 
@@ -38,7 +35,6 @@ function initRedis() {
   const redisUrl = process.env.REDIS_URL
 
   if (kvUrl && kvToken) {
-    // Vercel KV REST API (no requiere paquete npm adicional)
     redisClient = {
       type: 'vercel-kv',
       base: kvUrl.replace(/\/$/, ''),
@@ -50,15 +46,12 @@ function initRedis() {
 
   if (redisUrl) {
     try {
-      // Intento de importar ioredis (paquete opcional: npm i ioredis)
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const IORedis = require('ioredis')
       redisClient = new IORedis(redisUrl)
       redisClient.on('error', () => void 0)
       redisReady = true
       return redisClient
     } catch {
-      // ioredis no instalado: caer a memoria local
       redisClient = null
       redisReady = true
       return null
@@ -74,7 +67,6 @@ async function redisIncr(key: string): Promise<number | null> {
   if (!client) return null
 
   if (client.type === 'vercel-kv') {
-    // Vercel KV REST: INCR via /{key} con método POST y body type=incr
     try {
       const res = await fetch(`${client.base}/${encodeURIComponent(key)}`, {
         method: 'POST',
@@ -89,7 +81,6 @@ async function redisIncr(key: string): Promise<number | null> {
     }
   }
 
-  // ioredis
   try {
     return await client.incr(key)
   } catch {
@@ -169,15 +160,13 @@ async function redisGet(key: string): Promise<string | null> {
   }
 }
 
-/* ─── Interfaz de resultado ─── */
-
 interface RateLimitResult {
   allowed: boolean
   reason?: 'rate_limited' | 'blocked'
-  remaining?: number        // Cuántas peticiones quedan en la ventana
-  remainingSeconds?: number // Segundos de bloqueo restante
+  remaining?: number
+  remainingSeconds?: number
   limit?: number
-  reset?: number            // Timestamp Unix cuando se resetea la ventana
+  reset?: number
   message?: string
 }
 
@@ -188,8 +177,6 @@ interface RateLimitHeaders {
   'Retry-After'?: string
 }
 
-/* ─── Función principal (async por Redis) ─── */
-
 export async function checkRateLimit(req): Promise<RateLimitResult> {
   const ip = getClientIP(req)
   const now = Date.now()
@@ -197,7 +184,6 @@ export async function checkRateLimit(req): Promise<RateLimitResult> {
   const key = `ratelimit:${ip}`
   const blockKey = `block:${ip}`
 
-  // 1. Verificar si la IP está bloqueada (Redis o memoria)
   let blockedUntil = 0
   const blockRaw = await redisGet(blockKey)
   if (blockRaw !== null && blockRaw !== '') {
@@ -219,32 +205,23 @@ export async function checkRateLimit(req): Promise<RateLimitResult> {
     }
   }
 
-  // 2. Incrementar contador en la ventana actual
   let count: number | null = null
   const memRecord = ipRecords.get(ip) || { timestamps: [], blockedUntil: 0 }
-
-  // Limpiar timestamps viejos de memoria (solo para fallback)
   memRecord.timestamps = memRecord.timestamps.filter((t) => now - t < WINDOW_MS)
 
   count = await redisIncr(key)
   if (count === null) {
-    // Fallback a memoria local
     memRecord.timestamps.push(now)
     ipRecords.set(ip, memRecord)
     count = memRecord.timestamps.length
   }
 
-  // Establecer expiración de la clave en Redis (solo la primera vez de la ventana)
-  if (count === 1) {
-    await redisExpire(key, Math.ceil(WINDOW_MS / 1000))
-  }
+  if (count === 1) await redisExpire(key, Math.ceil(WINDOW_MS / 1000))
 
-  // 3. Verificar si se excedió el límite
   if (count >= MAX_REQUESTS) {
     await redisSetex(blockKey, Math.ceil(BLOCK_MS / 1000), '1')
-    if (!initRedis()) {
-      ipRecords.get(ip)!.blockedUntil = now + BLOCK_MS
-    }
+    if (!initRedis()) ipRecords.get(ip)!.blockedUntil = now + BLOCK_MS
+
     return {
       allowed: false,
       reason: 'rate_limited',
@@ -264,8 +241,6 @@ export async function checkRateLimit(req): Promise<RateLimitResult> {
   }
 }
 
-/* ─── Generar headers RateLimit-* para la respuesta 429 ─── */
-
 export function rateLimitHeaders(result: RateLimitResult): RateLimitHeaders {
   const headers: RateLimitHeaders = {
     'RateLimit-Limit': String(result.limit ?? MAX_REQUESTS),
@@ -281,15 +256,3 @@ export function rateLimitHeaders(result: RateLimitResult): RateLimitHeaders {
 export async function getRateLimitStatus(req): Promise<RateLimitResult> {
   return checkRateLimit(req)
 }
-
-/* Nota: para usar esto en las API routes, cambiar checkRateLimit(req) por
- * await checkRateLimit(req) y agregar los headers RateLimit-* en la respuesta 429:
- *
- *   const rl = await checkRateLimit(req)
- *   if (!rl.allowed) {
- *     return res.status(429).json({
- *       error: rl.message,
- *       ...rateLimitHeaders(rl),
- *     })
- *   }
- */
