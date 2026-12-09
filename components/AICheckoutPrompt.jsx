@@ -3,8 +3,7 @@
 import { useState } from 'react'
 import { Check, Copy, Sparkles } from 'lucide-react'
 import { useLanguage } from '@/lib/hooks/useLanguage'
-
-const SITE_URL = 'https://calpulli-cdmx.com'
+import siteMetadata from '@/data/siteMetadata'
 
 export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
   const { currentLanguage } = useLanguage()
@@ -12,7 +11,7 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
   const [copied, setCopied] = useState(false)
 
   const copyPrompt = async () => {
-    const target = journeyPath ? `${SITE_URL}${journeyPath}` : SITE_URL
+    const target = journeyPath ? `${siteMetadata.siteUrl}${journeyPath}` : siteMetadata.siteUrl
     const prompt = isEs
       ? [
           'Actúa como mi asistente de viaje y compra para Calpulli CDMX.',
