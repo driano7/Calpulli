@@ -12,6 +12,7 @@ export interface CryptoQuoteInfo {
   cryptoAmount: string
   asset: string
   fiatTotal: number
+  wallet?: string
   invoice?: string
 }
 
@@ -238,6 +239,8 @@ export function CryptoPayment({
     mxnPerUsd: number
   } | null>(null)
   const [rateLoading, setRateLoading] = useState(false)
+  const [gasEstimate, setGasEstimate] = useState<{ nativeFee: string; usdFee: string; symbol: string } | null>(null)
+  const [gasLoading, setGasLoading] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const confirmedRef = useRef(false)
   const quoteIdRef = useRef<string | undefined>(undefined)
@@ -252,6 +255,7 @@ export function CryptoPayment({
         const q = await requestQuote(wallet.network)
         if (q) {
           setQuote(q)
+          if (q.wallet) setSelectedWallet((current) => current ? { ...current, address: q.wallet! } : current)
           quoteIdRef.current = q.quoteId
         }
       } catch {
@@ -277,6 +281,27 @@ export function CryptoPayment({
   // Tipo de cambio de los últimos ~3 minutos (precio público, sin API key).
   // Convierte el monto del carrito (MXN) al equivalente aproximado en la
   // cripto seleccionada, para que el usuario sepa cuánto debe enviar.
+  const fetchGasEstimate = useCallback(async (network: NetworkKey) => {
+    if (!['ETHEREUM', 'BASE', 'ARBITRUM', 'OPTIMISM'].includes(network)) {
+      setGasEstimate(null)
+      return
+    }
+    setGasLoading(true)
+    try {
+      const response = await fetch(`/api/bookings/crypto/gas?network=${network}`)
+      const data = await response.json()
+      if (response.ok && data?.nativeFee && data?.usdFee) {
+        setGasEstimate({ nativeFee: data.nativeFee, usdFee: data.usdFee, symbol: data.symbol || 'ETH' })
+      } else {
+        setGasEstimate(null)
+      }
+    } catch {
+      setGasEstimate(null)
+    } finally {
+      setGasLoading(false)
+    }
+  }, [])
+
   const fetchCryptoRate = useCallback(async (symbol: 'BTC' | 'ETH') => {
     setRateLoading(true)
     try {
@@ -322,6 +347,7 @@ export function CryptoPayment({
       confirmedRef.current = false
       setShowQrScanner(false)
       setQuote(null)
+      setGasEstimate(null)
       quoteIdRef.current = undefined
       stopPolling()
     }
@@ -504,6 +530,17 @@ export function CryptoPayment({
                       : 'server quote, locked for 30 min'}
                   </p>
                 )}
+                {selectedWallet && (
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-gray-400">
+                    {gasLoading
+                      ? (isEs ? 'Estimando gas…' : 'Estimating gas…')
+                      : gasEstimate
+                        ? (isEs
+                            ? `Gas aprox.: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Estimación orientativa; en Base/OP puede variar por la tarifa L1.`
+                            : `Approx. gas: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Indicative only; Base/OP may add L1 data fees.`)
+                        : (isEs ? 'Gas no disponible por el momento.' : 'Gas estimate unavailable.')}
+                  </p>
+                )}
                 {selectedWallet && !quote && quoteLoading && (
                   <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-500">
                     {isEs ? 'Generando cotización…' : 'Creating quote…'}
@@ -572,6 +609,7 @@ export function CryptoPayment({
                               : 'ETH'
                           )
                           void loadQuote(wallet)
+                          void fetchGasEstimate(wallet.network)
                         }}
                         style={{ borderColor: `${NETWORK_COLORS[wallet.network] || '#a1a1aa'}73` }}
                         className={`flex items-center gap-4 rounded-xl border p-4 text-left transition-all ${wallet.pending ? 'cursor-not-allowed opacity-60' : 'hover:bg-zinc-500/5'}`}
