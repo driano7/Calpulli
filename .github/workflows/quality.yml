@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   quality:
+    timeout-minutes: 20
     name: Lint, editorial validation and production build
     runs-on: ubuntu-latest
     env:
