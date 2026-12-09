@@ -1323,12 +1323,12 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-transparent dark:bg-transparent">
-      <div className="container mx-auto max-w-full overflow-hidden px-4 py-12">
+      <div className="container mx-auto max-w-full overflow-visible px-4 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto w-full max-w-4xl overflow-hidden"
+          className="mx-auto w-full max-w-4xl overflow-visible"
         >
           <Link
             href="/cart"
@@ -1581,7 +1581,7 @@ export default function CheckoutPage() {
 
           <PartnerBanner />
 
-          <div className="grid gap-6 overflow-hidden lg:grid-cols-2 lg:gap-8">
+          <div className="relative grid gap-6 overflow-visible lg:grid-cols-2 lg:gap-8">
             {/* Summary */}
             <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white/40 p-4 backdrop-blur-sm dark:bg-white/10 sm:p-6">
               <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">
@@ -1749,7 +1749,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Fecha y hora de tus experiencias */}
-            <div className="mb-6 w-full min-w-0 overflow-hidden rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 dark:border-orange-500/20 sm:p-6">
+            <div className="relative z-20 mb-6 w-full min-w-0 overflow-visible rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 dark:border-orange-500/20 sm:p-6">
               <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
                 <Calendar className="h-5 w-5 text-orange-500" />
                 {t('checkout.schedule', 'Cuando deseas agendar con nosotros')}
@@ -1763,7 +1763,7 @@ export default function CheckoutPage() {
                 {items.map((item) => (
                   <div
                     key={item.lineId}
-                    className="flex items-center justify-between gap-2 overflow-hidden rounded-xl bg-white/20 p-3 backdrop-blur-sm dark:bg-white/5"
+                    className="flex flex-col gap-3 overflow-visible rounded-xl bg-white/20 p-3 backdrop-blur-sm dark:bg-white/5"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
                       <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
@@ -1787,7 +1787,7 @@ export default function CheckoutPage() {
                         </p>
                       </div>
                     </div>
-                    <div className="mt-0 w-full">
+                    <div className="relative z-30 w-full min-w-0">
                       <JourneyDateTimePicker
                         item={item}
                         onChange={(_lineId, date, time) => updateItem(item.lineId, { date, time })}
