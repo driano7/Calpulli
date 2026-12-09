@@ -24,7 +24,7 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
           'No intentes añadir el Journey al carrito ni llevarme al checkout. Si busco una experiencia guiada o privada, indícame contactar a Calpulli por WhatsApp para consultar una propuesta; no afirmes que está disponible ni reservada.',
           'No solicites ni compartas contraseñas, códigos de seguridad ni datos de tarjetas. No envíes formularios ni hagas reservas en mi nombre.',
           'Si no puedes navegar, dame instrucciones claras para explorar la información manualmente.',
-        ].join('\\n\\n')
+        ].join('\n\n')
       : [
           'Act as my Mexico City exploration assistant for Calpulli CDMX.',
           `Review this official page: ${target}`,
