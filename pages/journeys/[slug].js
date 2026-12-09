@@ -192,10 +192,7 @@ export default function JourneyDetailPage({ journey }) {
   return (
     <>
       <JourneyDetail journey={journey} />
-      <AICheckoutPrompt
-        journeyTitle={journeyTitle}
-        journeyPath={`/journeys/${journey.slug}`}
-      />
+      <AICheckoutPrompt journeyTitle={journeyTitle} journeyPath={`/journeys/${journey.slug}`} />
       <ShareJourneyButton
         lang={isEs ? 'es' : 'en'}
         title={journeyTitle}
