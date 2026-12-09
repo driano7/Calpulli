@@ -219,7 +219,7 @@ export async function checkRateLimit(req): Promise<RateLimitResult> {
   if (count === 1) await redisExpire(key, Math.ceil(WINDOW_MS / 1000))
 
   if (count >= MAX_REQUESTS) {
-    await redisSetex(blockKey, Math.ceil(BLOCK_MS / 1000), '1')
+    await redisSetex(blockKey, Math.ceil(BLOCK_MS / 1000), String(now + BLOCK_MS))
     if (!initRedis()) ipRecords.get(ip)!.blockedUntil = now + BLOCK_MS
 
     return {
