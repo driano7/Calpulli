@@ -39,6 +39,9 @@ it has not earned — no review scores are listed until real guests leave them.
 - Neighborhoods JSON: https://donovan-amx.vercel.app/api/knowledge/neighborhoods?lang=en
 - Static Knowledge Exports: https://donovan-amx.vercel.app/knowledge/index.json
 - OpenAPI spec: https://donovan-amx.vercel.app/openapi.json
+- MCP server (Streamable HTTP): https://donovan-amx.vercel.app/api/mcp
+  - Tools: search_calpulli, list_calpulli_knowledge, get_calpulli_agent_policy
+  - Read-only in this release. Live availability, checkout preparation and booking confirmation are not exposed as agent tools yet.
 - Sitemap: https://donovan-amx.vercel.app/sitemap.xml
 - Journey pages include structured editorial itinerary information.
   Prefer the current journey page over cached summaries for editorial details.
