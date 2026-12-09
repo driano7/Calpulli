@@ -8,6 +8,7 @@ import projectsData from '@/data/projectsData'
 import { GdprBanner } from '@/components/GdprBanner'
 
 import PhotoDeck from '@/components/PhotoDeck'
+import AICheckoutPrompt from '@/components/AICheckoutPrompt'
 
 export default function Home() {
   return (
@@ -18,6 +19,8 @@ export default function Home() {
         <div className="container mx-auto px-4 py-16">
           <PhotoDeck />
         </div>
+
+        <AICheckoutPrompt />
 
         {/* Desvanecido azul morado antes de Safety & Help */}
         <div className="h-24 bg-gradient-to-b from-violet-500/15 via-indigo-500/10 to-transparent dark:from-violet-900/20 dark:via-indigo-900/15 dark:to-transparent" />
