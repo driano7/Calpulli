@@ -92,7 +92,9 @@ export default function JourneysIndex() {
             Journeys
           </p>
           <h1 className="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl lg:text-6xl">
-            {isEs ? 'Siete formas de caminar la Ciudad de México' : 'Seven ways to walk Mexico City'}
+            {isEs
+              ? 'Siete formas de caminar la Ciudad de México'
+              : 'Seven ways to walk Mexico City'}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
             {isEs
@@ -182,7 +184,6 @@ export default function JourneysIndex() {
                           ? 'El contenido editorial de este journey se publica proximamente.'
                           : 'The editorial content of this journey is published progressively.')}
                     </span>
-
                   </span>
 
                   {/* Preview de la foto, a la derecha */}

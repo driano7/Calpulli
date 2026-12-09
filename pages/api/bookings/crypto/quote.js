@@ -39,11 +39,7 @@ export default async function handler(req, res) {
   const { network, items, locale } = req.body || {}
   const isLightning = network === 'LIGHTNING'
   const isBtcAsset = isLightning || network === 'BITCOIN'
-  const asset = isBtcAsset
-    ? 'BTC'
-    : isCryptoAsset(req.body?.asset)
-      ? req.body.asset
-      : 'ETH'
+  const asset = isBtcAsset ? 'BTC' : isCryptoAsset(req.body?.asset) ? req.body.asset : 'ETH'
   const en = locale === 'en'
 
   if (!isLightning && network !== 'BITCOIN' && !EVM_NETWORKS.includes(network)) {

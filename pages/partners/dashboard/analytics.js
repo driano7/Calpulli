@@ -159,17 +159,14 @@ export default function AnalyticsPage() {
         />
       </div>
       {missed.length > 0 ? (
-        <section className="mt-4 rounded-2xl border border-amber-300/60 bg-amber-50 p-5 dark:border-amber-400/20 dark:bg-amber-950/30">
+        <section className="dark:bg-amber-950/30 mt-4 rounded-2xl border border-amber-300/60 bg-amber-50 p-5 dark:border-amber-400/20">
           <h2 className="text-base font-semibold">Demanda que se te escapa</h2>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Esto está buscando la gente y por tu link todavía no llega.
           </p>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {missed.map((m) => (
-              <article
-                key={m.slug}
-                className="rounded-xl bg-white p-4 shadow-sm dark:bg-zinc-900"
-              >
+              <article key={m.slug} className="rounded-xl bg-white p-4 shadow-sm dark:bg-zinc-900">
                 <h3 className="font-semibold">{m.name}</h3>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{m.action}</p>
                 <a
@@ -204,7 +201,9 @@ export default function AnalyticsPage() {
                       <div
                         className="h-full rounded bg-orange-500"
                         style={{
-                          width: `${topTopicCount ? Math.round((t.count / topTopicCount) * 100) : 0}%`,
+                          width: `${
+                            topTopicCount ? Math.round((t.count / topTopicCount) * 100) : 0
+                          }%`,
                         }}
                       />
                     </div>

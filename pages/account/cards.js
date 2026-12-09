@@ -88,9 +88,9 @@ export default function SavedCardsPage() {
     <div className="mx-auto max-w-2xl px-4 py-10">
       <h1 className="text-2xl font-bold">Mis tarjetas guardadas</h1>
       <p className="mt-2 text-sm text-zinc-500">
-        Cuando pagas con tu cuenta, Stripe guarda tu tarjeta de forma segura para que el
-        próximo pago sea en un clic. Aquí puedes quitar las que ya no quieras tener
-        guardadas. Calpulli nunca ve ni guarda el número completo.
+        Cuando pagas con tu cuenta, Stripe guarda tu tarjeta de forma segura para que el próximo
+        pago sea en un clic. Aquí puedes quitar las que ya no quieras tener guardadas. Calpulli
+        nunca ve ni guarda el número completo.
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -117,8 +117,8 @@ export default function SavedCardsPage() {
 
       {!loading && cards.length === 0 && !error ? (
         <p className="mt-6 rounded-xl bg-zinc-100 p-4 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-          Aún no tienes tarjetas guardadas. Agrega una con el botón de arriba, o se
-          guardará la primera que uses pagando con tu cuenta.
+          Aún no tienes tarjetas guardadas. Agrega una con el botón de arriba, o se guardará la
+          primera que uses pagando con tu cuenta.
         </p>
       ) : null}
 

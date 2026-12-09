@@ -161,7 +161,7 @@ export function JourneyDateTimePicker({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.97 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:border-orange-500/35 dark:bg-zinc-900/95 dark:ring-white/10"
+          className="dark:border-orange-500/35 mt-2 w-full max-w-4xl rounded-2xl border border-orange-500/25 bg-white/95 p-4 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl dark:bg-zinc-900/95 dark:ring-white/10"
         >
           <div className="flex flex-col gap-6 lg:flex-row">
             {/* Izquierda: Calendario */}
@@ -224,8 +224,8 @@ export function JourneyDateTimePicker({
               <p className="mt-3 px-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                 {isEs ? (
                   <>
-                    Las reservas se hacen con <strong>1 día de anticipación</strong>. ¿Quieres
-                    venir hoy? Revisa la disponibilidad por{' '}
+                    Las reservas se hacen con <strong>1 día de anticipación</strong>. ¿Quieres venir
+                    hoy? Revisa la disponibilidad por{' '}
                     <a
                       href={BRAND.whatsappUrl}
                       target="_blank"
@@ -238,8 +238,8 @@ export function JourneyDateTimePicker({
                   </>
                 ) : (
                   <>
-                    Bookings are made with <strong>1 day in advance</strong>. Want to come
-                    today? Check availability on{' '}
+                    Bookings are made with <strong>1 day in advance</strong>. Want to come today?
+                    Check availability on{' '}
                     <a
                       href={BRAND.whatsappUrl}
                       target="_blank"
@@ -289,9 +289,7 @@ export function JourneyDateTimePicker({
                     disabled={!selectedDate}
                     className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-zinc-900 dark:text-white"
                   >
-                    <option value="">
-                      {isEs ? 'Selecciona un horario' : 'Select a time'}
-                    </option>
+                    <option value="">{isEs ? 'Selecciona un horario' : 'Select a time'}</option>
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
                         {slot}

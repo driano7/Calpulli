@@ -33,7 +33,20 @@ const COMMISSION_STATUS_ES = {
   REVERSED: 'Reversada',
 }
 
-const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const MONTHS_ES = [
+  'ene',
+  'feb',
+  'mar',
+  'abr',
+  'may',
+  'jun',
+  'jul',
+  'ago',
+  'sep',
+  'oct',
+  'nov',
+  'dic',
+]
 
 const fmtDay = (iso) => {
   const parts = String(iso).split('-')
@@ -85,7 +98,9 @@ export default function DemoDashboardPreview() {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-zinc-500">Atribución</dt>
-              <dd className="mt-0.5 font-bold">{DEMO_PARTNER.attributionDays} días desde el clic</dd>
+              <dd className="mt-0.5 font-bold">
+                {DEMO_PARTNER.attributionDays} días desde el clic
+              </dd>
             </div>
           </dl>
           <p className="mt-3 break-all text-xs text-zinc-500">

@@ -38,10 +38,12 @@ export default function HostalMxDemo() {
         </p>
         <ul className="mt-4 space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
           <li>
-            • Tus huéspedes reciben <strong>10% de descuento</strong> en los journeys de Calpulli CDMX.
+            • Tus huéspedes reciben <strong>10% de descuento</strong> en los journeys de Calpulli
+            CDMX.
           </li>
           <li>
-            • Tu propiedad recibe <strong>10% de comisión</strong> sobre las reservas elegibles completadas.
+            • Tu propiedad recibe <strong>10% de comisión</strong> sobre las reservas elegibles
+            completadas.
           </li>
         </ul>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -112,8 +114,8 @@ export default function HostalMxDemo() {
             </p>
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Los precios muestran el precio original tachado, el precio con descuento y el ahorro
-            (p. ej., Lucha Libre: $999 → $899 MXN por persona).
+            Los precios muestran el precio original tachado, el precio con descuento y el ahorro (p.
+            ej., Lucha Libre: $999 → $899 MXN por persona).
           </p>
         </section>
 
@@ -350,8 +352,8 @@ export default function HostalMxDemo() {
             ))}
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Guest cards, sticker, WhatsApp e Instagram usan tu nombre, código HOSTALCALPULLI y 10% de
-            descuento.
+            Guest cards, sticker, WhatsApp e Instagram usan tu nombre, código HOSTALCALPULLI y 10%
+            de descuento.
           </p>
         </section>
 

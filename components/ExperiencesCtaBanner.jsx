@@ -20,7 +20,6 @@ export default function ExperiencesCtaBanner() {
       cta: 'Explorar Journeys →',
       ctaHref: '/journeys',
       whatsapp: 'Experiencias a la medida',
-
     },
     en: {
       badge: 'Explore CDMX',
@@ -30,7 +29,6 @@ export default function ExperiencesCtaBanner() {
       cta: 'Explore Journeys →',
       ctaHref: '/journeys',
       whatsapp: 'Custom experiences',
-
     },
   }[lang]
 

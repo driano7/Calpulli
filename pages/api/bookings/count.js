@@ -35,12 +35,11 @@ export default async function handler(req, res) {
       ok: true,
       ...result,
       isLoggedIn,
-      message:
-        result.atLimit
-          ? `Has alcanzado el límite de ${result.limit} reservas para este journey.`
-          : result.warning
-          ? `Te queda ${result.remaining} reserva para este journey.`
-          : null,
+      message: result.atLimit
+        ? `Has alcanzado el límite de ${result.limit} reservas para este journey.`
+        : result.warning
+        ? `Te queda ${result.remaining} reserva para este journey.`
+        : null,
     })
   } catch (error) {
     console.error('bookings.count error:', error)

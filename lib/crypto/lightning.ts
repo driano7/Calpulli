@@ -15,9 +15,7 @@ export interface LnurlPayParams {
   maxSendable: number // millisats
 }
 
-export function parseLightningAddress(
-  address: string
-): { user: string; domain: string } | null {
+export function parseLightningAddress(address: string): { user: string; domain: string } | null {
   const m = /^([a-z0-9._+-]+)@([a-z0-9.-]+\.[a-z]{2,})$/i.exec(String(address || '').trim())
   if (!m) return null
   return { user: m[1].toLowerCase(), domain: m[2].toLowerCase() }

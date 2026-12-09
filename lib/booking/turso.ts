@@ -264,9 +264,7 @@ export async function createBookingInTurso(input: CreateBookingInput): Promise<C
     currency: input.currency || 'USD',
     // amount_mxn solo cuando la moneda de la reserva sí es MXN: nada de
     // etiquetar dólares como pesos.
-    ...(String(input.currency || '').toUpperCase() === 'MXN'
-      ? { amount_mxn: total }
-      : {}),
+    ...(String(input.currency || '').toUpperCase() === 'MXN' ? { amount_mxn: total } : {}),
     payment_method: input.paymentMethod || undefined,
     status,
   })

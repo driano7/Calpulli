@@ -229,7 +229,9 @@ export async function checkRateLimit(req): Promise<RateLimitResult> {
       limit: MAX_REQUESTS,
       reset: windowStart * 1000 + WINDOW_MS,
       remainingSeconds: Math.ceil(BLOCK_MS / 1000),
-      message: `Se ha excedido el límite de ${MAX_REQUESTS} reservas por ${WINDOW_MS / 60000} minutos. IP bloqueada por 1 hora.`,
+      message: `Se ha excedido el límite de ${MAX_REQUESTS} reservas por ${
+        WINDOW_MS / 60000
+      } minutos. IP bloqueada por 1 hora.`,
     }
   }
 

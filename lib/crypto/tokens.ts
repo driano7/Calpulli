@@ -47,9 +47,8 @@ export const TOKEN_CONTRACTS_TESTNET: TokenMap = {
 // Por defecto se trabaja en testnet. USDT de testnet no se acepta hasta que
 // despleguemos y registremos nuestro propio MockUSDT.
 export const NETWORK_MODE = process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? 'MAINNET' : 'TESTNET'
-export const TOKEN_CONTRACTS = NETWORK_MODE === 'MAINNET'
-  ? TOKEN_CONTRACTS_MAINNET
-  : TOKEN_CONTRACTS_TESTNET
+export const TOKEN_CONTRACTS =
+  NETWORK_MODE === 'MAINNET' ? TOKEN_CONTRACTS_MAINNET : TOKEN_CONTRACTS_TESTNET
 
 export function isCryptoAsset(value: unknown): value is CryptoAsset {
   return value === 'ETH' || value === 'USDT' || value === 'USDC' || value === 'BTC'

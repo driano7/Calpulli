@@ -18,9 +18,7 @@ export default function Pricing() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C1440E]">
             {isEs ? 'Calpulli CDMX' : 'Calpulli CDMX'}
           </p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-            {title}
-          </h1>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
             {isEs
               ? 'Los Journeys, guías y mapas del sitio son recursos editoriales para explorar por tu cuenta; no tienen costo ni se reservan. Actualmente no publicamos tarifas de tours estándar.'

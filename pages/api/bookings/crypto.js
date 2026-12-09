@@ -20,12 +20,7 @@ import { checkRateLimit, rateLimitHeaders } from '@/lib/booking/rateLimit'
 import { fireBrunoEvent } from '@/lib/bruno-events'
 import { verifyPaymentForServer } from '@/lib/crypto/verify'
 import { WALLETS } from '@/lib/crypto/addresses'
-import {
-  getQuote,
-  consumeQuote,
-  computeFiatTotal,
-  fingerprintItems,
-} from '@/lib/crypto/quotes'
+import { getQuote, consumeQuote, computeFiatTotal, fingerprintItems } from '@/lib/crypto/quotes'
 import { notifyBooking } from '@/lib/mail/bookingNotice'
 import { recordConversion } from '@/lib/referrals'
 import { getSessionOptional } from '@/lib/auth/session'
@@ -191,11 +186,11 @@ export default async function handler(req, res) {
       lnVerifyUrl = appliedQuote.lnVerifyUrl
     } else {
       expected = {
-      asset: appliedQuote.asset,
-      // 3% de tolerancia: comisiones de retiro de exchanges y redondeos no
-      // deben tumbar un pago legítimo; el 97% restante sigue siendo el pago.
-      minBaseUnits: ((BigInt(appliedQuote.baseUnits) * 97n) / 100n).toString(),
-      notBeforeUnix: Math.floor(Date.parse(appliedQuote.createdAt) / 1000) - 120,
+        asset: appliedQuote.asset,
+        // 3% de tolerancia: comisiones de retiro de exchanges y redondeos no
+        // deben tumbar un pago legítimo; el 97% restante sigue siendo el pago.
+        minBaseUnits: ((BigInt(appliedQuote.baseUnits) * 97n) / 100n).toString(),
+        notBeforeUnix: Math.floor(Date.parse(appliedQuote.createdAt) / 1000) - 120,
       }
     }
   }

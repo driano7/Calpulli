@@ -186,7 +186,7 @@ export default function SupportBanner() {
             transform: visibleCount > 0 ? 'translateY(0)' : 'translateY(24px)',
           }}
         >
-          <span className="bg-white/15 flex h-14 w-14 items-center justify-center rounded-full text-3xl backdrop-blur-sm">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 text-3xl backdrop-blur-sm">
             <HeartHandshake className="h-7 w-7" aria-hidden />
           </span>
           <h2 className="text-4xl font-black uppercase tracking-tighter text-white sm:text-5xl">
@@ -216,7 +216,7 @@ export default function SupportBanner() {
             key={method.id}
             ref={registerRef}
             data-step={index + 1}
-            className="bg-black/15 flex flex-col items-center gap-4 rounded-2xl p-5 text-center backdrop-blur-sm transition-all duration-700 hover:bg-black/20"
+            className="flex flex-col items-center gap-4 rounded-2xl bg-black/15 p-5 text-center backdrop-blur-sm transition-all duration-700 hover:bg-black/20"
             style={{
               opacity: visibleCount > index + 1 ? 1 : 0,
               transform: visibleCount > index + 1 ? 'translateY(0)' : 'translateY(24px)',

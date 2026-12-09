@@ -27,7 +27,7 @@ export function ScanResultDisplay({ result, isEs }: ScanResultProps) {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="dark:bg-blue-950/30 rounded-2xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-800/50"
+        className="rounded-2xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-800/50 dark:bg-blue-950/30"
       >
         <div className="mb-3 flex items-center gap-2">
           <Ticket className="h-5 w-5 text-blue-500" />
@@ -92,7 +92,7 @@ export function ScanResultDisplay({ result, isEs }: ScanResultProps) {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="dark:bg-emerald-950/30 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-800/50"
+      className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-800/50 dark:bg-emerald-950/30"
     >
       <div className="mb-3 flex items-center gap-2">
         <User className="h-5 w-5 text-emerald-500" />

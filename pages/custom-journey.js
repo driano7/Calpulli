@@ -18,10 +18,11 @@ export default function CustomJourneyPage() {
           ¿Quieres tu propio Journey?
         </h1>
         <p className="mt-4 text-zinc-600 dark:text-zinc-300">
-          Podemos conversar sobre un recorrido personalizado: barrio, ritmo, duración y horarios. La disponibilidad y cotización se confirman directamente.
+          Podemos conversar sobre un recorrido personalizado: barrio, ritmo, duración y horarios. La
+          disponibilidad y cotización se confirman directamente.
         </p>
         <a
-          href={buildWhatsAppUrl("Hola Calpulli CDMX, quiero un Journey a la medida.")}
+          href={buildWhatsAppUrl('Hola Calpulli CDMX, quiero un Journey a la medida.')}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-[#9F0E7F] shadow-lg"

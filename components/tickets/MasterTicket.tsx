@@ -51,9 +51,7 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
   const [canShareTicket, setCanShareTicket] = useState(false)
 
   useEffect(() => {
-    setCanShareTicket(
-      typeof navigator !== 'undefined' && typeof navigator.share === 'function'
-    )
+    setCanShareTicket(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
   }, [])
 
   // El responsable es el primer booking (posición 1) o el que tiene isResponsible
@@ -239,13 +237,9 @@ export function MasterTicket({ bookings, onClose }: MasterTicketProps) {
         {/* Header */}
         <div className="relative h-40 bg-gradient-to-r from-[#E4007C] to-[#BE1588]">
           {headerImage ? (
-            <img
-              src={headerImage}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            <img src={headerImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
           ) : null}
-          <div className="absolute inset-0 bg-black/35" />
+          <div className="bg-black/35 absolute inset-0" />
           <div className="absolute top-4 right-4">
             <button
               onClick={onClose}

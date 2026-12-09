@@ -100,9 +100,7 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     : isEn
     ? 'PAID'
     : 'PAGADO'
-  const badgeLabel = isCash
-    ? statusLabel
-    : `${statusLabel} · ${methodLabel}`
+  const badgeLabel = isCash ? statusLabel : `${statusLabel} · ${methodLabel}`
 
   // Foto principal del journey: la misma del listado de /journeys.
   const journeyData = (JOURNEYS as any[]).find((j) => j.experience === booking.experienceId)
@@ -133,7 +131,9 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
   const rowHtml = (label: string, value: string) => `
           <tr>
             <td style="padding:7px 0;color:#78716c;font-size:12px;text-transform:uppercase;letter-spacing:1px">${label}</td>
-            <td style="padding:7px 0 7px 16px;font-size:15px;font-weight:600">${escapeHtml(value)}</td>
+            <td style="padding:7px 0 7px 16px;font-size:15px;font-weight:600">${escapeHtml(
+              value
+            )}</td>
           </tr>`
 
   /** El boleto completo de UNA persona, como cuerpo del correo. */
@@ -145,14 +145,22 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
   <div style="max-width:600px;margin:0 auto;padding:28px 18px;font-family:Arial,Helvetica,sans-serif;color:#1c1917">
     <div style="font-weight:800;font-size:13px;letter-spacing:3px;color:#E4007C">CALPULLI CDMX</div>
     <p style="margin:16px 0 0;font-size:16px">${isEn ? 'Hi' : '¡Hola'}, ${escapeHtml(name)}! 👋</p>
-    <p style="margin:2px 0 0;color:#57534e;font-size:14px">${isEn ? 'Your booking is all set — here is your ticket.' : 'Tu reserva está lista — aquí tienes tu boleto.'}</p>
+    <p style="margin:2px 0 0;color:#57534e;font-size:14px">${
+      isEn
+        ? 'Your booking is all set — here is your ticket.'
+        : 'Tu reserva está lista — aquí tienes tu boleto.'
+    }</p>
     <h1 style="font-size:26px;line-height:1.2;margin:12px 0 4px">${escapeHtml(title)}</h1>
     ${
       subtitle
-        ? `<p style="margin:0 0 4px;color:#57534e;font-size:15px;font-style:italic">${escapeHtml(subtitle)}</p>`
+        ? `<p style="margin:0 0 4px;color:#57534e;font-size:15px;font-style:italic">${escapeHtml(
+            subtitle
+          )}</p>`
         : ''
     }
-    <p style="margin:0 0 16px;color:#57534e;font-size:15px">${escapeHtml(dateLong)} · ${escapeHtml(time)}</p>
+    <p style="margin:0 0 16px;color:#57534e;font-size:15px">${escapeHtml(dateLong)} · ${escapeHtml(
+      time
+    )}</p>
     ${
       photoUrl
         ? `<img src="${photoUrl}" alt="" width="600" style="width:100%;max-width:600px;border-radius:14px;display:block;margin:0 0 18px">`
@@ -160,7 +168,11 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     }
     <p style="margin:0 0 18px"><span style="display:inline-block;background:${
       isCash ? '#fef3c7' : '#E4007C'
-    };color:${isCash ? '#92400e' : '#ffffff'};font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px">${escapeHtml(badgeLabel)}</span></p>
+    };color:${
+      isCash ? '#92400e' : '#ffffff'
+    };font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px">${escapeHtml(
+      badgeLabel
+    )}</span></p>
     <table style="width:100%;border-collapse:collapse;border-top:1px solid #e7e5e4">
       ${rowHtml(isEn ? 'Participant' : 'Participante', name)}
       ${rowHtml(isEn ? 'Date' : 'Fecha', dateLong)}
@@ -172,21 +184,25 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
     </table>
     <div style="text-align:center;padding:22px 0 6px;border-top:1px solid #e7e5e4;margin-top:10px">
       <div style="font-weight:700;font-size:16px">${escapeHtml(name)}${
-        ticket?.isResponsible
-          ? ` <span style="font-size:12px;color:#E4007C">(${isEn ? 'responsible' : 'responsable'})</span>`
-          : ''
-      }</div>
-      <img src="${qrImageUrl(code)}" width="210" height="210" alt="QR ${escapeHtml(code)}" style="display:block;margin:12px auto">
+      ticket?.isResponsible
+        ? ` <span style="font-size:12px;color:#E4007C">(${
+            isEn ? 'responsible' : 'responsable'
+          })</span>`
+        : ''
+    }</div>
+      <img src="${qrImageUrl(code)}" width="210" height="210" alt="QR ${escapeHtml(
+      code
+    )}" style="display:block;margin:12px auto">
       <div style="font-family:monospace;font-size:17px;letter-spacing:1px">${escapeHtml(code)}</div>
       <p style="margin:12px 0 0;color:#78716c;font-size:12px">${
-        isEn
-          ? 'Show this QR code when you arrive.'
-          : 'Muestra este código QR al llegar.'
+        isEn ? 'Show this QR code when you arrive.' : 'Muestra este código QR al llegar.'
       }</p>
     </div>
     <p style="margin:18px 0 0;color:#78716c;font-size:12px">${
       isEn ? '💬 Questions or changes? WhatsApp: ' : '💬 ¿Dudas o cambios? WhatsApp: '
-    }<a href="${whatsappUrl}" style="color:#E4007C">${escapeHtml(whatsappUrl.replace('https://wa.me/', '+'))}</a></p>
+    }<a href="${whatsappUrl}" style="color:#E4007C">${escapeHtml(
+      whatsappUrl.replace('https://wa.me/', '+')
+    )}</a></p>
   </div>
 </body></html>`
   }
@@ -198,7 +214,9 @@ export async function notifyBooking(booking: any, options: NotifyBookingOptions)
       `CALPULLI CDMX — ${title}`,
       `${isEn ? 'Hi' : '¡Hola'}, ${name}!`,
       `${dateLong} · ${time}`,
-      `${isEn ? 'Participant' : 'Participante'}: ${name}${ticket?.isResponsible ? (isEn ? ' (responsible)' : ' (responsable)') : ''}`,
+      `${isEn ? 'Participant' : 'Participante'}: ${name}${
+        ticket?.isResponsible ? (isEn ? ' (responsible)' : ' (responsable)') : ''
+      }`,
       `${isEn ? 'Meeting point' : 'Punto de encuentro'}: ${meetingPoint}`,
       `${isEn ? 'Payment method' : 'Método de pago'}: ${methodLabel}`,
       `${isEn ? 'Payment status' : 'Estatus de pago'}: ${statusLabel}`,

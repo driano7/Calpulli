@@ -40,7 +40,7 @@ export default function Experiences() {
                 }}
               >
                 <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-3 text-center">
-                  <span className="bg-white/15 flex h-12 w-12 items-center justify-center rounded-full backdrop-blur-sm">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm">
                     <Sparkles className="h-6 w-6 text-white" aria-hidden />
                   </span>
                   <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">

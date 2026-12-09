@@ -47,9 +47,7 @@ export default function Login() {
   const [attempts, setAttempts] = useState(getAttempts)
 
   const isLocked = lockedUntil > Date.now()
-  const remainingSeconds = isLocked
-    ? Math.ceil((lockedUntil - Date.now()) / 1000)
-    : 0
+  const remainingSeconds = isLocked ? Math.ceil((lockedUntil - Date.now()) / 1000) : 0
 
   const recordFailedAttempt = () => {
     const next = attempts + 1
@@ -73,7 +71,9 @@ export default function Login() {
     const h = Math.floor(seconds / 3600)
     const m = Math.floor((seconds % 3600) / 60)
     const s = seconds % 60
-    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s
+      .toString()
+      .padStart(2, '0')}`
   }
 
   const handleSubmit = async (e: FormEvent) => {
@@ -324,8 +324,13 @@ export default function Login() {
                 animate={{ opacity: 1, y: 0 }}
                 className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center dark:border-amber-900/30 dark:bg-amber-900/20"
               >
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <svg className="h-5 w-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="mb-2 flex items-center justify-center gap-2">
+                  <svg
+                    className="h-5 w-5 text-amber-600 dark:text-amber-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -339,8 +344,12 @@ export default function Login() {
                 </div>
                 <p className="text-sm text-amber-600 dark:text-amber-300">
                   {isEs
-                    ? `Demasiados intentos fallidos. Intenta de nuevo en ${formatCountdown(remainingSeconds)}.`
-                    : `Too many failed attempts. Try again in ${formatCountdown(remainingSeconds)}.`}
+                    ? `Demasiados intentos fallidos. Intenta de nuevo en ${formatCountdown(
+                        remainingSeconds
+                      )}.`
+                    : `Too many failed attempts. Try again in ${formatCountdown(
+                        remainingSeconds
+                      )}.`}
                 </p>
               </motion.div>
             )}
@@ -350,7 +359,7 @@ export default function Login() {
               disabled={isLocked}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full rounded-xl bg-orange-500 py-4 font-semibold text-white transition-colors hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-xl bg-orange-500 py-4 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLocked
                 ? isEs

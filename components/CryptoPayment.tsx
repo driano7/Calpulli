@@ -21,11 +21,7 @@ interface CryptoPaymentProps {
   amount: number
   currency?: string
   onClose: () => void
-  onConfirmed: (
-    reference: string,
-    network: NetworkKey,
-    quoteId?: string
-  ) => void | Promise<void>
+  onConfirmed: (reference: string, network: NetworkKey, quoteId?: string) => void | Promise<void>
   /** Cotización del servidor: fija activo y monto por 30 min (EVM, modo real). */
   requestQuote?: (network: NetworkKey) => Promise<CryptoQuoteInfo | null>
 }
@@ -63,10 +59,10 @@ function renderColoredHint(text: string) {
       part === 'ETH'
         ? ASSET_COLORS.ETH
         : part === 'BTC' || part === 'Bitcoin'
-          ? ASSET_COLORS.BTC
-          : part === 'USDT' || part === 'USDC'
-            ? ASSET_COLORS.USDT
-            : null
+        ? ASSET_COLORS.BTC
+        : part === 'USDT' || part === 'USDC'
+        ? ASSET_COLORS.USDT
+        : null
     return color ? (
       <span key={i} style={{ color }} className="font-semibold">
         {part}
@@ -239,7 +235,11 @@ export function CryptoPayment({
     mxnPerUsd: number
   } | null>(null)
   const [rateLoading, setRateLoading] = useState(false)
-  const [gasEstimate, setGasEstimate] = useState<{ nativeFee: string; usdFee: string; symbol: string } | null>(null)
+  const [gasEstimate, setGasEstimate] = useState<{
+    nativeFee: string
+    usdFee: string
+    symbol: string
+  } | null>(null)
   const [gasLoading, setGasLoading] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const confirmedRef = useRef(false)
@@ -255,7 +255,8 @@ export function CryptoPayment({
         const q = await requestQuote(wallet.network)
         if (q) {
           setQuote(q)
-          if (q.wallet) setSelectedWallet((current) => current ? { ...current, address: q.wallet! } : current)
+          if (q.wallet)
+            setSelectedWallet((current) => (current ? { ...current, address: q.wallet! } : current))
           quoteIdRef.current = q.quoteId
         }
       } catch {
@@ -291,7 +292,11 @@ export function CryptoPayment({
       const response = await fetch(`/api/bookings/crypto/gas?network=${network}`)
       const data = await response.json()
       if (response.ok && data?.nativeFee && data?.usdFee) {
-        setGasEstimate({ nativeFee: data.nativeFee, usdFee: data.usdFee, symbol: data.symbol || 'ETH' })
+        setGasEstimate({
+          nativeFee: data.nativeFee,
+          usdFee: data.usdFee,
+          symbol: data.symbol || 'ETH',
+        })
       } else {
         setGasEstimate(null)
       }
@@ -538,12 +543,16 @@ export function CryptoPayment({
                 {selectedWallet && (
                   <p className="mt-1 text-xs text-zinc-500 dark:text-gray-400">
                     {gasLoading
-                      ? (isEs ? 'Estimando gas…' : 'Estimating gas…')
+                      ? isEs
+                        ? 'Estimando gas…'
+                        : 'Estimating gas…'
                       : gasEstimate
-                        ? (isEs
-                            ? `Gas aprox.: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Estimación orientativa; en Base/OP puede variar por la tarifa L1.`
-                            : `Approx. gas: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Indicative only; Base/OP may add L1 data fees.`)
-                        : (isEs ? 'Gas no disponible por el momento.' : 'Gas estimate unavailable.')}
+                      ? isEs
+                        ? `Gas aprox.: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Estimación orientativa; en Base/OP puede variar por la tarifa L1.`
+                        : `Approx. gas: ${gasEstimate.nativeFee} ETH (≈ ${gasEstimate.usdFee} USD). Indicative only; Base/OP may add L1 data fees.`
+                      : isEs
+                      ? 'Gas no disponible por el momento.'
+                      : 'Gas estimate unavailable.'}
                   </p>
                 )}
                 {selectedWallet && !quote && quoteLoading && (
@@ -554,8 +563,10 @@ export function CryptoPayment({
                 {selectedWallet && !quote && !quoteLoading && cryptoRate && !rateLoading && (
                   <p className="mt-1 text-xs text-zinc-500 dark:text-gray-400">
                     ≈ {(amount / cryptoRate.usdPerCrypto).toFixed(6)}{' '}
-                    {selectedWallet.network === 'LIGHTNING' || selectedWallet.network === 'BITCOIN' ? 'BTC' : 'ETH'}·
-                    {'tipo de cambio últimos 3 min'}
+                    {selectedWallet.network === 'LIGHTNING' || selectedWallet.network === 'BITCOIN'
+                      ? 'BTC'
+                      : 'ETH'}
+                    ·{'tipo de cambio últimos 3 min'}
                   </p>
                 )}
                 {rateLoading && !quote && (
@@ -617,7 +628,9 @@ export function CryptoPayment({
                           void fetchGasEstimate(wallet.network)
                         }}
                         style={{ borderColor: `${NETWORK_COLORS[wallet.network] || '#a1a1aa'}73` }}
-                        className={`flex items-center gap-4 rounded-xl border p-4 text-left transition-all ${wallet.pending ? 'cursor-not-allowed opacity-60' : 'hover:bg-zinc-500/5'}`}
+                        className={`flex items-center gap-4 rounded-xl border p-4 text-left transition-all ${
+                          wallet.pending ? 'cursor-not-allowed opacity-60' : 'hover:bg-zinc-500/5'
+                        }`}
                       >
                         <span className="text-2xl">{wallet.icon}</span>
                         <div className="flex-1">
@@ -652,7 +665,9 @@ export function CryptoPayment({
                 <>
                   <div
                     className="rounded-2xl border p-5 text-center"
-                    style={{ borderColor: `${NETWORK_COLORS[selectedWallet.network] || '#a1a1aa'}73` }}
+                    style={{
+                      borderColor: `${NETWORK_COLORS[selectedWallet.network] || '#a1a1aa'}73`,
+                    }}
                   >
                     <p
                       className="mb-3 text-xs font-bold uppercase tracking-widest"
@@ -681,7 +696,12 @@ export function CryptoPayment({
                         ? `${payTarget.slice(0, 72)}…`
                         : payTarget}
                     </p>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.3 }} className="mt-3 flex justify-center gap-2">
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.18, duration: 0.3 }}
+                      className="mt-3 flex justify-center gap-2"
+                    >
                       <button
                         type="button"
                         onClick={copyAddress}
@@ -728,56 +748,66 @@ export function CryptoPayment({
                       </button>
                     </div>
                   ) : (
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-gray-300">
-                      {L.referenceLabel}
-                    </label>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26, duration: 0.3 }} className="flex gap-2">
-                      <input
-                        type="text"
-                        value={txHash}
-                        onChange={(e) => setTxHash(e.target.value)}
-                        placeholder="0x… / nombre.eth / lnbc…"
-                        className="flex-1 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-2.5 font-mono text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 dark:border-white/20 dark:bg-white/5 dark:text-white"
-                      />
-                      <button
-                        type="button"
-                        onClick={handleReferenceSubmit}
-                        disabled={!txHash.trim() || status === 'CONFIRMED'}
-                        className="rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 disabled:opacity-50"
+                    <div>
+                      <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-gray-300">
+                        {L.referenceLabel}
+                      </label>
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.26, duration: 0.3 }}
+                        className="flex gap-2"
                       >
-                        Verificar
-                      </button>
-                    </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.3 }} className="mt-2 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setShowQrScanner((v) => !v)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-300"
-                      >
-                        <ScanLine className="h-3.5 w-3.5" />
-                        {L.scanQr}
-                      </button>
-                      {isTestMode && (
+                        <input
+                          type="text"
+                          value={txHash}
+                          onChange={(e) => setTxHash(e.target.value)}
+                          placeholder="0x… / nombre.eth / lnbc…"
+                          className="flex-1 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-2.5 font-mono text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 dark:border-white/20 dark:bg-white/5 dark:text-white"
+                        />
                         <button
                           type="button"
-                          onClick={handleMockFill}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600"
+                          onClick={handleReferenceSubmit}
+                          disabled={!txHash.trim() || status === 'CONFIRMED'}
+                          className="rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600 disabled:opacity-50"
                         >
-                          <FlaskConical className="h-3.5 w-3.5" />
-                          {L.mockBtn}
+                          Verificar
                         </button>
+                      </motion.div>
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.34, duration: 0.3 }}
+                        className="mt-2 flex flex-wrap gap-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setShowQrScanner((v) => !v)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-300"
+                        >
+                          <ScanLine className="h-3.5 w-3.5" />
+                          {L.scanQr}
+                        </button>
+                        {isTestMode && (
+                          <button
+                            type="button"
+                            onClick={handleMockFill}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600"
+                          >
+                            <FlaskConical className="h-3.5 w-3.5" />
+                            {L.mockBtn}
+                          </button>
+                        )}
+                      </motion.div>
+                      {showQrScanner && (
+                        <div className="mt-3">
+                          <AnyQrScanner
+                            onScan={handleQrScanned}
+                            onClose={() => setShowQrScanner(false)}
+                          />
+                        </div>
                       )}
-                    </motion.div>
-                    {showQrScanner && (
-                      <div className="mt-3">
-                        <AnyQrScanner
-                          onScan={handleQrScanned}
-                          onClose={() => setShowQrScanner(false)}
-                        />
-                      </div>
-                    )}
-                  </div>
+                    </div>
                   )}
 
                   {(statusMessage || status !== 'WAITING') && (

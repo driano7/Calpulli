@@ -331,7 +331,7 @@ export function AdvancedMetricsPanel({
               >
                 <span className="text-sm capitalize text-zinc-900 dark:text-white">{s.day}</span>
                 <span className="text-xs text-zinc-500">{s.hour}h</span>
-                <span className="bg-orange-500/15 rounded-full px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
+                <span className="rounded-full bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
                   {t.reserves(s.count)}
                 </span>
               </div>
@@ -605,12 +605,12 @@ export function PassiveAnalyticsPanel({
                     {s.source}
                   </span>
                   {s.channel === 'ai' && (
-                    <span className="bg-emerald-500/15 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
+                    <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
                       AI
                     </span>
                   )}
                 </span>
-                <span className="bg-orange-500/15 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
+                <span className="shrink-0 rounded-full bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
                   {s.visits} {t.visitsSuffix}
                 </span>
               </div>
@@ -631,7 +631,7 @@ export function PassiveAnalyticsPanel({
                 className="flex items-center justify-between rounded-lg bg-zinc-50 px-3 py-2 dark:bg-white/5"
               >
                 <span className="font-mono text-sm text-zinc-900 dark:text-white">{p.path}</span>
-                <span className="bg-orange-500/15 rounded-full px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
+                <span className="rounded-full bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">
                   {t.views(p.views)}
                 </span>
               </div>
@@ -655,7 +655,7 @@ export function PassiveAnalyticsPanel({
                   <span className="truncate font-mono text-xs text-zinc-700 dark:text-gray-300">
                     {tr.from} → {tr.to}
                   </span>
-                  <span className="bg-blue-500/15 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold text-blue-600 dark:text-blue-400">
+                  <span className="shrink-0 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-blue-600 dark:text-blue-400">
                     {tr.count}
                   </span>
                 </div>

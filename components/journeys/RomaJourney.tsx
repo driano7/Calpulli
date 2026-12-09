@@ -314,7 +314,6 @@ export function RomaJourney() {
           </Reveal>
         </section>
 
-
         <DetailToggle
           accent={TERRACOTA}
           price={journey.price}

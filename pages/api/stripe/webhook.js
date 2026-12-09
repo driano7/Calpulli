@@ -55,8 +55,7 @@ async function ensureBookingsFromWebhook(checkout, req) {
       bookingId: meta.booking_id,
       stripeSessionId: checkout.id,
       paymentIntentId,
-      amountTotal:
-        typeof checkout.amount_total === 'number' ? checkout.amount_total / 100 : null,
+      amountTotal: typeof checkout.amount_total === 'number' ? checkout.amount_total / 100 : null,
     })
     if (updated) {
       try {
@@ -155,8 +154,7 @@ export default async function handler(req, res) {
 
   // Fase de pruebas: manda el secreto del sandbox (_TEST); el de
   // producción (sin sufijo) entra en el paso live.
-  const webhookSecret =
-    process.env.STRIPE_WEBHOOK_SECRET_TEST || process.env.STRIPE_WEBHOOK_SECRET
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET_TEST || process.env.STRIPE_WEBHOOK_SECRET
   if (!webhookSecret) {
     return res.status(200).json({ received: true, skipped: 'no webhook secret' })
   }
