@@ -248,8 +248,15 @@ export default async function handler(req, res) {
         date: item.date,
         time: item.time,
         peopleCount,
-        totalAmount: discountedUnit * peopleCount,
-        currency: currency === 'USD' || currency === 'EUR' || currency === 'CAD' ? currency : 'MXN',
+        totalAmount:
+          process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET'
+            ? discountedUnit * peopleCount
+            : Math.round(((Number(appliedQuote?.fiatTotal) || 10) / items.length) * 100) / 100,
+        currency:
+          process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' &&
+          (currency === 'USD' || currency === 'EUR' || currency === 'CAD')
+            ? currency
+            : 'MXN',
         customerName: people[0] || customerName || null,
         // El invitado no queda registrado (mismo criterio de privacidad que
         // en la compra con tarjeta): el ticket se manda al correo de la sesión.
