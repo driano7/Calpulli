@@ -233,6 +233,16 @@ export function JourneyDateTimePicker({
                   day_outside: 'text-zinc-300 opacity-40 dark:text-zinc-700',
                 }}
               />
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 px-2 text-[11px] text-zinc-600 dark:text-zinc-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#E4007C]" aria-hidden />
+                  {isEs ? 'Disponible' : 'Available'}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600" aria-hidden />
+                  {isEs ? 'No disponible' : 'Unavailable'}
+                </span>
+              </div>
               <p className="mt-3 px-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                 {isEs ? (
                   <>
