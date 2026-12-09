@@ -15,7 +15,7 @@ export const config = {
   },
 }
 
-const PROTOCOL_VERSION = '2025-03-26'
+const PROTOCOL_VERSION = '2025-06-18'
 const VALID_ENTITIES = new Set([
   'journeys',
   'tours',
