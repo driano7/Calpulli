@@ -59,7 +59,8 @@ function ensureSchema() {
 
 function qaEnabled() {
   return process.env.CRYPTO_QA_ENABLED === 'true' &&
-    process.env.CRYPTO_CHAIN_MODE !== 'MAINNET'
+    process.env.CRYPTO_CHAIN_MODE === 'TESTNET' &&
+    (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV !== 'production')
 }
 
 function respondError(res, status, error, code) {
