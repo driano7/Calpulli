@@ -11,6 +11,7 @@
  */
 import { turso } from '@/lib/turso'
 import { WALLETS } from '@/lib/crypto/addresses'
+import { isMockAddress } from '@/lib/crypto/networks'
 import { isCryptoAsset } from '@/lib/crypto/tokens'
 import { getMxnRate, quoteAmount } from '@/lib/crypto/rates'
 import { verifyPaymentForServer } from '@/lib/crypto/verify'
@@ -18,11 +19,11 @@ import { checkRateLimit, rateLimitHeaders } from '@/lib/booking/rateLimit'
 
 export const config = { runtime: 'nodejs' }
 
-const NETWORKS = ['ETHEREUM', 'BASE', 'ARBITRUM', 'OPTIMISM'] as const
+const NETWORKS = ['ETHEREUM', 'BASE', 'ARBITRUM', 'OPTIMISM']
 const TX_HASH_RE = /^0x[a-fA-F0-9]{64}$/
 const QUOTE_TTL_MS = 30 * 60 * 1000
 
-let schemaReady: Promise<void> | null = null
+let schemaReady = null
 function ensureSchema() {
   if (!schemaReady) {
     schemaReady = (async () => {
@@ -157,11 +158,15 @@ export default async function handler(req, res) {
     if (!wallet?.address || wallet.address.toLowerCase() !== String(row.wallet).toLowerCase()) {
       return respondError(res, 409, 'La wallet de la cotización ya no coincide')
     }
+    if (isMockAddress(String(row.wallet))) {
+      return respondError(res, 409, 'La wallet de la cotización no es válida para QA')
+    }
 
     const verified = await verifyPaymentForServer({
       network,
       address: String(row.wallet),
       txHash,
+      allowMock: false,
       expected: {
         asset: String(row.asset),
         minBaseUnits: ((BigInt(String(row.base_units)) * 97n) / 100n).toString(),
