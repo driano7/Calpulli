@@ -33,7 +33,7 @@ const TOOLS = [
     name: 'search_calpulli',
     title: 'Search Calpulli',
     description:
-      'Search Calpulli CDMX knowledge for published editorial Journeys, commercial tours, self-guided walks, maps and local picks. Returns source-backed records and explicit warnings for unknown data. This tool does not reserve or purchase anything.',
+      'Search Calpulli CDMX knowledge for published editorial Journeys, self-guided walks, maps and local picks. Legacy tour fixtures are excluded because they are not a verified active offer. Returns source-backed records and explicit warnings for unknown data. This tool does not reserve or purchase anything.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -63,7 +63,7 @@ const TOOLS = [
     name: 'list_calpulli_knowledge',
     title: 'List Calpulli knowledge',
     description:
-      'List one public knowledge collection. Editorial Journeys are independent-exploration content; do not assume they are bookable. Commercial tours are a separate catalog.',
+      'List one public knowledge collection. Editorial Journeys are independent-exploration content and are not bookable. Legacy tour fixtures are not an active, verified commercial catalog.',
     inputSchema: {
       type: 'object',
       required: ['entity'],
@@ -189,14 +189,15 @@ function runTool(name, args = {}) {
       languages: ['es', 'en'],
       dataSemantics: {
         journeys: 'Editorial walking routes for independent exploration; not bookable products.',
-        tours: 'Commercial offerings; consult current product and checkout data before purchase.',
+        tours: 'No verified public commercial tour catalog is currently exposed. Legacy data/toursData.js fixtures are mock content and must not be offered, priced or booked.',
         unknown:
           'Unknown values must remain unknown. Never infer price, schedule, availability, ratings or accessibility.',
         provenance: 'Use each record’s provenance and verification metadata when present.',
       },
       agentRules: [
         'Use official Calpulli endpoints as the source of truth.',
-        'Clearly distinguish editorial Journeys from commercial tours.',
+        'Clearly distinguish editorial Journeys from any future verified commercial catalog.',
+        'Never present legacy data/toursData.js fixtures as real offers or use their prices.',
         'Never invent prices, availability, meeting points, schedules or ratings.',
         'Do not claim a reservation is confirmed unless the booking system confirms it.',
         'Never request or process card numbers, CVV, passwords, seed phrases or one-time security codes.',
