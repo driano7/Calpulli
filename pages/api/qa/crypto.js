@@ -165,6 +165,14 @@ export default async function handler(req, res) {
       const existing = await getQaPayment(quoteId)
       if (existing) return res.status(200).json({ ok: true, payment: existing, idempotent: true })
 
+      const reusedHash = await turso.execute({
+        sql: 'SELECT quote_id FROM crypto_qa_payments WHERE tx_hash = ?',
+        args: [txHash],
+      })
+      if (reusedHash.rows.length) {
+        return res.status(409).json({ error: 'This transaction hash was already used for another QA quote' })
+      }
+
       const quote = await getQuote(quoteId)
       if (
         !quote ||
