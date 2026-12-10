@@ -29,7 +29,7 @@ export interface VerifyConfig {
   lnVerifyUrl?: string // LUD-21: URL de verificación del invoice (cotización LN)
 }
 
-const NETWORK_MODE = process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? 'MAINNET' : 'TESTNET'
+const NETWORK_MODE = process.env.CRYPTO_CHAIN_MODE === 'MAINNET' ? 'MAINNET' : 'TESTNET'
 
 /**
  * Exploradores (migración 2026-11-10): la API V1 de Etherscan se apagó en
