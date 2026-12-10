@@ -16,9 +16,10 @@ Configurar únicamente en el proyecto/entorno QA de Vercel:
 
 - `CRYPTO_QA_ENABLED=true`
 - `CRYPTO_CHAIN_MODE=TESTNET`
+- Vercel debe desplegarlo como **Preview** (`VERCEL_ENV=preview`), condición que el endpoint también valida automáticamente.
 - `CRYPTO_WALLET_EVM`: wallet controlada por Calpulli, compatible con las cuatro testnets.
 
-No configurar `CRYPTO_QA_ENABLED` en Production. Si `CRYPTO_CHAIN_MODE=MAINNET`, el endpoint responde 404 incluso si QA está habilitado.
+No configurar `CRYPTO_QA_ENABLED` en Production. El endpoint exige `VERCEL_ENV=preview` (o ejecución local fuera de producción) y `CRYPTO_CHAIN_MODE=TESTNET`; por tanto responde 404 en Production aunque se active accidentalmente el flag.
 
 ## Solicitar cotización
 
