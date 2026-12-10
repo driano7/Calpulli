@@ -121,6 +121,9 @@ export async function verifyPaymentOnce(config: VerifyConfig): Promise<{
 }> {
   // Mock testing: cualquier referencia que contenga mock/test confirma al instante
   if (isMock(config.address) || isMock(config.txHash) || isMock(config.invoice)) {
+    if (!mockAllowed()) {
+      return { status: 'ERROR', message: 'El modo de prueba está deshabilitado en este entorno.' }
+    }
     if (config.txHash || config.invoice) {
       return { status: 'CONFIRMED', message: 'Pago mock confirmado (testing) ✓' }
     }
