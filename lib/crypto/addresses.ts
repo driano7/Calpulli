@@ -15,7 +15,7 @@ export interface WalletConfig {
   pending?: boolean
 }
 
-const TESTNET_MODE = process.env.NEXT_PUBLIC_CHAIN_MODE !== 'MAINNET'
+const TESTNET_MODE = process.env.CRYPTO_CHAIN_MODE !== 'MAINNET'
 const EVM_WALLET = process.env.CRYPTO_WALLET_EVM || '0xD717D02a2434f8506b14143F60d998337D6F5649'
 const LIGHTNING_WALLET = process.env.CRYPTO_WALLET_LIGHTNING || 'calpulli@walletofsatoshi.com'
 // Sin fallback a propósito: una dirección BTC inventada podría ser de
