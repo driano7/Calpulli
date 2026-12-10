@@ -221,7 +221,8 @@ export function CryptoPayment({
   }
 
   const [isTestMode, setIsTestMode] = useState(false)
-  const walletsToShow = isTestMode ? MOCK_WALLETS : WALLETS
+  const canUseMockMode = process.env.NODE_ENV !== 'production'
+  const walletsToShow = isTestMode && canUseMockMode ? MOCK_WALLETS : WALLETS
   const [selectedWallet, setSelectedWallet] = useState<(typeof WALLETS)[0] | null>(null)
   const [copied, setCopied] = useState(false)
   const [txHash, setTxHash] = useState('')
@@ -590,7 +591,8 @@ export function CryptoPayment({
                 <>
                   <div className="flex items-center justify-between">
                     <p className="text-sm text-zinc-600 dark:text-gray-400">{L.chooseNetwork}</p>
-                    <label className="flex cursor-pointer items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
+                    {canUseMockMode && (
+                      <label className="flex cursor-pointer items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
                       <input
                         type="checkbox"
                         checked={isTestMode}
@@ -599,9 +601,10 @@ export function CryptoPayment({
                       />
                       <FlaskConical className="h-3.5 w-3.5" />
                       {L.testToggle}
-                    </label>
+                      </label>
+                    )}
                   </div>
-                  {isTestMode && (
+                  {isTestMode && canUseMockMode && (
                     <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
                       {L.testHint}
                     </p>
