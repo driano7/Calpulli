@@ -7,6 +7,7 @@
  */
 
 import { TOKEN_CONTRACTS, type CryptoAsset } from './tokens'
+import { CHAIN_IDS } from './networks'
 import { checkInvoiceSettled } from './lightning'
 
 export type PaymentStatus = 'WAITING' | 'DETECTED' | 'CONFIRMED' | 'ERROR'
@@ -27,6 +28,7 @@ export interface VerifyConfig {
   invoice?: string // lightning invoice
   expected?: ExpectedPayment // cotización del servidor: activo + monto + frescura
   lnVerifyUrl?: string // LUD-21: URL de verificación del invoice (cotización LN)
+  allowMock?: boolean // QA: false desactiva el mock aunque CRYPTO_ALLOW_MOCK esté activo
 }
 
 const NETWORK_MODE = process.env.CRYPTO_CHAIN_MODE === 'MAINNET' ? 'MAINNET' : 'TESTNET'
@@ -75,14 +77,14 @@ function explorerConfig(network: 'ETHEREUM' | 'BASE' | 'ARBITRUM' | 'OPTIMISM'):
     return {
       baseUrl: 'https://api.etherscan.io/v2/api',
       apiKey: etherscanKey || process.env.NEXT_PUBLIC_ARBISCAN_API_KEY || null,
-      chainId: mainnet ? 42161 : 421614,
+      chainId: mainnet ? CHAIN_IDS.ARBITRUM.mainnet : CHAIN_IDS.ARBITRUM.testnet,
     }
   }
   return mainnet
     ? {
         baseUrl: 'https://api.etherscan.io/v2/api',
         apiKey: etherscanKey,
-        chainId: 1,
+        chainId: CHAIN_IDS.ETHEREUM.mainnet,
       }
     : {
         baseUrl: 'https://eth-sepolia.blockscout.com/api',
@@ -426,7 +428,7 @@ export async function verifyPaymentForServer(config: VerifyConfig): Promise<{
 }> {
   const mock = isMock(config.address) || isMock(config.txHash) || isMock(config.invoice)
   if (mock) {
-    if (!mockAllowed()) {
+    if (config.allowMock === false || !mockAllowed()) {
       return {
         confirmed: false,
         status: 'ERROR',
