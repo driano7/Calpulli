@@ -53,9 +53,7 @@ export default async function handler(req, res) {
   }
 
   // Never persist a zero-price or editorial-only item as a booking.
-  const nonBookableItem = items.find(
-    (item) => priceForExperience(item.experienceId) <= 0
-  )
+  const nonBookableItem = items.find((item) => priceForExperience(item.experienceId) <= 0)
   if (nonBookableItem) {
     return res.status(400).json({
       code: 'EXPERIENCE_NOT_BOOKABLE',
