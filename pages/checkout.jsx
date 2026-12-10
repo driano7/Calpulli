@@ -52,6 +52,9 @@ export default function CheckoutPage() {
   const { user, token, isLoading } = useAuth()
   const { t, currentLanguage } = useLanguage()
   const locale = currentLanguage === 'es' ? 'es' : 'en'
+  const bookableJourneys = JOURNEYS.filter(
+    (journey) => Number.isFinite(Number(journey.price)) && Number(journey.price) > 0
+  )
   const isGuest = !isLoading && !user
   const partnerReferral = usePartnerReferral()
   const partnerRef = partnerReferral?.ref || ''
@@ -158,7 +161,7 @@ export default function CheckoutPage() {
   const addSelectedJourneys = () => {
     const isEs = currentLanguage === 'es'
     let added = 0
-    for (const journey of JOURNEYS) {
+    for (const journey of bookableJourneys) {
       const people = selectedJourneys[journey.id]
       if (!people || people < 1) continue
       // No duplicar un journey que ya está en el carrito
@@ -1206,7 +1209,14 @@ export default function CheckoutPage() {
                 </p>
 
                 <div className="space-y-3">
-                  {JOURNEYS.map((journey) => {
+                  {bookableJourneys.length === 0 ? (
+                    <p className="rounded-xl border border-dashed p-4 text-sm text-zinc-500 dark:border-white/10 dark:text-zinc-400">
+                      {locale === 'es'
+                        ? 'No hay Journeys reservables en el catálogo actual. Los recorridos publicados son editoriales y se exploran por cuenta propia.'
+                        : 'There are no bookable Journeys in the current catalogue. Published routes are editorial and self-guided.'}
+                    </p>
+                  ) : null}
+                  {bookableJourneys.map((journey) => {
                     const already = cartIds.has(journey.id)
                     const people = selectedJourneys[journey.id] || 1
                     const title = pickLocalized(

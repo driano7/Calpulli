@@ -81,6 +81,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'No hay reservas por confirmar' })
   }
 
+  const nonBookableItem = items.find((item) => priceForExperience(item.experienceId) <= 0)
+  if (nonBookableItem) {
+    return res.status(400).json({
+      code: 'EXPERIENCE_NOT_BOOKABLE',
+      error:
+        locale === 'en'
+          ? 'This experience is not currently available for booking.'
+          : 'Esta experiencia no está disponible para reservar actualmente.',
+    })
+  }
+
   const wallet = WALLETS.find((w) => w.network === network)
   if (!wallet) {
     return res.status(400).json({ error: 'Wallet no configurada para esa red' })

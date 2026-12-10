@@ -14,28 +14,28 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
     const target = journeyPath ? `${siteMetadata.siteUrl}${journeyPath}` : siteMetadata.siteUrl
     const prompt = isEs
       ? [
-          'Actúa como mi asistente de viaje y compra para Calpulli CDMX.',
-          `Abre y revisa este sitio oficial: ${target}`,
+          'Actúa como mi asistente para explorar la Ciudad de México con Calpulli CDMX.',
+          `Consulta esta página oficial: ${target}`,
           journeyTitle
-            ? `Quiero información y ayuda para reservar: ${journeyTitle}.`
-            : 'Ayúdame a elegir el Journey que mejor encaje con mis intereses.',
-          'Consulta únicamente la información vigente del sitio. No inventes precios, horarios ni disponibilidad.',
-          'Guíame paso a paso para elegir fecha, horario y número de personas, y para llegar al checkout oficial.',
-          'Puedes ayudarme a completar los pasos de navegación, pero no envíes formularios, confirmes una reserva ni autorices un pago sin pedirme aprobación explícita.',
-          'No solicites ni compartas contraseñas, códigos de seguridad ni datos completos de tarjetas. Yo introduciré personalmente los datos sensibles y revisaré el resumen antes de pagar.',
-          'Si no puedes navegar o interactuar con el sitio, dame instrucciones claras para completar el proceso manualmente.',
+            ? `Quiero planear por mi cuenta este recorrido editorial: ${journeyTitle}.`
+            : 'Ayúdame a elegir un recorrido editorial que encaje con mis intereses.',
+          'Importante: los Journeys publicados son recorridos editoriales autoguiados. No son productos reservables ni tienen precio de compra o disponibilidad comercial publicada.',
+          'Usa solo la información vigente de la página. Ayúdame a entender la ruta, sus momentos y la duración documentada. No inventes horarios, accesibilidad, costos de terceros ni puntos de encuentro.',
+          'No intentes añadir el Journey al carrito ni llevarme al checkout. Si busco una experiencia guiada o privada, indícame contactar a Calpulli por WhatsApp para consultar una propuesta; no afirmes que está disponible ni reservada.',
+          'No solicites ni compartas contraseñas, códigos de seguridad ni datos de tarjetas. No envíes formularios ni hagas reservas en mi nombre.',
+          'Si no puedes navegar, dame instrucciones claras para explorar la información manualmente.',
         ].join('\n\n')
       : [
-          'Act as my travel and booking assistant for Calpulli CDMX.',
-          `Open and review this official website: ${target}`,
+          'Act as my Mexico City exploration assistant for Calpulli CDMX.',
+          `Review this official page: ${target}`,
           journeyTitle
-            ? `I want information and help booking: ${journeyTitle}.`
-            : 'Help me choose the Journey that best fits my interests.',
-          'Use only current information on the website. Do not invent prices, schedules, or availability.',
-          'Guide me step by step through choosing a date, time, number of guests, and reaching the official checkout.',
-          'You may help with navigation, but do not submit forms, confirm a booking, or authorize payment without my explicit approval.',
-          'Do not request or share passwords, security codes, or full card details. I will enter sensitive information myself and review the order summary before paying.',
-          'If you cannot browse or interact with the website, give me clear instructions to complete the process manually.',
+            ? `Help me plan this self-guided editorial route: ${journeyTitle}.`
+            : 'Help me choose an editorial walking route that fits my interests.',
+          'Important: published Journeys are self-guided editorial routes. They are not bookable products and have no published purchase price or commercial availability.',
+          'Use only current information on the page. Help me understand the route, its moments and documented duration. Do not invent schedules, accessibility, third-party costs or meeting points.',
+          'Do not add the Journey to a cart or send me to checkout. If I want a guided or private experience, direct me to contact Calpulli on WhatsApp for a proposal; do not claim it is available or reserved.',
+          'Do not request or share passwords, security codes or card details. Do not submit forms or make bookings on my behalf.',
+          'If you cannot browse, give me clear instructions to explore the information manually.',
         ].join('\n\n')
 
     try {
@@ -63,7 +63,9 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
   return (
     <section
       className="mx-auto my-10 w-full max-w-6xl px-4 sm:px-6"
-      aria-label={isEs ? 'Compra asistida por IA' : 'AI-assisted booking'}
+      aria-label={
+        isEs ? 'Asistencia de IA para planear el recorrido' : 'AI-assisted route planning'
+      }
     >
       <div className="flex flex-col gap-5 rounded-3xl border border-[#E4007C]/20 bg-gradient-to-br from-pink-500/[0.07] via-white/80 to-violet-500/[0.07] p-5 shadow-sm dark:from-pink-500/[0.10] dark:via-zinc-950/80 dark:to-violet-500/[0.10] sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="min-w-0 flex-1">
@@ -75,13 +77,13 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
           </div>
           <h2 className="text-xl font-bold leading-tight text-zinc-950 dark:text-white sm:text-2xl">
             {isEs
-              ? 'Deja que tu IA te ayude a organizar tu Journey'
-              : 'Let your AI help plan your Journey'}
+              ? 'Deja que tu IA te ayude a planear tu recorrido'
+              : 'Let your AI help plan your route'}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
             {isEs
-              ? 'Copia las instrucciones y pégalas en ChatGPT, Claude, Gemini, Grok, Perplexity o tu agente favorito. Te guiará hasta el checkout oficial; tú mantienes el control de la reserva y el pago.'
-              : 'Copy the instructions and paste them into ChatGPT, Claude, Gemini, Grok, Perplexity, or your favorite agent. It will guide you to the official checkout while you stay in control of booking and payment.'}
+              ? 'Copia las instrucciones y pégalas en ChatGPT, Claude, Gemini, Grok, Perplexity o tu agente favorito. Podrá consultar el contenido oficial y ayudarte a preparar tu visita. Los Journeys editoriales no se compran ni se reservan desde checkout.'
+              : 'Copy the instructions and paste them into ChatGPT, Claude, Gemini, Grok, Perplexity or your favorite agent. It can consult official content and help you plan your visit. Editorial Journeys are not purchased or booked through checkout.'}
           </p>
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
             {isEs

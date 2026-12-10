@@ -14,7 +14,7 @@ import { isCryptoAsset } from '@/lib/crypto/tokens'
 import { getMxnRate, quoteAmount } from '@/lib/crypto/rates'
 import { createQuote, computeFiatTotal, fingerprintItems } from '@/lib/crypto/quotes'
 import { fetchLnurlPayParams, requestLnInvoice } from '@/lib/crypto/lightning'
-import { resolvePartnerForRequest } from '@/lib/partners'
+import { resolvePartnerForRequest, priceForExperience } from '@/lib/partners'
 
 export const config = { runtime: 'nodejs' }
 
@@ -47,6 +47,16 @@ export default async function handler(req, res) {
   }
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: en ? 'Empty cart' : 'No hay reservas por cotizar' })
+  }
+
+  const nonBookableItem = items.find((item) => priceForExperience(item.experienceId) <= 0)
+  if (nonBookableItem) {
+    return res.status(400).json({
+      code: 'EXPERIENCE_NOT_BOOKABLE',
+      error: en
+        ? 'This experience is not currently available for booking.'
+        : 'Esta experiencia no está disponible para reservar actualmente.',
+    })
   }
 
   const wallet = WALLETS.find((w) => w.network === network)

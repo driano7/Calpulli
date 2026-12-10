@@ -1,65 +1,20 @@
-'use server'
-
 import { NextResponse } from 'next/server'
-import { headers } from 'next/headers'
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
-  try {
-    const { id: bookingId } = params
-    const body = await request.json()
+const unavailable = () =>
+  NextResponse.json(
+    {
+      status: 'not_implemented',
+      code: 'BOOKING_MUTATION_NOT_IMPLEMENTED',
+      message:
+        'This placeholder endpoint cannot update or cancel production bookings. No booking state has changed.',
+    },
+    { status: 501 }
+  )
 
-    // Your booking update logic here
-    // This is a placeholder for the actual API route
-
-    return NextResponse.json(
-      {
-        status: 'success',
-        data: {
-          id: bookingId,
-          status: body.status || 'confirmed',
-          updated_at: new Date().toISOString(),
-        },
-        message: 'Booking updated successfully',
-      },
-      { status: 200 }
-    )
-  } catch (error) {
-    return NextResponse.json(
-      {
-        status: 'error',
-        message: 'Failed to update booking',
-      },
-      { status: 500 }
-    )
-  }
+export async function POST() {
+  return unavailable()
 }
 
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
-  try {
-    const { id: bookingId } = params
-
-    // Your booking cancellation logic here
-    // This is a placeholder for the actual API route
-
-    return NextResponse.json(
-      {
-        status: 'success',
-        data: {
-          id: bookingId,
-          status: 'cancelled',
-          cancelled_at: new Date().toISOString(),
-        },
-        message: 'Booking cancelled successfully',
-      },
-      { status: 200 }
-    )
-  } catch (error) {
-    return NextResponse.json(
-      {
-        status: 'error',
-        message: 'Failed to cancel booking',
-      },
-      { status: 500 }
-    )
-  }
+export async function DELETE() {
+  return unavailable()
 }

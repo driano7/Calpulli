@@ -121,6 +121,9 @@ export async function verifyPaymentOnce(config: VerifyConfig): Promise<{
 }> {
   // Mock testing: cualquier referencia que contenga mock/test confirma al instante
   if (isMock(config.address) || isMock(config.txHash) || isMock(config.invoice)) {
+    if (!mockAllowed()) {
+      return { status: 'ERROR', message: 'El modo de prueba está deshabilitado en este entorno.' }
+    }
     if (config.txHash || config.invoice) {
       return { status: 'CONFIRMED', message: 'Pago mock confirmado (testing) ✓' }
     }
@@ -293,7 +296,8 @@ async function verifyLightning(
 const TX_HASH_RE = /^0x[a-fA-F0-9]{64}$/
 
 function mockAllowed(): boolean {
-  return process.env.CRYPTO_ALLOW_MOCK === 'true' || NETWORK_MODE !== 'MAINNET'
+  // Mock payments are local-development only. All deployed environments use real testnet or mainnet verification.
+  return process.env.CRYPTO_ALLOW_MOCK === 'true' && process.env.NODE_ENV !== 'production'
 }
 
 interface HashTransfers {

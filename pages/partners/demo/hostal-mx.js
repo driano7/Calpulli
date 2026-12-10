@@ -38,12 +38,12 @@ export default function HostalMxDemo() {
         </p>
         <ul className="mt-4 space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
           <li>
-            • Tus huéspedes reciben <strong>10% de descuento</strong> en los journeys de Calpulli
-            CDMX.
+            • Propuesta de beneficio: tus huéspedes reciben <strong>10% de descuento</strong> en
+            experiencias comerciales elegibles, cuando el catálogo reservable esté activo.
           </li>
           <li>
-            • Tu propiedad recibe <strong>10% de comisión</strong> sobre las reservas elegibles
-            completadas.
+            • Propuesta de comisión: tu propiedad recibe <strong>10%</strong> sobre reservas
+            elegibles completadas y pagadas.
           </li>
         </ul>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -86,8 +86,8 @@ export default function HostalMxDemo() {
             {[
               'Comparte tu enlace o QR personalizado.',
               'Tus huéspedes descubren los journeys de Calpulli CDMX.',
-              'Su descuento del 10% se aplica automáticamente.',
-              'Las reservas y comisiones aparecen en tu tablero de socio.',
+              'Al activarse el catálogo comercial, el descuento acordado se aplica automáticamente.',
+              'Las reservas confirmadas y las comisiones elegibles aparecen en tu tablero.',
             ].map((step, i) => (
               <li key={step} className="rounded-2xl bg-zinc-100 p-4 text-sm dark:bg-zinc-800">
                 <p className="text-xl font-black text-orange-500">{i + 1}</p>
@@ -110,12 +110,13 @@ export default function HostalMxDemo() {
             <p className="font-bold">Recomendado para huéspedes de Hostal Calpulli</p>
             <p>Explora los journeys seleccionados para tu estancia en la Ciudad de México.</p>
             <p className="mt-1 font-semibold">
-              Tu descuento de huésped del 10% ya está activo. — Hostal Calpulli
+              El beneficio comercial se activará cuando exista un catálogo reservable y se formalice
+              la alianza.
             </p>
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Los precios muestran el precio original tachado, el precio con descuento y el ahorro (p.
-            ej., Lucha Libre: $999 → $899 MXN por persona).
+            Esta vista muestra recorridos editoriales autoguiados. No son productos reservables ni
+            generan pagos o comisiones en esta demo.
           </p>
         </section>
 
@@ -126,16 +127,14 @@ export default function HostalMxDemo() {
             {twoJourneys.map((j) => {
               const url = buildReferralUrl({ ref: DEMO_SLUG, path: `/journeys/${j.slug}`, origin })
               const title = pickLocalized(j.title_es, j.title_en, true)
-              const disc = formatPriceMXN(Math.round((j.price || 100) * 0.9), 'es')
               return (
                 <article
                   key={j.slug}
                   className="rounded-2xl border border-zinc-200 p-4 dark:border-white/10"
                 >
                   <p className="font-bold">{title}</p>
-                  <p className="text-xs">
-                    <s className="text-zinc-400">{formatPriceMXN(j.price, 'es')}</s>{' '}
-                    <span className="font-bold text-emerald-600">{disc} MXN</span>
+                  <p className="text-xs text-zinc-500">
+                    Recorrido editorial autoguiado · No reservable actualmente.
                   </p>
                   <p className="mt-2 break-all font-mono text-[11px]">{url}</p>
                   <div className="mt-2 flex gap-2">
@@ -203,7 +202,7 @@ export default function HostalMxDemo() {
             rel="noreferrer"
             className="mt-3 inline-block rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white"
           >
-            Abrir el checkout real con tu referido (modo de prueba)
+            Explorar recorridos con tu enlace de demostración
           </a>
         </section>
 
