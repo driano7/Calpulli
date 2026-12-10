@@ -154,15 +154,14 @@ function runTool(name, args = {}) {
     const language = args.language || 'all'
     if (!VALID_LANGUAGES.has(language)) throw new Error('language must be es, en or all')
 
-    let data = entity === 'places' || entity === 'categories'
-      ? ENTITY_BUILDERS[entity]()
-      : ENTITY_BUILDERS[entity](language)
+    let data =
+      entity === 'places' || entity === 'categories'
+        ? ENTITY_BUILDERS[entity]()
+        : ENTITY_BUILDERS[entity](language)
 
     if (typeof args.q === 'string' && args.q.trim()) {
       const query = args.q.trim().toLowerCase()
-      data = data.filter((item) =>
-        JSON.stringify(item).toLowerCase().includes(query)
-      )
+      data = data.filter((item) => JSON.stringify(item).toLowerCase().includes(query))
     }
     if (typeof args.neighborhood === 'string' && args.neighborhood.trim()) {
       const neighborhood = args.neighborhood.trim().toLowerCase()
@@ -191,7 +190,8 @@ function runTool(name, args = {}) {
       dataSemantics: {
         journeys: 'Editorial walking routes for independent exploration; not bookable products.',
         tours: 'Commercial offerings; consult current product and checkout data before purchase.',
-        unknown: 'Unknown values must remain unknown. Never infer price, schedule, availability, ratings or accessibility.',
+        unknown:
+          'Unknown values must remain unknown. Never infer price, schedule, availability, ratings or accessibility.',
         provenance: 'Use each record’s provenance and verification metadata when present.',
       },
       agentRules: [
@@ -230,7 +230,10 @@ function runTool(name, args = {}) {
 export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version')
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version'
+  )
   res.setHeader('Cache-Control', 'no-store')
 
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -275,9 +278,9 @@ export default function handler(req, res) {
       const value = runTool(name, params?.arguments || {})
       return res.status(200).json(rpcResult(id, toolResult(value)))
     } catch (error) {
-      return res.status(200).json(
-        rpcResult(id, toolResult({ error: error.message || 'Tool execution failed.' }, true))
-      )
+      return res
+        .status(200)
+        .json(rpcResult(id, toolResult({ error: error.message || 'Tool execution failed.' }, true)))
     }
   }
 
