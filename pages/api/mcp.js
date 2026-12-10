@@ -189,7 +189,8 @@ function runTool(name, args = {}) {
       languages: ['es', 'en'],
       dataSemantics: {
         journeys: 'Editorial walking routes for independent exploration; not bookable products.',
-        tours: 'No verified public commercial tour catalog is currently exposed. Legacy data/toursData.js fixtures are mock content and must not be offered, priced or booked.',
+        tours:
+          'No verified public commercial tour catalog is currently exposed. Legacy data/toursData.js fixtures are mock content and must not be offered, priced or booked.',
         unknown:
           'Unknown values must remain unknown. Never infer price, schedule, availability, ratings or accessibility.',
         provenance: 'Use each record’s provenance and verification metadata when present.',
