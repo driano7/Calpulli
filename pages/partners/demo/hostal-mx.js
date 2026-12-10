@@ -38,10 +38,12 @@ export default function HostalMxDemo() {
         </p>
         <ul className="mt-4 space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
           <li>
-            • Propuesta de beneficio: tus huéspedes reciben <strong>10% de descuento</strong> en experiencias comerciales elegibles, cuando el catálogo reservable esté activo.
+            • Propuesta de beneficio: tus huéspedes reciben <strong>10% de descuento</strong> en
+            experiencias comerciales elegibles, cuando el catálogo reservable esté activo.
           </li>
           <li>
-            • Propuesta de comisión: tu propiedad recibe <strong>10%</strong> sobre reservas elegibles completadas y pagadas.
+            • Propuesta de comisión: tu propiedad recibe <strong>10%</strong> sobre reservas
+            elegibles completadas y pagadas.
           </li>
         </ul>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -108,11 +110,13 @@ export default function HostalMxDemo() {
             <p className="font-bold">Recomendado para huéspedes de Hostal Calpulli</p>
             <p>Explora los journeys seleccionados para tu estancia en la Ciudad de México.</p>
             <p className="mt-1 font-semibold">
-              El beneficio comercial se activará cuando exista un catálogo reservable y se formalice la alianza.
+              El beneficio comercial se activará cuando exista un catálogo reservable y se
+              formalice la alianza.
             </p>
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Esta vista muestra recorridos editoriales autoguiados. No son productos reservables ni generan pagos o comisiones en esta demo.
+            Esta vista muestra recorridos editoriales autoguiados. No son productos reservables
+            ni generan pagos o comisiones en esta demo.
           </p>
         </section>
 
@@ -198,7 +202,7 @@ export default function HostalMxDemo() {
             rel="noreferrer"
             className="mt-3 inline-block rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white"
           >
-Explorar recorridos con tu enlace de demostración
+            Explorar recorridos con tu enlace de demostración
           </a>
         </section>
 
