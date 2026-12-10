@@ -3,7 +3,6 @@
 // Separate from lib/referrals (staff CALP- codes). This system powers
 // ?ref=hostal-mx links with guest discount + partner commission.
 import { turso } from '../turso'
-import { tours } from '../../data/toursData'
 import { JOURNEYS } from '../../data/journeysData'
 import { MXN_PER_USD } from '../currency'
 import {
@@ -160,8 +159,8 @@ export function ensurePartnerSchema(): Promise<void> {
 
 export function priceForExperience(experienceId: unknown): number {
   const id = String(experienceId ?? '')
-  const tour = (tours as any[]).find((t) => t.id === id)
-  if (tour) return Math.round(Number(tour.price || 0) * MXN_PER_USD)
+  // data/toursData.js contains legacy mock fixtures, not a verified offer catalog.
+  // Only an explicitly priced Journey in the published source can be bookable.
   const journey = (JOURNEYS as any[]).find((j) => String(j.experience) === id || j.id === id)
   return Number(journey?.price ?? 0) || 0
 }
