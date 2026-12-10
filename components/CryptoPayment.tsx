@@ -593,14 +593,14 @@ export function CryptoPayment({
                     <p className="text-sm text-zinc-600 dark:text-gray-400">{L.chooseNetwork}</p>
                     {canUseMockMode && (
                       <label className="flex cursor-pointer items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
-                      <input
-                        type="checkbox"
-                        checked={isTestMode}
-                        onChange={(e) => setIsTestMode(e.target.checked)}
-                        className="h-3 w-3 accent-amber-500"
-                      />
-                      <FlaskConical className="h-3.5 w-3.5" />
-                      {L.testToggle}
+                        <input
+                          type="checkbox"
+                          checked={isTestMode}
+                          onChange={(e) => setIsTestMode(e.target.checked)}
+                          className="h-3 w-3 accent-amber-500"
+                        />
+                        <FlaskConical className="h-3.5 w-3.5" />
+                        {L.testToggle}
                       </label>
                     )}
                   </div>
