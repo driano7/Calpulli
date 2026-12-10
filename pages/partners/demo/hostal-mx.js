@@ -110,13 +110,13 @@ export default function HostalMxDemo() {
             <p className="font-bold">Recomendado para huéspedes de Hostal Calpulli</p>
             <p>Explora los journeys seleccionados para tu estancia en la Ciudad de México.</p>
             <p className="mt-1 font-semibold">
-              El beneficio comercial se activará cuando exista un catálogo reservable y se
-              formalice la alianza.
+              El beneficio comercial se activará cuando exista un catálogo
+              reservable y se formalice la alianza.
             </p>
           </div>
           <p className="mt-2 text-xs text-zinc-500">
-            Esta vista muestra recorridos editoriales autoguiados. No son productos reservables
-            ni generan pagos o comisiones en esta demo.
+            Esta vista muestra recorridos editoriales autoguiados. No son productos
+            reservables ni generan pagos o comisiones en esta demo.
           </p>
         </section>
 
