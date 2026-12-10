@@ -296,9 +296,8 @@ async function verifyLightning(
 const TX_HASH_RE = /^0x[a-fA-F0-9]{64}$/
 
 function mockAllowed(): boolean {
-  // Mock payments are never accepted on the production deployment, even in testnet mode.
-  // Use real Sepolia transactions for production QA; local/preview mocks require an explicit flag.
-  return process.env.CRYPTO_ALLOW_MOCK === 'true' && process.env.VERCEL_ENV !== 'production'
+  // Mock payments are local-development only. All deployed environments use real testnet or mainnet verification.
+  return process.env.CRYPTO_ALLOW_MOCK === 'true' && process.env.NODE_ENV !== 'production'
 }
 
 interface HashTransfers {
