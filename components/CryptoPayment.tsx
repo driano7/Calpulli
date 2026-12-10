@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Copy, Check, Wallet, ScanLine, FlaskConical } from 'lucide-react'
 import { useLanguage } from '@/lib/hooks/useLanguage'
-import { WALLETS, MOCK_WALLETS, type NetworkKey } from '@/lib/crypto/addresses'
+import { PUBLIC_WALLETS, PUBLIC_MOCK_WALLETS, UI_TESTNET_MODE, type NetworkKey } from '@/lib/crypto/networks'
 import type { PaymentStatus } from '@/lib/crypto/verify'
 
 export interface CryptoQuoteInfo {
@@ -222,8 +222,8 @@ export function CryptoPayment({
 
   const [isTestMode, setIsTestMode] = useState(false)
   const canUseMockMode = process.env.NODE_ENV !== 'production'
-  const walletsToShow = isTestMode && canUseMockMode ? MOCK_WALLETS : WALLETS
-  const [selectedWallet, setSelectedWallet] = useState<(typeof WALLETS)[0] | null>(null)
+  const walletsToShow = isTestMode && canUseMockMode ? PUBLIC_MOCK_WALLETS : PUBLIC_WALLETS
+  const [selectedWallet, setSelectedWallet] = useState<(typeof PUBLIC_WALLETS)[0] | null>(null)
   const [copied, setCopied] = useState(false)
   const [txHash, setTxHash] = useState('')
   const [status, setStatus] = useState<PaymentStatus>('WAITING')
@@ -249,7 +249,7 @@ export function CryptoPayment({
   // Cotización del servidor al elegir red (EVM, modo real): el monto a pagar
   // deja de ser un estimado del navegador y queda fijo por 30 minutos.
   const loadQuote = useCallback(
-    async (wallet: (typeof WALLETS)[0]) => {
+    async (wallet: (typeof PUBLIC_WALLETS)[0]) => {
       if (!requestQuote || isTestMode) return
       setQuoteLoading(true)
       try {
@@ -360,7 +360,7 @@ export function CryptoPayment({
   }, [open, stopPolling])
 
   const startPolling = useCallback(
-    (wallet: (typeof WALLETS)[0], reference: string) => {
+    (wallet: (typeof PUBLIC_WALLETS)[0], reference: string) => {
       stopPolling()
       const startedAt = Date.now()
       const check = async () => {
@@ -509,7 +509,7 @@ export function CryptoPayment({
                 <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
                   ${amount.toLocaleString()} MXN
                 </h3>
-                {process.env.NEXT_PUBLIC_CHAIN_MODE !== 'MAINNET' && (
+                {UI_TESTNET_MODE && (
                   <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                     {isEs ? 'TESTNET · importe fijo de prueba' : 'TESTNET · fixed test amount'}
                   </p>
