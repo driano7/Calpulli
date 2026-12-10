@@ -63,7 +63,9 @@ export default function AICheckoutPrompt({ journeyTitle, journeyPath }) {
   return (
     <section
       className="mx-auto my-10 w-full max-w-6xl px-4 sm:px-6"
-      aria-label={isEs ? 'Asistencia de IA para planear el recorrido' : 'AI-assisted route planning'}
+      aria-label={
+        isEs ? 'Asistencia de IA para planear el recorrido' : 'AI-assisted route planning'
+      }
     >
       <div className="flex flex-col gap-5 rounded-3xl border border-[#E4007C]/20 bg-gradient-to-br from-pink-500/[0.07] via-white/80 to-violet-500/[0.07] p-5 shadow-sm dark:from-pink-500/[0.10] dark:via-zinc-950/80 dark:to-violet-500/[0.10] sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="min-w-0 flex-1">
