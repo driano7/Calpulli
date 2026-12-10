@@ -4,7 +4,6 @@
 // ?ref=hostal-mx links with guest discount + partner commission.
 import { turso } from '../turso'
 import { JOURNEYS } from '../../data/journeysData'
-import { MXN_PER_USD } from '../currency'
 import {
   normalizeSlug,
   normalizeCode,
