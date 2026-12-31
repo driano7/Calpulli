@@ -368,7 +368,9 @@ export default async function handler(req, res) {
     }
 
     if (getEditorialJourneyItems(parsedItems).length > 0) {
-      return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
+      return res
+        .status(400)
+        .json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
     }
 
     const customerEmail =

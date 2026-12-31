@@ -256,10 +256,7 @@ export function JamaicaJourney() {
           </Reveal>
         </section>
 
-        <DetailToggle
-          accent={TALAVERA}
-          isEs={isEs}
-        />
+        <DetailToggle accent={TALAVERA} isEs={isEs} />
       </div>
     </JourneyDetailProvider>
   )

@@ -35,12 +35,26 @@ const journeyRegistry = fs.readFileSync(path.join(root, 'data', 'journeysData.js
 if (/^\s*price\s*:/m.test(journeyRegistry)) {
   fail('journeysData.js: editorial Journey registry must not define prices')
 }
-const editorialPolicy = fs.readFileSync(path.join(root, 'lib', 'journeys', 'editorialPolicy.js'), 'utf8')
+const editorialPolicy = fs.readFileSync(
+  path.join(root, 'lib', 'journeys', 'editorialPolicy.js'),
+  'utf8'
+)
 if (!editorialPolicy.includes('EDITORIAL_JOURNEY_IDS')) {
   fail('editorialPolicy.js: central non-bookable Journey policy is missing')
 }
-const editorialIdRegistry = fs.readFileSync(path.join(root, 'data', 'editorialJourneyIds.js'), 'utf8')
-for (const id of ['luchas', 'chapultepec', 'jamaica', 'centro', 'roma', 'antropologia', 'coyoacan']) {
+const editorialIdRegistry = fs.readFileSync(
+  path.join(root, 'data', 'editorialJourneyIds.js'),
+  'utf8'
+)
+for (const id of [
+  'luchas',
+  'chapultepec',
+  'jamaica',
+  'centro',
+  'roma',
+  'antropologia',
+  'coyoacan',
+]) {
   if (!editorialIdRegistry.includes(`'${id}'`)) {
     fail(`editorialJourneyIds.js: missing editorial Journey id ${id}`)
   }
@@ -123,7 +137,10 @@ if (!cartStore.includes('!isEditorialJourneyId(item?.experienceId)')) {
 }
 
 const pricingSource = fs.readFileSync(path.join(root, 'lib', 'partners', 'index.ts'), 'utf8')
-if (pricingSource.includes("from '../../data/journeysData'") || /journey\?\.price/.test(pricingSource)) {
+if (
+  pricingSource.includes("from '../../data/journeysData'") ||
+  /journey\?\.price/.test(pricingSource)
+) {
   fail('lib/partners/index.ts: editorial Journeys must not have a commercial price source')
 }
 

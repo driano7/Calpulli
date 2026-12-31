@@ -38,7 +38,6 @@ import PartnerPrice from '@/components/partners/PartnerPrice'
 import { usePartnerReferral } from '@/lib/partners/usePartnerReferral'
 import { clearStoredReferral, saveReferral, getDiscountedPrice } from '@/lib/partners/client'
 
-
 /** Resta horas a un string HH:MM (para calcular 2h antes de una función). */
 function subtractHours(time, hours) {
   const [h, m] = String(time).split(':').map(Number)
@@ -55,9 +54,7 @@ export default function CheckoutPage() {
   const editorialJourneyCartMessage = `${EDITORIAL_JOURNEY_MESSAGE[locale]} ${
     locale === 'es' ? 'Se retiraron del carrito.' : 'They were removed from your cart.'
   }`
-  const hasEditorialJourneyInCart = items.some((item) =>
-    isEditorialJourneyId(item.experienceId)
-  )
+  const hasEditorialJourneyInCart = items.some((item) => isEditorialJourneyId(item.experienceId))
   const isGuest = !isLoading && !user
   const partnerReferral = usePartnerReferral()
   const partnerRef = partnerReferral?.ref || ''
