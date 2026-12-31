@@ -274,10 +274,7 @@ export function AntropologiaJourney() {
 
         {/* El support banner va completo: sin dropdown y sin preview. */}
       </div>
-      <DetailToggle
-        accent={TALAVERA}
-        isEs={isEs}
-      />
+      <DetailToggle accent={TALAVERA} isEs={isEs} />
     </JourneyDetailProvider>
   )
 }
