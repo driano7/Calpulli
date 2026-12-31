@@ -920,7 +920,7 @@ export default function CheckoutPage() {
                 b.userId ||
                 (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
               customerName:
-                b.customerName || (pNames[item?.lineId]?.[0] || '').trim() || undefined,
+                b.customerName || (participantNames[item?.lineId]?.[0] || '').trim() || undefined,
               experienceId: b.experienceId || item?.experienceId || undefined,
               participantNames:
                 Array.isArray(b.tickets) && b.tickets.length
