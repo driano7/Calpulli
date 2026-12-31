@@ -4,7 +4,12 @@ import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Copy, Check, Wallet, ScanLine, FlaskConical } from 'lucide-react'
 import { useLanguage } from '@/lib/hooks/useLanguage'
-import { PUBLIC_WALLETS, PUBLIC_MOCK_WALLETS, UI_TESTNET_MODE, type NetworkKey } from '@/lib/crypto/networks'
+import {
+  PUBLIC_WALLETS,
+  PUBLIC_MOCK_WALLETS,
+  UI_TESTNET_MODE,
+  type NetworkKey,
+} from '@/lib/crypto/networks'
 import type { PaymentStatus } from '@/lib/crypto/verify'
 
 export interface CryptoQuoteInfo {
