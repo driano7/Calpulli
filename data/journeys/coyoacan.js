@@ -261,7 +261,6 @@ export const COYOACAN_JOURNEY = {
     'A walk of about four hours as an estimate. The departure is only confirmed with the Blue House ticket secured; the museum closes on Mondays.',
   accents: ['terracota', 'talavera'],
   // Precio de lanzamiento, en pesos, con el boleto de la Casa Azul incluido.
-  price: 849,
   heroImage: null,
   // Calificacion: null mientras el journey no tenga reseñas.
   rating: null,

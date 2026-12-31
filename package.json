@@ -16,7 +16,8 @@
     "knowledge:validate": "node scripts/validate-knowledge.js",
     "validate:jsonld": "node scripts/validate-jsonld.js",
     "lint": "next lint && eslint tailwind.config.js postcss.config.js",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "validate:editorial-content": "node scripts/validate-editorial-content.js"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.0",

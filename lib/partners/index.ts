@@ -3,7 +3,6 @@
 // Separate from lib/referrals (staff CALP- codes). This system powers
 // ?ref=hostal-mx links with guest discount + partner commission.
 import { turso } from '../turso'
-import { JOURNEYS } from '../../data/journeysData'
 import {
   normalizeSlug,
   normalizeCode,
@@ -153,15 +152,15 @@ export function ensurePartnerSchema(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Price source of truth (mirrors pages/api/stripe/checkout.js priceFor)
+// Price source of truth. Editorial Journeys are not products (PR #7), and
+// data/toursData.js holds legacy mock fixtures, not a verified offer catalog
+// (master). Until a verified commercial catalog exists, nothing is priced
+// here, so every booking path rejects items as non-bookable (fail-closed).
 // ---------------------------------------------------------------------------
 
 export function priceForExperience(experienceId: unknown): number {
-  const id = String(experienceId ?? '')
-  // data/toursData.js contains legacy mock fixtures, not a verified offer catalog.
-  // Only an explicitly priced Journey in the published source can be bookable.
-  const journey = (JOURNEYS as any[]).find((j) => String(j.experience) === id || j.id === id)
-  return Number(journey?.price ?? 0) || 0
+  void experienceId
+  return 0
 }
 
 // ---------------------------------------------------------------------------

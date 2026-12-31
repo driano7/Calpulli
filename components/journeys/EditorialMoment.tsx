@@ -28,6 +28,7 @@ export interface EditorialStep {
   /** Version en ingles de los detalles por observar. */
   observe_en?: string[]
   pending?: string
+  pending_en?: string
 }
 
 export interface EditorialMomentData {
@@ -268,7 +269,7 @@ export function EditorialMoment({
     >
       <span className="h-px w-2/3 bg-[var(--j1-soft)]" />
       <span className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-        Imagen pendiente de verificar
+        {isEs ? 'Imagen no verificada' : 'Image not verified'}
       </span>
     </div>
   ) : t ? (
@@ -356,6 +357,8 @@ export function EditorialMoment({
           body={(isEs ? step.body : step.body_en) || step.body}
           observe={(isEs ? step.observe : step.observe_en) || step.observe}
           pending={step.pending}
+          pending_en={step.pending_en}
+          isEs={isEs}
           defaultOpen={index === 0}
           progressiveObserve={Boolean(t?.progressiveObserve)}
           emphasisAccent={emphasisAccent}

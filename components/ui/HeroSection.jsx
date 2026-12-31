@@ -1,6 +1,7 @@
 'use client'
 
 import Link from '@/components/Link'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { HeroMouseBackground } from '@/components/HeroMouseBackground'
 import { useLanguage } from '@/lib/hooks/useLanguage'
@@ -29,6 +30,11 @@ function EditorialCrossfade({
   fullWidth = false,
 }) {
   const useBlur = !reduced && blur > 0
+  const [hasMounted, setHasMounted] = useState(false)
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
   const hiddenFilter = useBlur ? { filter: `blur(${blur}px)` } : {}
   const clearFilter = useBlur ? { filter: 'blur(0px)' } : {}
 
@@ -51,7 +57,7 @@ function EditorialCrossfade({
       <AnimatePresence initial={false}>
         <motion.div
           key={lang}
-          initial={{ opacity: 0, ...hiddenFilter }}
+          initial={hasMounted ? { opacity: 0, ...hiddenFilter } : false}
           animate={{
             opacity: 1,
             ...clearFilter,
