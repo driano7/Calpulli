@@ -476,6 +476,12 @@ export default function CheckoutPage() {
 
   // El carrito guarda SIEMPRE pesos (ver useCartStore): aqui no se convierte nada.
   const formatPrice = (price) => formatPriceMXN(price, locale)
+  const displayPrice =
+    displaySubtotal > 0
+      ? formatPrice(displaySubtotal)
+      : locale === 'es'
+      ? 'No disponible para reserva'
+      : 'Not available to book'
 
   // Al volver de Stripe con status=success + session_id, confirmar y crear bookings
   // Funciona tanto para guest como para auth (sin token requerido)
@@ -514,8 +520,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (!error) return
     const target =
-      document.getElementById('checkout-pay-error') ||
-      document.getElementById('checkout-top-error')
+      document.getElementById('checkout-pay-error') || document.getElementById('checkout-top-error')
     target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }, [error])
 
@@ -731,10 +736,8 @@ export default function CheckoutPage() {
             return {
               ...b,
               userId:
-                b.userId ||
-                (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
-              customerName:
-                b.customerName || (pNames[item?.lineId]?.[0] || '').trim() || undefined,
+                b.userId || (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
+              customerName: b.customerName || (pNames[item?.lineId]?.[0] || '').trim() || undefined,
               experienceId: b.experienceId || item?.experienceId || undefined,
               participantNames:
                 Array.isArray(b.tickets) && b.tickets.length
@@ -830,7 +833,7 @@ export default function CheckoutPage() {
         headers,
         body: JSON.stringify({
           network,
-          asset: 'ETH',
+          asset: 'USDC',
           items: buildCryptoItems(),
           referralCode: partnerRef || undefined,
           placement: partnerPlacement || undefined,
@@ -847,7 +850,18 @@ export default function CheckoutPage() {
       return data
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [token, buildCryptoItems, partnerRef, partnerPlacement, partnerCampaign, partnerSessionId, partnerExpiresAt, locale, hasEditorialJourneyInCart, editorialJourneyCartMessage]
+    [
+      token,
+      buildCryptoItems,
+      partnerRef,
+      partnerPlacement,
+      partnerCampaign,
+      partnerSessionId,
+      partnerExpiresAt,
+      locale,
+      hasEditorialJourneyInCart,
+      editorialJourneyCartMessage,
+    ]
   )
 
   const confirmCryptoPayment = useCallback(
@@ -917,8 +931,7 @@ export default function CheckoutPage() {
             return {
               ...b,
               userId:
-                b.userId ||
-                (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
+                b.userId || (isGuest || !token ? `guest_${b.bookingReference || idx}` : undefined),
               customerName:
                 b.customerName || (participantNames[item?.lineId]?.[0] || '').trim() || undefined,
               experienceId: b.experienceId || item?.experienceId || undefined,
@@ -1132,7 +1145,7 @@ export default function CheckoutPage() {
 
         <CryptoPayment
           open={showCryptoModal}
-          amount={displaySubtotal}
+          amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
           currency={locale === 'es' ? 'MXN' : 'USD'}
           onClose={() => setShowCryptoModal(false)}
           onConfirmed={confirmCryptoPayment}
@@ -1170,12 +1183,12 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-transparent dark:bg-transparent">
-      <div className="container mx-auto max-w-full overflow-hidden px-4 py-12">
+      <div className="container mx-auto max-w-full overflow-visible px-4 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto w-full max-w-4xl overflow-hidden"
+          className="mx-auto w-full max-w-4xl overflow-visible"
         >
           <Link
             href="/cart"
@@ -1428,7 +1441,7 @@ export default function CheckoutPage() {
 
           <PartnerBanner />
 
-          <div className="grid gap-6 overflow-hidden lg:grid-cols-2 lg:gap-8">
+          <div className="relative grid gap-6 overflow-visible lg:grid-cols-2 lg:gap-8">
             {/* Summary */}
             <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white/40 p-4 backdrop-blur-sm dark:bg-white/10 sm:p-6">
               <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">
@@ -1509,7 +1522,7 @@ export default function CheckoutPage() {
                     )
                   </span>
                   <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                    {formatPrice(displaySubtotal)}
+                    {displayPrice}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-zinc-500 dark:text-gray-500">
@@ -1523,7 +1536,9 @@ export default function CheckoutPage() {
                     htmlFor="partner-ref-code"
                     className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                   >
-                    {locale === 'es' ? 'Código de tu hotel u hostal (opcional)' : 'Your hotel or hostel code (optional)'}
+                    {locale === 'es'
+                      ? 'Código de tu hotel u hostal (opcional)'
+                      : 'Your hotel or hostel code (optional)'}
                   </label>
                   {partnerReferral?.partner ? (
                     <p className="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -1537,7 +1552,9 @@ export default function CheckoutPage() {
                       value={manualRef}
                       onChange={(e) => setManualRef(e.target.value)}
                       placeholder={
-                        locale === 'es' ? 'Código de tu hotel u hostal' : 'Your hotel or hostel code'
+                        locale === 'es'
+                          ? 'Código de tu hotel u hostal'
+                          : 'Your hotel or hostel code'
                       }
                       className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-white/10 dark:bg-zinc-950 dark:text-white"
                     />
@@ -1581,7 +1598,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Fecha y hora de tus experiencias */}
-            <div className="mb-6 w-full min-w-0 overflow-hidden rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 dark:border-orange-500/20 sm:p-6">
+            <div className="relative z-20 mb-6 w-full min-w-0 overflow-visible rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 dark:border-orange-500/20 sm:p-6">
               <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
                 <Calendar className="h-5 w-5 text-orange-500" />
                 {t('checkout.schedule', 'Cuando deseas agendar con nosotros')}
@@ -1595,7 +1612,7 @@ export default function CheckoutPage() {
                 {items.map((item) => (
                   <div
                     key={item.lineId}
-                    className="flex items-center justify-between gap-2 overflow-hidden rounded-xl bg-white/20 p-3 backdrop-blur-sm dark:bg-white/5"
+                    className="flex flex-col gap-3 overflow-visible rounded-xl bg-white/20 p-3 backdrop-blur-sm dark:bg-white/5"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
                       <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
@@ -1619,7 +1636,7 @@ export default function CheckoutPage() {
                         </p>
                       </div>
                     </div>
-                    <div className="mt-0 w-full">
+                    <div className="relative z-30 w-full min-w-0">
                       <JourneyDateTimePicker
                         item={item}
                         onChange={(_lineId, date, time) => updateItem(item.lineId, { date, time })}
@@ -1645,16 +1662,27 @@ export default function CheckoutPage() {
                   type="button"
                   onClick={() => setPayMethod('cash')}
                   aria-pressed={payMethod === 'cash'}
-                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'cash' ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
+                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold sm:gap-2 sm:px-4 sm:text-sm ${
+                    payMethod === 'cash'
+                      ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]'
+                      : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'
+                  }`}
                 >
                   <Banknote className="h-4 w-4 shrink-0" /> {locale === 'es' ? 'Efectivo' : 'Cash'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setPayMethod('card'); setCardFlip((k) => k + 1) }}
+                  onClick={() => {
+                    setPayMethod('card')
+                    setCardFlip((k) => k + 1)
+                  }}
                   aria-pressed={payMethod === 'card'}
                   aria-label={locale === 'es' ? 'Tarjeta' : 'Card'}
-                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold transition-colors disabled:opacity-50 sm:gap-2 sm:px-4 sm:text-sm ${payMethod === 'card' ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]' : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'}`}
+                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold transition-colors disabled:opacity-50 sm:gap-2 sm:px-4 sm:text-sm ${
+                    payMethod === 'card'
+                      ? 'border-[#E4007C] bg-[#E4007C]/10 text-[#E4007C] dark:text-[#E4007C]'
+                      : 'border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:border-white/15 dark:text-zinc-300'
+                  }`}
                 >
                   <motion.span
                     animate={{ rotateY: cardFlip * 360 }}
@@ -1922,7 +1950,7 @@ export default function CheckoutPage() {
                         {locale === 'es'
                           ? 'Confirmar reserva en efectivo'
                           : 'Confirm cash reservation'}{' '}
-                        {formatPrice(displaySubtotal)}
+                        {displayPrice}
                       </>
                     )}
                   </button>
@@ -1954,22 +1982,57 @@ export default function CheckoutPage() {
                         : 'We redirect you to Stripe to complete your payment. We never ask for your card details here.'}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.00, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Visa">
+                      <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.0, duration: 0.3 }}
+                        className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm"
+                        title="Visa"
+                      >
                         <SiVisa className="h-5 w-auto text-[#1A1F71]" />
                       </motion.span>
-                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.07, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Mastercard">
-                        <svg className="h-5 w-auto" viewBox="0 0 36 22" role="img" aria-label="Mastercard">
+                      <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.07, duration: 0.3 }}
+                        className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm"
+                        title="Mastercard"
+                      >
+                        <svg
+                          className="h-5 w-auto"
+                          viewBox="0 0 36 22"
+                          role="img"
+                          aria-label="Mastercard"
+                        >
                           <circle cx="13" cy="11" r="8" fill="#EB001B" />
                           <circle cx="23" cy="11" r="8" fill="#F79E1B" fillOpacity="0.85" />
                         </svg>
                       </motion.span>
-                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="American Express">
+                      <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.14, duration: 0.3 }}
+                        className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm"
+                        title="American Express"
+                      >
                         <SiAmericanexpress className="h-5 w-auto text-[#2E77BC]" />
                       </motion.span>
-                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.21, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Apple Pay">
+                      <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.21, duration: 0.3 }}
+                        className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm"
+                        title="Apple Pay"
+                      >
                         <SiApplepay className="h-5 w-auto text-zinc-900" />
                       </motion.span>
-                      <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28, duration: 0.3 }} className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm" title="Google Pay">
+                      <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.28, duration: 0.3 }}
+                        className="flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-1 shadow-sm"
+                        title="Google Pay"
+                      >
                         <SiGooglepay className="h-5 w-auto text-zinc-700" />
                       </motion.span>
                     </div>
@@ -2008,13 +2071,12 @@ export default function CheckoutPage() {
                     ) : isGuest ? (
                       <>
                         <Lock className="h-5 w-5" />
-                        {locale === 'es' ? 'Pagar como invitado' : 'Pay as guest'}{' '}
-                        {formatPrice(displaySubtotal)}
+                        {locale === 'es' ? 'Pagar como invitado' : 'Pay as guest'} {displayPrice}
                       </>
                     ) : (
                       <>
                         <Lock className="h-5 w-5" />
-                        {t('checkout.payNow', 'Pagar ahora')} {formatPrice(displaySubtotal)}
+                        {t('checkout.payNow', 'Pagar ahora')} {displayPrice}
                       </>
                     )}
                   </button>
@@ -2085,7 +2147,7 @@ export default function CheckoutPage() {
                       : locale === 'es'
                       ? 'Pagar con cripto'
                       : 'Pay with crypto'}{' '}
-                    {formatPrice(displaySubtotal)}
+                    {displayPrice}
                   </button>
                   {isGuest && (
                     <Link
@@ -2110,7 +2172,7 @@ export default function CheckoutPage() {
       </div>
       <CryptoPayment
         open={showCryptoModal}
-        amount={displaySubtotal}
+        amount={process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' ? displaySubtotal : 10}
         currency={locale === 'es' ? 'MXN' : 'USD'}
         onClose={() => setShowCryptoModal(false)}
         onConfirmed={confirmCryptoPayment}
