@@ -20,12 +20,7 @@ import { checkRateLimit, rateLimitHeaders } from '@/lib/booking/rateLimit'
 import { fireBrunoEvent } from '@/lib/bruno-events'
 import { verifyPaymentForServer } from '@/lib/crypto/verify'
 import { WALLETS } from '@/lib/crypto/addresses'
-import {
-  getQuote,
-  consumeQuote,
-  computeFiatTotal,
-  fingerprintItems,
-} from '@/lib/crypto/quotes'
+import { getQuote, consumeQuote, computeFiatTotal, fingerprintItems } from '@/lib/crypto/quotes'
 import { notifyBooking } from '@/lib/mail/bookingNotice'
 import { recordConversion } from '@/lib/referrals'
 import { getSessionOptional } from '@/lib/auth/session'
@@ -89,6 +84,17 @@ export default async function handler(req, res) {
 
   if (getEditorialJourneyItems(items).length > 0) {
     return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale === 'en' ? 'en' : 'es'] })
+  }
+
+  const nonBookableItem = items.find((item) => priceForExperience(item.experienceId) <= 0)
+  if (nonBookableItem) {
+    return res.status(400).json({
+      code: 'EXPERIENCE_NOT_BOOKABLE',
+      error:
+        locale === 'en'
+          ? 'This experience is not currently available for booking.'
+          : 'Esta experiencia no está disponible para reservar actualmente.',
+    })
   }
 
   const wallet = WALLETS.find((w) => w.network === network)
@@ -196,11 +202,11 @@ export default async function handler(req, res) {
       lnVerifyUrl = appliedQuote.lnVerifyUrl
     } else {
       expected = {
-      asset: appliedQuote.asset,
-      // 3% de tolerancia: comisiones de retiro de exchanges y redondeos no
-      // deben tumbar un pago legítimo; el 97% restante sigue siendo el pago.
-      minBaseUnits: ((BigInt(appliedQuote.baseUnits) * 97n) / 100n).toString(),
-      notBeforeUnix: Math.floor(Date.parse(appliedQuote.createdAt) / 1000) - 120,
+        asset: appliedQuote.asset,
+        // 3% de tolerancia: comisiones de retiro de exchanges y redondeos no
+        // deben tumbar un pago legítimo; el 97% restante sigue siendo el pago.
+        minBaseUnits: ((BigInt(appliedQuote.baseUnits) * 97n) / 100n).toString(),
+        notBeforeUnix: Math.floor(Date.parse(appliedQuote.createdAt) / 1000) - 120,
       }
     }
   }
@@ -253,8 +259,15 @@ export default async function handler(req, res) {
         date: item.date,
         time: item.time,
         peopleCount,
-        totalAmount: discountedUnit * peopleCount,
-        currency: currency === 'USD' || currency === 'EUR' || currency === 'CAD' ? currency : 'MXN',
+        totalAmount:
+          process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET'
+            ? discountedUnit * peopleCount
+            : Math.round(((Number(appliedQuote?.fiatTotal) || 10) / items.length) * 100) / 100,
+        currency:
+          process.env.NEXT_PUBLIC_CHAIN_MODE === 'MAINNET' &&
+          (currency === 'USD' || currency === 'EUR' || currency === 'CAD')
+            ? currency
+            : 'MXN',
         customerName: people[0] || customerName || null,
         // El invitado no queda registrado (mismo criterio de privacidad que
         // en la compra con tarjeta): el ticket se manda al correo de la sesión.
