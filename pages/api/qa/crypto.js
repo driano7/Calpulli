@@ -132,7 +132,8 @@ export default async function handler(req, res) {
         fiatCurrency: 'MXN',
         cryptoAmount: quote.cryptoAmount,
         expiresAt: quote.expiresAt,
-        instructions: 'Send the exact quoted ETH amount on the selected testnet. This is not a booking.',
+        instructions:
+          'Send the exact quoted ETH amount on the selected testnet. This is not a booking.',
       })
     } catch (error) {
       console.error('[crypto.qa] quote failed:', error)
@@ -157,7 +158,9 @@ export default async function handler(req, res) {
     const quoteId = String(req.body?.quoteId || '')
     const txHash = String(req.body?.txHash || '').trim()
     if (!quoteId || !/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
-      return res.status(400).json({ error: 'A valid quoteId and EVM transaction hash are required' })
+      return res
+        .status(400)
+        .json({ error: 'A valid quoteId and EVM transaction hash are required' })
     }
 
     try {
@@ -170,7 +173,9 @@ export default async function handler(req, res) {
         args: [txHash],
       })
       if (reusedHash.rows.length) {
-        return res.status(409).json({ error: 'This transaction hash was already used for another QA quote' })
+        return res
+          .status(409)
+          .json({ error: 'This transaction hash was already used for another QA quote' })
       }
 
       const quote = await getQuote(quoteId)
