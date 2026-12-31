@@ -59,9 +59,11 @@ function ensureSchema() {
 }
 
 function qaEnabled() {
-  return process.env.CRYPTO_QA_ENABLED === 'true' &&
+  return (
+    process.env.CRYPTO_QA_ENABLED === 'true' &&
     process.env.CRYPTO_CHAIN_MODE === 'TESTNET' &&
     (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV !== 'production')
+  )
 }
 
 function respondError(res, status, error, code) {
@@ -112,8 +114,15 @@ export default async function handler(req, res) {
            rate_mxn, created_at, expires_at, status)
           VALUES (?, ?, ?, ?, 10, ?, ?, ?, ?, ?, 'PENDING')`,
         args: [
-          id, network, asset, wallet.address, amount.cryptoAmount,
-          amount.baseUnits, rateMxn, now.toISOString(), expiresAt.toISOString(),
+          id,
+          network,
+          asset,
+          wallet.address,
+          amount.cryptoAmount,
+          amount.baseUnits,
+          rateMxn,
+          now.toISOString(),
+          expiresAt.toISOString(),
         ],
       })
       return res.status(200).json({
@@ -146,11 +155,18 @@ export default async function handler(req, res) {
     })
     const row = result.rows[0]
     if (!row) return respondError(res, 404, 'Cotización no encontrada')
-    if (String(row.status) === 'CONFIRMED' && String(row.tx_hash).toLowerCase() === txHash.toLowerCase()) {
-      return res.status(200).json({ ok: true, confirmed: true, idempotent: true, status: 'CONFIRMED' })
+    if (
+      String(row.status) === 'CONFIRMED' &&
+      String(row.tx_hash).toLowerCase() === txHash.toLowerCase()
+    ) {
+      return res
+        .status(200)
+        .json({ ok: true, confirmed: true, idempotent: true, status: 'CONFIRMED' })
     }
-    if (String(row.status) !== 'PENDING') return respondError(res, 409, 'Esta cotización ya fue utilizada')
-    if (Date.parse(String(row.expires_at)) < Date.now()) return respondError(res, 410, 'La cotización expiró')
+    if (String(row.status) !== 'PENDING')
+      return respondError(res, 409, 'Esta cotización ya fue utilizada')
+    if (Date.parse(String(row.expires_at)) < Date.now())
+      return respondError(res, 410, 'La cotización expiró')
 
     const network = String(row.network)
     if (!NETWORKS.includes(network)) return respondError(res, 400, 'Red inválida')
@@ -196,8 +212,13 @@ export default async function handler(req, res) {
           args: [quoteId],
         })
         const saved = current.rows[0]
-        if (String(saved?.status) === 'CONFIRMED' && String(saved?.tx_hash).toLowerCase() === txHash.toLowerCase()) {
-          return res.status(200).json({ ok: true, confirmed: true, idempotent: true, status: 'CONFIRMED' })
+        if (
+          String(saved?.status) === 'CONFIRMED' &&
+          String(saved?.tx_hash).toLowerCase() === txHash.toLowerCase()
+        ) {
+          return res
+            .status(200)
+            .json({ ok: true, confirmed: true, idempotent: true, status: 'CONFIRMED' })
         }
         return respondError(res, 409, 'La cotización ya fue procesada')
       }
@@ -214,7 +235,11 @@ export default async function handler(req, res) {
       })
     } catch (error) {
       console.error('[qa.crypto.confirm.persist]', error)
-      return respondError(res, 409, 'No se pudo registrar el resultado de QA; consulta el estado antes de reintentar')
+      return respondError(
+        res,
+        409,
+        'No se pudo registrar el resultado de QA; consulta el estado antes de reintentar'
+      )
     }
   }
 
