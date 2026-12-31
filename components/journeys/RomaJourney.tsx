@@ -314,7 +314,6 @@ export function RomaJourney() {
           </Reveal>
         </section>
 
-
         <DetailToggle
           accent={TERRACOTA}
           isEs={isEs}

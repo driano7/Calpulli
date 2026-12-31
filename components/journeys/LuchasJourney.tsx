@@ -380,7 +380,6 @@ export function LuchasJourney() {
           </Reveal>
         </section>
 
-
         <DetailToggle
           accent={TERRACOTA}
           isEs={isEs}
