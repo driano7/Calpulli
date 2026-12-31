@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "source": "Calpulli CDMX authoritative data files (journeysData, selfGuidesData, cdmxMapsData, MDX)",
     "license": "MIT — ver LICENSE del repositorio",
-    "generatedAt": "2026-12-01"
+    "generatedAt": "2026-12-01T19:40:43.887Z"
   },
   "entity": "itineraries",
   "total": 5,

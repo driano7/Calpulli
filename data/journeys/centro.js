@@ -173,7 +173,7 @@ export const CENTRO_DISCOVERIES = [
     title: 'La inundación de 1629',
     title_en: 'The flood of 1629',
 
-    body: 'El Tajo de Nochistongo, construido con un presupuesto bajo y mala calidad, se vino abajo. Al cerrarlo, la Ciudad de México sufrió la peor inundación de su historia: duró cerca de cuatro años, alcanzó dos metros de profundidad y se estima que costó la vida a cerca de 20.000 personas. El ducts que lo ordenaba se rehízo dos veces antes de sostenerse.',
+    body: 'El Tajo de Nochistongo, construido con un presupuesto bajo y mala calidad, se vino abajo. Al cerrarlo, la Ciudad de México sufrió la peor inundación de su historia: duró cerca de cuatro años, alcanzó dos metros de profundidad y se estima que costó la vida a cerca de 20.000 personas. El sistema de desagüe tuvo que reconstruirse varias veces antes de funcionar de manera estable.',
     body_en:
       'The city tried to drain the lake, and the attempt made things worse. The Tajo de Nochistongo, built on a low budget and badly, collapsed; the year the works were closed to repair it came the worst flood in the history of Mexico City: about four years under water, two metres deep, and an estimated twenty thousand dead. It took decades to rebuild the drainage, and the city that came out of it was not the one that went in.',
     source: 'Revista Digital Universitaria, UNAM',
@@ -343,11 +343,11 @@ export const CENTRO_MOMENTS = [
       {
         title: 'La plancha y el borde',
         title_en: 'The square and the edge',
-        body: 'Antes de entrar en la zona arqueológica, conviene quedarse un momento en el borde y mirar el suelo. La plaza es una explanada construida sobre rellenos: no siempre estuvo al nivel de la calle. En ese thicken, la parte alta y la parte baja se leen de un vistazo, y esa diferencia de niveles es la primera pista de que aquí hubo agua debajo.',
+        body: 'Antes de entrar en la zona arqueológica, conviene quedarse un momento en el borde y mirar el suelo. La plaza es una explanada construida sobre rellenos: no siempre estuvo al nivel de la calle. En ese desnivel, la parte alta y la parte baja se leen de un vistazo, y esa diferencia de niveles es la primera pista de que aquí hubo agua debajo.',
         body_en:
           'Before going into the archaeological zone, it is worth staying at the edge and looking at the ground. The plaza is a platform built on fill: it was not always at street level. In that thickness, the high part and the low part can be read at a glance, and that difference in level is the first clue that there was water under here.',
         observe: [
-          'El desnivel entre la plaza y elems museums borde arqueológico',
+          'El desnivel entre la plaza y el borde de la zona arqueológica',
           'El tráfico y los puestos que se montan y desmontan sobre la misma plancha',
           'La diferencia entre la escala horizontal de la plaza y la vertical del Palacio Nacional',
         ],
@@ -365,7 +365,7 @@ export const CENTRO_MOMENTS = [
         body_en:
           'The Templo Mayor was not only a temple. It was the seat of power: the ruler lived in the palace around it and the city was administered from there. Understanding the greatness of Tenochtitlan means understanding that the political and the sacred were the same thing, and that the pyramid was the mountain that held both.',
         observe: [
-          'Las bases de piedra que}\\n          ordenan la zona: lo que hubo arriba era mucho mayor de lo que cabe hoy',
+          'Las bases de piedra que ordenan la zona: lo que hubo arriba era mucho mayor de lo que cabe hoy',
           'La posición del conjunto respecto a la plaza: el centro de poder estaba aquí y el mercado estaba al oeste',
         ],
         observe_en: [
@@ -377,7 +377,7 @@ export const CENTRO_MOMENTS = [
         title: 'El balcón que se llama La Aguilita',
         title_en: 'The balcony called La Aguilita',
 
-        body: 'El balcón principal del Palacio Nacional, en la fachada que da a la plaza, se conoce oficialmente como La Aguilita. Desde ahí seciplina la historia del encuentro entre dos sociedades que se cuenta en el Zócalo, y de las cuales la ciudad conserva muy poco más que la posición. Si buscas el motivo del águila y la serpiente en esta zona, no está en la calle de al lado: la ciudad lo puso en la fachada de su propio edificio de gobierno.',
+        body: 'El balcón principal del Palacio Nacional, en la fachada que da a la plaza, se conoce oficialmente como La Aguilita. Desde ese balcón se ha contado la historia del encuentro entre dos sociedades. Si buscas el motivo del águila y la serpiente en esta zona, no está en la calle de al lado: la ciudad lo puso en la fachada de su propio edificio de gobierno.',
         body_en:
           "The main balcony of the National Palace carries a name that has nothing to do with the building: La Aguilita, the little eagle. It is the balcony from which the city was addressed, and it is the place where the encounter between two societies is told in the city's own version. Watch the stonework up close: the coat of arms is there, and it is a nineteenth-century carving.",
         observe: [
@@ -476,11 +476,11 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Donde el agua llegaba',
         title_en: 'Where the water arrived',
-        body: 'La fuente del Salto del Agua está donde terminaba el acueducto que traía el agua de Chapultepec a la ciudad: el primer gran metabolite doméstico del virreinato, construido después de que los españoles destruyeran el sistema anterior. La fuente original, de 1779, se conserva en Tepotzotlán, en el Estado de México; en la ciudad se conserva una versión. Es un recordatorio físico de algo que no se ve: el agua llegaba desde el oeste, por gravity, con un desnivel.',
+        body: 'La fuente del Salto del Agua está donde terminaba el acueducto que traía el agua de Chapultepec a la ciudad: una de las grandes obras de abastecimiento de agua del periodo virreinal, construida después de que los españoles destruyeran el sistema anterior. La fuente original, de 1779, se conserva en Tepotzotlán, en el Estado de México; en la ciudad se conserva una versión. Es un recordatorio físico de algo que no se ve: el agua llegaba desde el oeste, por gravedad, con un desnivel.',
         body_en:
           'The Salto del Agua fountain stands where the aqueduct that brought water from Chapultepec to the city ended: the great domestic work of the viceregal period, built after the Spanish destroyed the previous system. The original fountain, from 1779, is kept in Tepotzotlán, in the State of Mexico; what stands in the city is a version of it. It is a physical reminder of something you cannot see: the water arrived from the west, by gravity, with a drop.',
         observe: [
-          'La fontbrería de la fuente y el lugar donde brota: el agua sube desde abajo',
+          'El caño de la fuente y el punto donde brota el agua',
           'La litografía de Casimiro Castro que muestra la misma fuente hace más de un siglo, en la sección de créditos',
         ],
         observe_en: [
@@ -491,7 +491,7 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Un río que se volvió avenida',
         title_en: 'A river that became an avenue',
-        body: 'En 1938 se cerró el último canal que atravesaba la ciudad, el de La Viga, y fue sustituido por una avenida. Entre 1954 y 1957, los ríos Churubusco, Remedios, Consulado y La Piedad fueron igualmente cubiertas. El mapa actual del Centro no muestra agua, pero el suelo sí la recuerda: son arterias que ya no llevan sangre, y que siguen bajando hacia el sur por donde el agua siempre se fue.',
+        body: 'En 1938 se cerró el último canal que atravesaba la ciudad, el de La Viga, y fue sustituido por una avenida. Entre 1954 y 1957, también se cubrieron los ríos Churubusco, Remedios, Consulado y La Piedad. El mapa actual del Centro no muestra agua, pero el suelo sí la recuerda: son arterias que ya no llevan sangre, y que siguen bajando hacia el sur por donde el agua siempre se fue.',
         body_en:
           'In 1938 the last canal crossing the city, La Viga, was closed and replaced by an avenue. Between 1954 and 1957 the Churubusco, Remedios, Consulado and La Piedad rivers were covered over in the same way. The map of the Centro today shows no water, but the ground remembers it: these are arteries that no longer carry blood, and that still run downhill to the south where the water always went.',
         observe: [
@@ -506,13 +506,13 @@ export const CENTRO_MOMENTS = [
       {
         title: 'Madero: la calle que se inventó',
         title_en: 'Madero: the street that was invented',
-        body: 'El corredor peatonal de Francisco I. Madero no es una calle antigua: es una decisión administrativa reciente que cubrió el tráfico para devolverle el centro a la gente. Por eso funciona como un observatorio: en dos cuadras se ven el barroco de los portales, las mashed-ups decimonónicas, las fachadas Art déco y los escaparates, todo en la misma línea de fuga. Y por eso, al llegar a Casa de los Azulejos, el material de la fachada —talavera poblana, verde y azul— funciona como una respuesta: aquí, la ciudad se decora con cerámica.',
+        body: 'El corredor peatonal de Francisco I. Madero no es una calle antigua: es una decisión administrativa reciente que cubrió el tráfico para devolverle el centro a la gente. Por eso funciona como un observatorio: en dos cuadras se ven el barroco de los portales, las fachadas decimonónicas, las fachadas Art déco y los escaparates, todo en la misma línea de fuga. Y por eso, al llegar a Casa de los Azulejos, el material de la fachada —talavera poblana, verde y azul— funciona como una respuesta: aquí, la ciudad se decora con cerámica.',
         body_en:
           'The Madero pedestrian corridor is not an old street: it is a recent administrative decision that closed the traffic to give the centre back to people. That is why it works as a viewpoint: in two blocks you see the Baroque of the portales, the nineteenth-century façades, the Art Deco and the shopfronts, all on the same line of sight. And that is why, on reaching Casa de los Azulejos, the glazed façade answers back: here the city decorates itself with ceramic.',
         observe: [
           'La secuencia de estilos en una sola cuadra: barroco, neoclásico, art déco',
-          'La azuleja de la fachada de los Azulejos: no es pintura, es cerámica de fired',
-          'La diferencia de altura entre los portales y las rexglas de los Siglos',
+          'Los azulejos de la fachada de la Casa de los Azulejos: no es pintura, es cerámica cocida al horno',
+          'La diferencia de altura entre los portales y las fachadas de los siglos posteriores',
         ],
         observe_en: [
           'The sequence of styles along a single block: Baroque, Neoclassical, Art Deco',
@@ -598,7 +598,7 @@ export const CENTRO_MOMENTS = [
         'The temptation to read a 1934 fresco about machines and crowds as a warning about artificial intelligence is obvious, and legitimate. But it is a reading of ours: Orozco was not thinking about that, and attributing it to him would be inventing an intention. What we can say is that the two works asked their question in a world that was asking the same thing with the same words: what are we going to do with the machines? The conversation is still open, and the building is where it started.',
       title_en: 'Our reading, not theirs',
 
-      body: 'Katharsis habla de máquinas, de masas y de un mundo que se ha vuelto apocalíptico, y lo hace en 1934. La tentación de leerlo hoy como una advertencia sobre la inteligencia artificial es evidente, y es una tentación legítima. Pero es una lectura nuestra: Orozco no estaba pensando en eso, y atribuirle esa intención sería inventarle una. Lo que sí podemos decir es que las dos obras formaron su الأسئلة en un mundo que también se preguntó, con las mismas palabras, qué iban a hacer las máquinas con nosotros. La conversación sigue abierta, y el edificio es el lugar donde empezó.',
+      body: 'Katharsis habla de máquinas, de masas y de un mundo que se ha vuelto apocalíptico, y lo hace en 1934. La tentación de leerlo hoy como una advertencia sobre la inteligencia artificial es evidente, y es una tentación legítima. Pero es una lectura nuestra: Orozco no estaba pensando en eso, y atribuirle esa intención sería inventarle una. Lo que sí podemos decir es que las dos obras plantearon sus preguntas en un mundo que también se preguntó, con las mismas palabras, qué iban a hacer las máquinas con nosotros. La conversación sigue abierta, y el edificio es el lugar donde empezó.',
     },
     operational_note:
       'El Museo Palacio de Bellas Artes abre de martes a domingo, de 10:00 a 18:00. La fachada estaba en restauración durante 2026 y el acceso interior puede variar. Confirma el día de la visita. Si el interior no está disponible, este momento se puede recorrer por fuera: la fachada, la clave en forma de cabeza de guerrero águila y la escala del edificio.',
@@ -622,7 +622,7 @@ export const CENTRO_MOMENTS = [
         title: 'Un tianguis con otro nombre',
         title_en: 'A market with another name',
 
-        body: 'La Alameda Central seresponsible de emplazarse, a principios de 1592, por disposición del marqués de Salinas, sobre un cuadrado dentro de lo que era la plaza o tianguis de Juan Velázquez, al sur de la Calzada de Tacuba. El mercado no fue borrado: renombrado. Este es el patrón de toda la ciudad, y por eso la Alameda es, sin proponérselo, la mejor prueba de la tesis del recorrido.',
+        body: 'La Alameda Central se trazó, a principios de 1592, por disposición del marqués de Salinas, sobre un cuadrado dentro de lo que era la plaza o tianguis de Juan Velázquez, al sur de la Calzada de Tacuba. El mercado no fue borrado: renombrado. Este es el patrón de toda la ciudad, y por eso la Alameda es, sin proponérselo, la mejor prueba de la tesis del recorrido.',
         body_en:
           'The Alameda Central was laid out, at the beginning of 1592, over a square that had been the plaza or tianguis of Juan Velázquez, south of Calzada de Tacuba. The market was not erased: it was renamed. This is the pattern of the whole city, and that is why the Alameda is, without meaning to be, the best proof of the thesis of the walk.',
         observe: [
@@ -750,7 +750,7 @@ export const CENTRO_DONCELES = {
   subtitle:
     'Una extensión de unos 50 minutos para quien tenga más tiempo o le interesen la arquitectura, las librerías y los recintos culturales.',
   lead: 'A una cuadra al norte de la Alameda, Donceles es una calle trazada hacia 1524 y conocida por su docena de librerías de viejo. Es también un catálogo de arquitectura: churrigueresco, art déco, art nouveau, neoclásico y barroco en la misma cuadra. No es un desvío obligatorio: es una opción para quien quiera alargar el recorrido.',
-  body: 'El recorrido arranca en la esquina con Allende, donde está el Palacio Legislativo —que fue Cámara de Diputados y donde Porfirio Díaz renunció en 1911— y sigue hacia el norte entre librerías de viejo y las tiendas de fotografía que también|Marcaron la calle. De camino están el Templo de la Enseñanza, el Colegio Nacional, el Teatro Fru Fru, el Teatro Esperanza Iris y el Antiguo Colegio de Cristo, que hoy alberga el Museo de la Caricatura.',
+  body: 'El recorrido arranca en la esquina con Allende, donde está el Palacio Legislativo —que fue Cámara de Diputados y donde Porfirio Díaz renunció en 1911— y sigue hacia el norte entre librerías de viejo y las tiendas de fotografía que también marcaron la calle. De camino están el Templo de la Enseñanza, el Colegio Nacional, el Teatro Fru Fru, el Teatro Esperanza Iris y el Antiguo Colegio de Cristo, que hoy alberga el Museo de la Caricatura.',
   practical:
     'Añade entre 45 y 60 minutos y un desvío de unos 500 metros ida y vuelta. Si el grupo va con prisa, se puede sustituir por veinte minutos más en la Alameda. Verifica la apertura de cada recinto el día de la visita: son espacios con horarios y eventos propios.',
   image: 'donceles',
@@ -764,7 +764,7 @@ export const CENTRO_DONCELES = {
 
 /** Advertencias operativas que se muestran al visitante. */
 export const CENTRO_NOTES = [
-  'El recorrido no tiene una duración garantizada. La referencia de tres horas cuenta el interior del Palacio de Bellas Artes; con visitas y pausas, realístic se acerca a las tres horas veinte.',
+  'El recorrido no tiene una duración garantizada. La referencia de tres horas cuenta el interior del Palacio de Bellas Artes; con visitas y pausas, a un ritmo tranquilo, puede acercarse a las tres horas veinte.',
   'El Museo Palacio de Bellas Artes abre de martes a domingo, de 10:00 a 18:00. La fachada estaba en restauración en 2026: confirma el acceso y el estado de los murales.',
   'El Museo Mural Diego Rivera es una extensión opcional con boleto, no una parada del circuito base.',
   'La Plaza del Artesano abre de lunes a sábado y cierra los domingos. La Pastelería Ideal abre todos los días desde temprano.',
@@ -785,7 +785,7 @@ export const CENTRO_JOURNEY = {
   subtitle_en:
     'Six layers in one afternoon: the water that sank the city, the stones that stayed on top, and the two murals that painted the future inside a building on Eje Central.',
   intro_es:
-    'Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el tender— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.',
+    'Ciudad de México no borra: superpone. Cada capa —el agua, la piedra, el mural, el puesto callejero— deja su marca sobre la anterior sin taparla del todo. Este recorrido empieza en el Zócalo, sube por el corredor del agua, entra al Palacio de Bellas Artes y sale por la Alameda, para terminar entre puestos de artesanías y una pastelería de barrio. Y termina donde empezó, que es la mejor manera de mostrar que la ciudad no es una sola época.',
   intro_en:
     'Mexico City does not erase: it layers. Each layer — water, stone, mural, street stall — leaves its mark on the one before without covering it completely. This route starts in the Zócalo, climbs the water corridor, goes inside the Palacio de Bellas Artes and comes out at the Alameda, to end among craft stalls and a neighbourhood bakery. It finishes where it began, which is the best way to show that a city is not a single era.',
   eyebrow_es: 'Centro Histórico · Cuauhtémoc, Ciudad de México',
@@ -795,8 +795,6 @@ export const CENTRO_JOURNEY = {
   duration_note_en:
     'Three-hour reference: it includes the visit inside the Palacio de Bellas Artes. Without the interior, the circuit drops to about two hours twenty.',
   accents: ['talavera', 'terracota'],
-  // Precio de referencia, en pesos. Se muestra siempre en el detalle.
-  price: 699,
   heroImage: `${IMG}/madero.jpg`,
   // Calificacion: null mientras el journey no tenga reseñas.
   rating: null,
