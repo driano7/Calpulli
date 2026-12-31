@@ -3,8 +3,6 @@
 // Separate from lib/referrals (staff CALP- codes). This system powers
 // ?ref=hostal-mx links with guest discount + partner commission.
 import { turso } from '../turso'
-import { tours } from '../../data/toursData'
-import { MXN_PER_USD } from '../currency'
 import {
   normalizeSlug,
   normalizeCode,
@@ -154,13 +152,14 @@ export function ensurePartnerSchema(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Price source of truth for the legacy commercial tours catalog. Editorial Journeys are not products.
+// Price source of truth. Editorial Journeys are not products (PR #7), and
+// data/toursData.js holds legacy mock fixtures, not a verified offer catalog
+// (master). Until a verified commercial catalog exists, nothing is priced
+// here, so every booking path rejects items as non-bookable (fail-closed).
 // ---------------------------------------------------------------------------
 
 export function priceForExperience(experienceId: unknown): number {
-  const id = String(experienceId ?? '')
-  const tour = (tours as any[]).find((t) => t.id === id)
-  if (tour) return Math.round(Number(tour.price || 0) * MXN_PER_USD)
+  void experienceId
   return 0
 }
 
@@ -235,7 +234,16 @@ export async function ensureDemoPartnerIfEnabled(ref: unknown): Promise<void> {
     await turso.execute({
       sql: `INSERT OR IGNORE INTO partners (slug, referral_code, name, type, status, guest_discount_pct, commission_pct, attribution_days)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: ['hostal-calpulli-demo', 'hostalcalpulli', 'Hostal Calpulli', 'HOSTEL', 'ACTIVE', 0.1, 0.1, 30],
+      args: [
+        'hostal-calpulli-demo',
+        'hostalcalpulli',
+        'Hostal Calpulli',
+        'HOSTEL',
+        'ACTIVE',
+        0.1,
+        0.1,
+        30,
+      ],
     })
   } catch {
     // best effort
