@@ -56,6 +56,16 @@ export default async function handler(req, res) {
   if (getEditorialJourneyItems(items).length > 0) {
     return res.status(400).json({ error: EDITORIAL_JOURNEY_MESSAGE[locale] })
   }
+
+  // Never persist a zero-price or editorial-only item as a booking.
+  const nonBookableItem = items.find((item) => priceForExperience(item.experienceId) <= 0)
+  if (nonBookableItem) {
+    return res.status(400).json({
+      code: 'EXPERIENCE_NOT_BOOKABLE',
+      error:
+        'Esta experiencia no tiene un precio comercial vigente y no se puede reservar desde checkout.',
+    })
+  }
   // El WhatsApp es obligatorio: sin el, la reserva no se puede confirmar.
   if (customerPhone.replace(/\D/g, '').length < 10) {
     return res.status(400).json({ error: 'Necesitamos un WhatsApp para confirmar' })
