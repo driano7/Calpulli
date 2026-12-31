@@ -4,7 +4,10 @@ module.exports = {
     browser: true,
     amd: true,
     node: true,
-    es2020: true,
+    es2021: true,
+  },
+  globals: {
+    BigInt: 'readonly',
   },
   extends: ['eslint:recommended', 'plugin:prettier/recommended', 'next', 'next/core-web-vitals'],
   rules: {
