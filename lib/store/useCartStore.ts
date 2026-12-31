@@ -18,7 +18,8 @@ export interface CartTourItem {
   highlights?: string[]
 }
 
-type CartPayload = Omit<CartTourItem, 'lineId' | 'peopleCount' | 'date' | 'time'>
+type CartPayload = Omit<CartTourItem, 'lineId' | 'peopleCount' | 'date' | 'time'> &
+  Partial<Pick<CartTourItem, 'peopleCount' | 'date' | 'time'>>
 
 interface CartStoreSnapshot {
   items: CartTourItem[]
@@ -146,16 +147,20 @@ const addItem = (payload: CartPayload) => {
   if (isEditorialJourneyId(payload.experienceId)) return
   setState((prev) => {
     const matchIndex = prev.findIndex((item) => matchesCartItem(item, payload))
+    const requestedPeople = Math.max(1, Number(payload.peopleCount) || 1)
     if (matchIndex >= 0) {
-      // Already in cart — bump people count if below max
+      // Si el origen aporta un grupo explícito (por ejemplo, Ocelote AI),
+      // sustituimos el tamaño del grupo; los demás callers conservan el +1.
       return prev.map((item, index) =>
         index === matchIndex
           ? {
               ...item,
-              peopleCount: Math.min(
-                item.peopleCount + 1,
-                Math.max(item.maxGuests, item.peopleCount + 1)
-              ),
+              peopleCount:
+                payload.peopleCount !== undefined
+                  ? Math.min(requestedPeople, Math.max(1, Number(item.maxGuests) || 20))
+                  : Math.min(item.peopleCount + 1, Math.max(item.maxGuests, item.peopleCount + 1)),
+              date: payload.date !== undefined ? payload.date : item.date,
+              time: payload.time !== undefined ? payload.time : item.time,
             }
           : item
       )
@@ -165,8 +170,11 @@ const addItem = (payload: CartPayload) => {
       normalizeItem({
         ...payload,
         lineId: createLineId(),
-        peopleCount: 1,
-        // La fecha y la hora vienen en el payload; se preservan si ya fueron elegidas.
+        // Grupo explícito del payload (master) o 1; fecha/hora se preservan si ya fueron elegidas.
+        peopleCount:
+          payload.peopleCount !== undefined
+            ? Math.min(requestedPeople, Math.max(1, Number(payload.maxGuests) || 20))
+            : 1,
         date: payload.date ?? null,
         time: payload.time ?? null,
       }),
